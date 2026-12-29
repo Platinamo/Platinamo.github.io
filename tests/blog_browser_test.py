@@ -24,6 +24,7 @@ try:
                 if kind=='index':
                     link=page.get_by_role('link',name='Read Your adventure awaits — Genshin Impact'); assert link.get_attribute('href')=='/posts/genshin-adventure-awaits.html'
                     assert page.locator('.blog-excerpt').count()>=1 and page.locator('.blog-body').count()==0
+                    assert page.get_by_role('navigation',name='Blog categories').get_by_role('link',name='Game guides').get_attribute('href')=='#journal-game-guides'
                 else:
                     assert page.locator('.blog-body section').count()>=3
                     assert page.locator('.blog-related a').get_attribute('href')=='/catalog.html?q=genshin-impact'

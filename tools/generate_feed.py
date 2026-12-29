@@ -13,8 +13,9 @@ from urllib.parse import urlencode, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
-CATEGORIES = {"Game news", "Game guides", "Character banners", "Product updates", "Community", "Offers", "Celebrations"}
-POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references"}
+CATEGORIES = {"Game news", "Game guides", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
+SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
+POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
 
 def catalog():
     return {p["id"]: p for p in json.loads((ROOT / "catalog-v3.json").read_text())}
@@ -42,10 +43,12 @@ def validate_article(it, products):
     checked_text(it.get("image_alt"), 160, "image_alt")
     if it.get("category") not in CATEGORIES:
         raise ValueError("invalid editorial category")
+    if it.get("spoiler_level") not in SPOILER_LABELS:
+        raise ValueError("explicit spoiler classification required")
     ids = it.get("related_product_ids")
     if not isinstance(ids, list) or len(ids) > 3 or any(not isinstance(i, str) or i not in products for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("invalid related product IDs")
-    if it["category"] in {"Game news", "Game guides", "Character banners", "Product updates"} and not ids:
+    if it["category"] in {"Game news", "Game guides", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates"} and not ids:
         raise ValueError("related catalog product required")
     sections = it.get("sections")
     if not isinstance(sections, list) or not 2 <= len(sections) <= 8:
@@ -150,8 +153,11 @@ def render(live):
                + "</urlset>\n")
     return feed, sitemap
 
+def category_slug(category):
+    return re.sub(r"[^a-z0-9]+", "-", category.lower()).strip("-")
+
 def render_updates(live):
-    cards = []
+    groups = {}
     for when, it, f in live:
         title = html.escape(it["title"]); desc = html.escape(it["description"])
         url = html.escape("/" + it["url"].removeprefix(BASE), quote=True)
@@ -159,12 +165,25 @@ def render_updates(live):
         alt = html.escape(it["image_alt"], quote=True)
         tag = html.escape(it["category"])
         day = when.strftime("%d %b %Y")
-        cards.append(f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p><time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>')
+        spoiler = SPOILER_LABELS[it["spoiler_level"]]
+        badge = f'<span class="blog-spoiler">{html.escape(spoiler)}</span>' if spoiler else ""
+        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
+        groups.setdefault(it["category"], []).append(card)
+    links = "".join(f'<a href="#journal-{category_slug(cat)}">{html.escape(cat)}</a>' for cat in groups)
+    navigation = f'<nav class="blog-categories" aria-label="Blog categories"><span>Explore by category</span><div>{links}</div></nav>' if groups else ""
+    sections = []
+    for i, (cat, cards) in enumerate(groups.items()):
+        featured = " blog-category-featured" if i == 0 else ""
+        slug = category_slug(cat)
+        sections.append(f'<section class="blog-category{featured}" id="journal-{slug}" aria-labelledby="category-{slug}"><h2 class="blog-category-heading" id="category-{slug}">{html.escape(cat)}</h2><div class="updates-grid">{"".join(cards)}</div></section>')
+    content = navigation + "\n".join(sections)
+    if not groups:
+        content = '<p class="fine">New stories and updates are coming soon.</p>'
     template = (ROOT / "tools/updates-template.html").read_text()
     if template.count("<!-- LIVE_POSTS -->") != 1:
         raise ValueError("invalid updates template")
-    return template.replace("<!-- LIVE_POSTS -->", "\n".join(cards))
-    
+    return template.replace("<!-- LIVE_POSTS -->", content)
+
 def render_post(it, when=None):
     template = (ROOT / "tools/post-template.html").read_text()
     title = html.escape(it["title"], quote=True)
@@ -187,7 +206,9 @@ def render_post(it, when=None):
         related = '<section class="blog-related" aria-label="Related products"><h2>Related products</h2>' + "".join(links) + '</section>' 
     date = f'<time itemprop="datePublished" datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
-    values = {"TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
+    spoiler = SPOILER_LABELS[it["spoiler_level"]]
+    warning = f'<aside class="blog-spoiler-warning" aria-label="Spoiler warning">{html.escape(spoiler)}: this article discusses story details. Continue only if you are caught up.</aside>' if spoiler else ""
+    values = {"SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():

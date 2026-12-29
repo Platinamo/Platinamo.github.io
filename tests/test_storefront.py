@@ -159,7 +159,7 @@ assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in
 # Editorial content-only contract: no arbitrary design fields or short blog bodies.
 from copy import deepcopy
 entry = live[0]
-for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'description':'x'*201}, {'related_product_ids':['not-in-catalog']}, {'sections':[{'heading':'Thin','paragraphs':['Short.']}]}, {'references':[{'label':'Bad','url':'javascript:alert(1)'}]}, {'url':'https://platinamo.com/posts/other.html'}):
+for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'spoiler_level':'unknown'}, {'description':'x'*201}, {'related_product_ids':['not-in-catalog']}, {'sections':[{'heading':'Thin','paragraphs':['Short.']}]}, {'references':[{'label':'Bad','url':'javascript:alert(1)'}]}, {'url':'https://platinamo.com/posts/other.html'}):
     fixture=deepcopy(entry);fixture.update(patch)
     try:
         g.validate([fixture],now);raise AssertionError(('invalid post accepted',patch))
@@ -167,6 +167,8 @@ for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'description':'
 page = (B/'posts/genshin-adventure-awaits.html').read_text()
 index = (B/'updates.html').read_text()
 assert 'blog-v1.css' in page and 'blog-v1.css' in index
+assert 'aria-label="Blog categories"' in index and 'id="journal-game-guides"' in index
+assert 'blog-spoiler-warning' not in page
 assert 'itemtype="https://schema.org/BlogPosting"' in page and 'itemprop="articleBody"' in page
 assert 'How to enquire with Platinamo' in page and 'How to enquire with Platinamo' not in index
 assert '/catalog.html?q=genshin-impact' in page and 'Read full article' in index
