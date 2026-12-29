@@ -1,0 +1,21 @@
+[
+  {
+    "content_id": "genshin-adventure-awaits",
+    "title": "Your adventure awaits — Genshin Impact",
+    "description": "Genshin Impact top-ups at Platinamo, your trusted virtual companion. Message to order.",
+    "publish_at": "2026-12-28T14:00:00Z",
+    "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
+    "image_path": "assets/games/Genshin_Impact.jpg",
+    "image_sha256": "a62bd1fdbf866cef0dc6d3f65127ab08b940b84a0dd47ccd391b74a611754d6c"
+  },
+  {
+    "content_id": "new-year-2027",
+    "title": "Happy New Year 2027 from Platinamo",
+    "description": "New year, new pulls, new luck. Thank you for trusting Platinamo since 2017.",
+    "publish_at": "2026-12-31T18:00:00Z",
+    "status": "held",
+    "url": "https://platinamo.com/posts/new-year-2027.html",
+    "image_path": "",
+    "image_sha256": ""
+  }
+]

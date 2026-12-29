@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://platinamo.com/sitemap.xml
