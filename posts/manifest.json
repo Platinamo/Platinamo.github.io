@@ -1,52 +1,208 @@
 [
   {
-    "content_id": "genshin-adventure-awaits",
-    "title": "Your adventure awaits — Genshin Impact",
-    "description": "Get ready for your next Genshin adventure: plan your budget, choose an appropriate top-up or subscription, and enquire with Platinamo.",
-    "publish_at": "2026-12-28T14:00:00Z",
-    "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
-    "image_path": "assets/games/Platinamo_Genshin_Adventure.jpg",
-    "image_sha256": "3421ffb0fc491fee5824a68a6e562ca39237baf87bec3d8219c3ab09217a75b9",
+    "content_id": "ellen-astra-yao",
+    "title": "Ellen & Astra Yao Spotlight",
+    "description": "A shark maid who would rather finish early, and a singer who turns a fight into a performance \u2014 which one has your heart?",
+    "publish_at": "2026-12-18T14:00:00Z",
     "status": "published",
-    "category": "Game guides",
-    "image_alt": "Platinamo Genshin Impact campaign artwork: Your adventure awaits",
-    "related_product_ids": [
-      "genshin-impact"
-    ],
-    "sections": [
-      {
-        "heading": "Plan your next adventure",
-        "paragraphs": [
-          "A new Genshin Impact banner can make it tempting to spend immediately. Before you top up, decide what you want to work toward and what budget you are comfortable spending. Check the current in-game notices and your account balance first, so you can choose an option that makes sense for you.",
-          "Platinamo offers Genshin Impact top-up and monthly subscription enquiries. The right option depends on your account, region and the purchase you have in mind. Our team confirms the current available options and amount before you proceed."
-        ]
-      },
-      {
-        "heading": "Choose the option that fits your plans",
-        "paragraphs": [
-          "If you are planning a one-time purchase, ask about top-up options. If you prefer a longer-term plan, ask about the available subscription option and its terms. Compare what is actually included and confirm the details before making payment.",
-          "For the latest game information and event timing, use the official Genshin Impact listing or in-game notices rather than assuming every banner or offer is still active."
-        ]
-      },
-      {
-        "heading": "How to enquire with Platinamo",
-        "paragraphs": [
-          "Open the Genshin Impact category below and contact us on WhatsApp or Messenger. Tell us the game and the type of purchase you are interested in. We will confirm the available method, region, price and any applicable requirements before you decide."
-        ]
-      }
-    ],
-    "references": [
-      {
-        "label": "Genshin Impact · official publisher listing",
-        "url": "https://apps.apple.com/us/app/genshin-impact/id1517783697?uo=4"
-      }
-    ],
-    "spoiler_level": "none"
+    "url": "https://platinamo.com/posts/ellen-astra-yao.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "anastasya-vs-danica-poll",
+    "title": "Anastasya vs Danica \u2014 Who Are You Pulling For?",
+    "description": "The Cryo bow or the Electro claymore? The ruler's presence or the head maid's loyalty? Our community poll needs your vote.",
+    "publish_at": "2026-12-19T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/anastasya-vs-danica-poll.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "year-end-lottery",
+    "title": "Year-End Lottery at Platinamo",
+    "description": "Your year-end purchase could also put your name in the draw \u2014 here is exactly how the Platinamo lottery works.",
+    "publish_at": "2026-12-20T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/year-end-lottery.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "ellen-spotlight",
+    "title": "Ellen Spotlight",
+    "description": "Shark maid energy, giant scissors, no interest in overtime \u2014 Ellen deserves a closer look.",
+    "publish_at": "2026-12-21T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/ellen-spotlight.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "free-5-star-last-chance",
+    "title": "Free 5-Star \u2014 Last Chance",
+    "description": "A free five-star is easy to miss behind a claim button \u2014 check before the window closes.",
+    "publish_at": "2026-12-22T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/free-5-star-last-chance.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "honkai-star-rail-4-8",
+    "title": "Honkai: Star Rail 4.8 \u2014 Trailblaze Further",
+    "description": "A new version is the perfect excuse to return to the Astral Express \u2014 here is how to make the most of 4.8.",
+    "publish_at": "2026-12-23T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/honkai-star-rail-4-8.html",
+    "image_path": "assets/games/Honkai_Star_Rail.jpg",
+    "image_sha256": "0d9efbe9b09c609f09c70991d30eab59a58b569791969a6df355a42c6ab08496"
+  },
+  {
+    "content_id": "ai-subscriptions-guide",
+    "title": "AI Subscriptions \u2014 What to Know First",
+    "description": "Before you pay for any AI plan, understand what you are actually buying.",
+    "publish_at": "2026-12-24T11:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/ai-subscriptions-guide.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "first-impressions",
+    "title": "First Impressions Matter: Starting Your Platinamo Journey",
+    "description": "A first top-up should feel simple, clear and a little exciting \u2014 not like a leap of faith.",
+    "publish_at": "2026-12-24T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/first-impressions.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "christmas-platinamo",
+    "title": "Christmas at Platinamo: A Festive Season for Gamers",
+    "description": "Snow may be rare in Bangladesh, but in our favourite games, Christmas arrives with lights, music and limited-time banners.",
+    "publish_at": "2026-12-25T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/christmas-platinamo.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "astra-yao-free-claim",
+    "title": "Astra Yao and the 'Free Claim' Question: What to Check First",
+    "description": "New Eridu's brightest singer inspires a lot of excitement \u2014 and a lot of confusing posts. Here is how to read them safely.",
+    "publish_at": "2026-12-25T11:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/astra-yao-free-claim.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "wuthering-waves",
+    "title": "Wuthering Waves: A Beginner's Guide to Solaris-3",
+    "description": "You wake up with no memories on a scarred planet \u2014 and the combat immediately asks you to dance.",
+    "publish_at": "2026-12-26T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/wuthering-waves.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "giveaway",
+    "title": "Platinamo Giveaways: How They Work and How to Join Safely",
+    "description": "A giveaway should be a bit of fun for the community \u2014 clear rules, no tricks, and no risk to your account.",
+    "publish_at": "2026-12-26T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/giveaway.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "refer-and-win",
+    "title": "Refer and Win: Share Platinamo With Your Gaming Friends",
+    "description": "The best recommendations in gaming do not come from ads. They come from the friend whose pulls you have watched for a year.",
+    "publish_at": "2026-12-26T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/refer-and-win.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "year-end-lottery-reminder",
+    "title": "Year-End Lottery Reminder: Entries Close 31 December",
+    "description": "The year is nearly done, the banners are still rolling \u2014 and the lottery clock is ticking. Here is what to know before it closes.",
+    "publish_at": "2026-12-26T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/year-end-lottery-reminder.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "join-platinamo-discord",
+    "title": "Join the Platinamo Discord \u2014 Your Squad Is Already There",
+    "description": "Pulls are better with witnesses, and bad luck hurts less when someone else is awake at 2 a.m. to laugh with you. Come say hi in the Platinamo Discord.",
+    "publish_at": "2026-12-27T11:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/join-platinamo-discord.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "uid-vs-login-guide",
+    "title": "UID vs Login Top-Up: Which One Should You Choose?",
+    "description": "Two ways to top up, one simple question: how much access are you comfortable sharing? Here is the honest difference, so you can pick with confidence.",
+    "publish_at": "2026-12-27T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/uid-vs-login-guide.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "genshin-adventure-awaits",
+    "title": "Genshin Impact: Your Adventure in Teyvat Awaits",
+    "description": "Seven nations, one missing sibling, and a sky full of questions. If you have been meaning to start Genshin Impact, or come back to it, this is your sign.",
+    "publish_at": "2026-12-28T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
+    "image_path": "assets/games/Genshin_Impact.jpg",
+    "image_sha256": "a62bd1fdbf866cef0dc6d3f65127ab08b940b84a0dd47ccd391b74a611754d6c"
+  },
+  {
+    "content_id": "silver-palace-now-available",
+    "title": "Silver Palace Is Now Available at Platinamo",
+    "description": "Silver hair, a top hat, a revolver, and ravens in blue and purple circling overhead. Silver Palace has arrived, and its detective is already watching you.",
+    "publish_at": "2026-12-28T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/silver-palace-now-available.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "anastasya-arrives",
+    "title": "Anastasya Arrives: A New Presence Steps Into the Light",
+    "description": "Some arrivals are announced with trumpets. Anastasya's feels like a door opening in a quiet house. Here is why players are paying attention.",
+    "publish_at": "2026-12-29T14:00:00Z",
+    "status": "published",
+    "url": "https://platinamo.com/posts/anastasya-arrives.html",
+    "image_path": "",
+    "image_sha256": ""
+  },
+  {
+    "content_id": "year-end-lottery-last-chance",
+    "title": "Year-End Lottery: Your Last Chance to Enter",
+    "description": "The year is almost out of days, and so is this lottery. If you have been meaning to enter, meaning to is about to expire.",
+    "publish_at": "2026-12-30T14:00:00Z",
+    "status": "held",
+    "url": "https://platinamo.com/posts/year-end-lottery-last-chance.html",
+    "image_path": "",
+    "image_sha256": ""
   },
   {
     "content_id": "new-year-2027",
-    "title": "Happy New Year 2027 from Platinamo",
-    "description": "New year, new pulls, new luck. Thank you for trusting Platinamo since 2017.",
+    "title": "Happy New Year 2027 From Platinamo",
+    "description": "New year, fresh banners, and the same promise we started with: take care of players, and the rest follows. Happy New Year from all of us at Platinamo.",
     "publish_at": "2026-12-31T18:00:00Z",
     "status": "held",
     "url": "https://platinamo.com/posts/new-year-2027.html",
