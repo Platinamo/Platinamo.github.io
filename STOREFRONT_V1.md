@@ -9,3 +9,5 @@ Security: local-only catalog/image allowlist, textContent, strict CSP meta, no e
 Local tests: python3 tests/test_storefront.py; node tests/runtime_test.js. CNAME, 404, legacy payment/exchange and backend untouched.
 
 Deploy coherently: Pages use versioned v4 CSS, v3 JS and catalog-v3.json; v1/v2 paths stay coherent for compatibility.  index loads immutable v2 CSS/JS and catalog-v2.json so a stale cache cannot mix v1 HTML/script with v2. Unversioned legacy assets retain v1 compatibility and no supplier art references; the current canonical public catalog is catalog-v2.json. Future incompatible changes use new immutable asset version names.
+
+Published post pages are generated from the shared tools/post-template.html by tools/generate_feed.py. Keep metadata, artwork, date and post contact labels consistent; do not hand-write divergent layouts. Homepage includes original published Platinamo campaign artwork and direct filtered product navigation.
