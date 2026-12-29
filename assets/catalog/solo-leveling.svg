@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-label="Solo Leveling category illustration">
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#091126"/><stop offset="1" stop-color="#172345"/></linearGradient><radialGradient id="light"><stop stop-color="#a778ff" stop-opacity=".48"/><stop offset="1" stop-color="#a778ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="560" height="340" rx="22" fill="url(#bg)"/><circle cx="418" cy="132" r="210" fill="url(#light)"/><g fill="none" stroke="#a778ff" opacity=".19"><circle cx="416" cy="136" r="112"/><circle cx="416" cy="136" r="143" stroke-dasharray="3 10"/><path d="M0 310 330 0 M45 340 410 0 M496 340 560 276"/></g><g transform="translate(418 137) rotate(8)" color="#a778ff"><path d="M-21 48 -45 24 39 -63 57 -58 52 -39Z M-54 15 -15 54 M-62 58 -48 45" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-50 -49 49 50 M-56 -56 -42 -54 M55 56 41 54" stroke="currentColor" stroke-width="3" opacity=".5"/></g>
+<rect x="22" y="22" width="516" height="296" rx="16" fill="none" stroke="#a778ff" stroke-opacity=".24"/>
+<text x="40" y="64" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" font-weight="600" letter-spacing="4">PLATINAMO</text>
+<text x="40" y="224" fill="#ffffff" font-family="system-ui,sans-serif" font-size="76" font-weight="800" letter-spacing="-2">SL</text>
+<rect x="40" y="247" width="56" height="4" rx="2" fill="#a778ff"/>
+<text x="40" y="285" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17" letter-spacing="2">GAME CATALOG</text></svg>
