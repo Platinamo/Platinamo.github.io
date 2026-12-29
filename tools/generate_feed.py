@@ -70,7 +70,7 @@ def render(live):
             "<title>Platinamo</title><link>https://platinamo.com/</link>"
             "<description>Platinamo updates — your trusted virtual companion</description>"
             + "".join(items) + "</channel></rss>\n")
-    urls = [BASE, BASE+"catalog.html", BASE+"help.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live]
+    urls = [BASE, BASE+"catalog.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                + "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)

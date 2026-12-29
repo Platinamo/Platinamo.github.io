@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 B = pathlib.Path(__file__).resolve().parents[1]
 home = (B/'index.html').read_text(); html = (B/'catalog.html').read_text(); js = (B/'assets/storefront-v3.js').read_text()
-css = (B/'assets/storefront-v3.css').read_text()
+css = (B/'assets/storefront-v4.css').read_text()
 cat = json.loads((B/'catalog-v3.json').read_text())
 man = json.loads((B/'posts/manifest.json').read_text())
 
@@ -64,7 +64,7 @@ hrefs = re.findall(r'href="([^"]+)"', home+html)
 allowed = ('https://wa.me/8801331222317','https://m.me/platinamo','https://www.facebook.com/platinamo',
  'https://www.instagram.com/platinamo','https://www.linkedin.com/company/platinamo/','https://x.com/platinamo',
  'https://platinamo.tumblr.com','https://discord.gg/VQxDTjzVsk','https://platinamo.com','https://platinamo.com/','feed.xml','./',
- 'assets/storefront-v3.css','https://platinamo.com/catalog.html','/','/catalog.html','/help.html','/updates.html','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
+ 'assets/storefront-v4.css','https://platinamo.com/catalog.html','/','/catalog.html','/#faq','#faq','/updates.html','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
 for h in hrefs: assert h in allowed, h
 assert 'your trusted virtual companion' in html and 'NEWCOMER10' in home
 
@@ -125,14 +125,16 @@ assert len(sources)==23
 for c in cat:
     src=sources[c['id']]; assert src['asset']==c['image'] and src['publisher'] and src['listing'].startswith('https://')
     assert hashlib.sha256((B/c['image']).read_bytes()).hexdigest()==src['sha256']
-for path in ('index.html','catalog.html','help.html','updates.html'):
+for path in ('index.html','catalog.html','updates.html'):
     page=(B/path).read_text()
     assert 'aria-current="page"' in page and 'Main navigation' in page and 'Latest from Facebook' not in page
-    assert all(('href="/'+x+'"') in page for x in ('','catalog.html','help.html','updates.html'))
-    assert 'assets/storefront-v3.js' in page and 'assets/storefront-v3.css' in page
+    assert all(('href="/'+x+'"') in page for x in ('','catalog.html','#faq','updates.html'))
+    assert 'assets/storefront-v3.js' in page and 'assets/storefront-v4.css' in page
     assert "frame-src" not in page
-assert "NEWCOMER10" in (B/'help.html').read_text()
-assert len(ET.parse(B/'sitemap.xml').getroot())==4+len(items)
+assert "NEWCOMER10" in home and 'id="faq"' in home and "platinamo-cover.webp" in home
+assert (B/"assets/brand/platinamo-cover.webp").stat().st_size < 150_000
+assert "noindex" in (B/"help.html").read_text()
+assert len(ET.parse(B/'sitemap.xml').getroot())==3+len(items)
 assert (B/'updates.html').read_text().count('class="update-card"')==len(items)
 assert 'summary_large_image' in (B/'posts/genshin-adventure-awaits.html').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
