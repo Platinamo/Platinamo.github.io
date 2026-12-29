@@ -81,3 +81,5 @@ summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .btn:hover,.card:hover,.socials a:hover,.float-btn:hover{transform:none}
 }
+
+.copy-status{font-size:.85rem;color:#bfe3ff;min-height:1.2em;overflow-wrap:anywhere}

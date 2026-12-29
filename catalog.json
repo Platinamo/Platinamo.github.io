@@ -7,7 +7,14 @@
     "status": "available",
     "tagline": "Open-world adventure top-ups for your next banner.",
     "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
-    "tagline_bn": "আপনার পরের ব্যানারের জন্য টপ-আপ।"
+    "tagline_bn": "আপনার পরের ব্যানারের জন্য টপ-আপ।",
+    "aliases": [
+      "genshin",
+      "gi",
+      "গেনশিন",
+      "গেনশিন ইমপ্যাক্ট",
+      "ক্রিস্টাল"
+    ]
   },
   {
     "id": "honkai-star-rail",
@@ -17,7 +24,14 @@
     "status": "available",
     "tagline": "Trailblaze further with trusted top-ups.",
     "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
-    "tagline_bn": "Trailblaze-এর জন্য টপ-আপ।"
+    "tagline_bn": "Trailblaze-এর জন্য টপ-আপ।",
+    "aliases": [
+      "hsr",
+      "star rail",
+      "honkai",
+      "হংকাই",
+      "স্টার রেল"
+    ]
   },
   {
     "id": "wuthering-waves",
@@ -27,7 +41,12 @@
     "status": "available",
     "tagline": "Resonate stronger — top-ups for every Resonator.",
     "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
-    "tagline_bn": "প্রতিটি Resonator-এর জন্য টপ-আপ।"
+    "tagline_bn": "প্রতিটি Resonator-এর জন্য টপ-আপ।",
+    "aliases": [
+      "wuwa",
+      "wuthering",
+      "উদারিং ওয়েভস"
+    ]
   },
   {
     "id": "zenless-zone-zero",
@@ -37,7 +56,12 @@
     "status": "available",
     "tagline": "New Eridu awaits. Charge up and dive in.",
     "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
-    "tagline_bn": "New Eridu আপনার অপেক্ষায়।"
+    "tagline_bn": "New Eridu আপনার অপেক্ষায়।",
+    "aliases": [
+      "zzz",
+      "zenless",
+      "জেনলেস"
+    ]
   },
   {
     "id": "duet-night-abyss",
@@ -47,7 +71,12 @@
     "status": "available",
     "tagline": "Step into the abyss, beautifully prepared.",
     "method_bn": "টপ-আপ ও সাবস্ক্রিপশন",
-    "tagline_bn": "Abyss-এ যাত্রার প্রস্তুতি নিন।"
+    "tagline_bn": "Abyss-এ যাত্রার প্রস্তুতি নিন।",
+    "aliases": [
+      "dna",
+      "duet",
+      "ডুয়েট নাইট অ্যাবিস"
+    ]
   },
   {
     "id": "clash-of-clans-gold-pass",
@@ -57,7 +86,14 @@
     "status": "available",
     "tagline": "Season rewards with the Gold Pass.",
     "method_bn": "Gold Pass",
-    "tagline_bn": "সিজন রিওয়ার্ডের জন্য Gold Pass।"
+    "tagline_bn": "সিজন রিওয়ার্ডের জন্য Gold Pass।",
+    "aliases": [
+      "coc",
+      "clash",
+      "gold pass",
+      "ক্ল্যাশ অব ক্ল্যানস",
+      "গোল্ড পাস"
+    ]
   },
   {
     "id": "love-and-deepspace-aurum",
@@ -67,7 +103,14 @@
     "status": "available",
     "tagline": "For the moments that matter, in Linkon City.",
     "method_bn": "Aurum",
-    "tagline_bn": "Linkon City-র বিশেষ মুহূর্তের জন্য।"
+    "tagline_bn": "Linkon City-র বিশেষ মুহূর্তের জন্য।",
+    "aliases": [
+      "lads",
+      "love and deepspace",
+      "aurum",
+      "লাভ অ্যান্ড ডিপস্পেস",
+      "অরাম"
+    ]
   },
   {
     "badge": "New arrival",
@@ -78,6 +121,14 @@
     "status": "new",
     "tagline": "A new mystery begins in Silvernia. Ready, Detective?",
     "method_bn": "ভিক্টোরিয়ান ডিটেকটিভ ফ্যান্টাসি · লগইন ক্রয়",
-    "tagline_bn": "Silvernia-তে নতুন রহস্য শুরু। প্রস্তুত, Detective?"
+    "tagline_bn": "Silvernia-তে নতুন রহস্য শুরু। প্রস্তুত, Detective?",
+    "aliases": [
+      "silver",
+      "detective",
+      "silvernia",
+      "সিলভার প্যালেস",
+      "ডিটেকটিভ",
+      "লগইন"
+    ]
   }
 ]

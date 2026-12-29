@@ -5,7 +5,7 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 let catalog=[];let bn=false;
 const STR={orderWa:{en:'Order on WhatsApp',bn:'WhatsApp-এ অর্ডার করুন'},msg:{en:'Messenger',bn:'Messenger'},
  err:{en:'Games could not be loaded. Please message us on WhatsApp or Messenger to order.',bn:'গেম লোড করা যায়নি। অর্ডারের জন্য WhatsApp বা Messenger-এ মেসেজ করুন।'},
- copied:{en:'Code copied.',bn:'কোড কপি হয়েছে।'}};
+ copied:{en:'Code copied.',bn:'কোড কপি হয়েছে।'},copyFail:{en:'Copy failed — select and copy manually: ',bn:'কপি হয়নি — নিজে সিলেক্ট করে কপি করুন: '},msgCopied:{en:'Messenger message copied — paste it in Messenger.',bn:'Messenger মেসেজ কপি হয়েছে — Messenger-এ পেস্ট করুন।'},copyMsg:{en:'Copy Messenger message',bn:'Messenger মেসেজ কপি করুন'}};
 function safeImage(p){return typeof p==='string'&&/^assets\/games\/[A-Za-z0-9_-]+\.(jpg|png|webp)$/.test(p)?p:'';}
 function validCatalog(data){
   if(!Array.isArray(data)||data.length<1||data.length>50)throw new Error('catalog');
@@ -17,7 +17,8 @@ function validCatalog(data){
     if(!/^[a-z0-9-]+$/.test(c.id)||seen.has(c.id))throw new Error('catalog');
     seen.add(c.id);
     if(!['available','new'].includes(c.status))throw new Error('catalog');
-    return {id:c.id,name:c.name,method:c.method,tagline:c.tagline,method_bn:c.method_bn,tagline_bn:c.tagline_bn,
+    const aliases=Array.isArray(c.aliases)?c.aliases.filter(a=>typeof a==='string'&&a&&a.length<=60).slice(0,12):[];
+    return {id:c.id,name:c.name,method:c.method,tagline:c.tagline,method_bn:c.method_bn,tagline_bn:c.tagline_bn,aliases,
       badge:typeof c.badge==='string'&&c.badge.length<=30?c.badge:'',image:safeImage(c.image)};
   });
 }
@@ -31,10 +32,17 @@ async function load(){
   }catch(e){catalog=[];err.textContent=bn?STR.err.bn:STR.err.en;err.hidden=false;}
   render(document.getElementById('search').value||'');
 }
+async function copyText(text,statusEl,okText){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true;}}catch(e){ok=false;}
+  if(!ok){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{ok=document.execCommand&&document.execCommand('copy');}catch(e){ok=false;}t.remove();}
+  statusEl.textContent=ok?okText:(bn?STR.copyFail.bn:STR.copyFail.en)+text;
+  return ok;
+}
 function render(q){
   const box=document.getElementById('cards');box.textContent='';
   const needle=q.trim().toLowerCase();
-  const rows=catalog.filter(c=>(c.name+' '+c.method+' '+c.tagline).toLowerCase().includes(needle));
+  const rows=catalog.filter(c=>[c.id,c.name,c.method,c.tagline,c.method_bn,c.tagline_bn,c.badge,...c.aliases].join(' ').toLowerCase().includes(needle));
   document.getElementById('empty').hidden=rows.length>0||catalog.length===0;
   for(const c of rows){
     const card=el('article',null,'card');
@@ -46,7 +54,12 @@ function render(q){
     const a=el('a',bn?STR.orderWa.bn:STR.orderWa.en,'btn btn-wa');a.target='_blank';a.rel='noopener noreferrer';
     a.href=waUrl('Hi Platinamo, I want to order '+c.name+'. Please confirm the details.');
     const m=el('a',STR.msg.en,'btn btn-msg');m.target='_blank';m.rel='noopener noreferrer';m.href='https://m.me/platinamo';
-    actions.append(a,m);card.append(actions);box.append(card);
+    const orderMsg='Hi Platinamo, I want to order '+c.name+'. Please confirm the details.';
+    const status=el('p',null,'copy-status');status.setAttribute('aria-live','polite');
+    const cp=el('button',bn?STR.copyMsg.bn:STR.copyMsg.en,'btn btn-ghost');cp.type='button';
+    cp.addEventListener('click',()=>copyText(orderMsg,status,bn?STR.msgCopied.bn:STR.msgCopied.en));
+    m.addEventListener('click',()=>{copyText(orderMsg,status,bn?STR.msgCopied.bn:STR.msgCopied.en);});
+    actions.append(a,m,cp);card.append(actions,status);box.append(card);
   }
 }
 document.getElementById('search').addEventListener('input',e=>render(e.target.value));
@@ -71,8 +84,7 @@ document.getElementById('promoClose').addEventListener('click',()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!promo.hidden)document.getElementById('promoClose').click();});
 document.getElementById('promoCopy').addEventListener('click',async()=>{
   const input=document.getElementById('promoCode');input.select();
-  try{await navigator.clipboard.writeText(input.value);}catch(e){document.execCommand&&document.execCommand('copy');}
-  document.getElementById('promoCopied').textContent=bn?STR.copied.bn:STR.copied.en;
+  await copyText(input.value,document.getElementById('promoCopied'),bn?STR.copied.bn:STR.copied.en);
 });
 document.getElementById('loadfb').addEventListener('click',e=>{
   const f=document.createElement('iframe');

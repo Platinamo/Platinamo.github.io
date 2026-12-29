@@ -88,4 +88,25 @@ except ValueError: pass
 evil = [dict(live[0], content_id='evil-post', title='<script>alert(1)</script>')]
 feed_evil, _ = g.render(g.validate(evil, now))
 assert '<script>alert' not in feed_evil and '&lt;script&gt;' in feed_evil
-print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'])
+# Round-2: logo size, held page absent, no Silver in feed, aliases/Bangla search, copy honesty
+logo = B/'image/PLATINAMO_white.png'
+assert logo.stat().st_size < 200_000, logo.stat().st_size
+assert not (B/'posts/new-year-2027.html').exists(), 'held New Year page in deployable tree'
+assert 'silver' not in feed.lower() and 'silver' not in sitemap.lower()
+for c in cat:
+    assert isinstance(c.get('aliases'), list) and c['aliases'], c
+    assert any(any('\u0980' <= ch <= '\u09ff' for ch in a) for a in c['aliases']), c
+for s_ in ('method_bn','tagline_bn','aliases','copyText','copyFail','msgCopied','Copy Messenger message'):
+    assert s_ in js, s_
+assert 'Copy failed' in js and 'কপি হয়নি' in js
+# Distinct content_id, same image/hash must be rejected
+same_img = [dict(live[0]), dict(live[0], content_id='another-post', url='https://platinamo.com/posts/another-post.html')]
+try:
+    g.validate(same_img, now); raise AssertionError('same image hash accepted for distinct content_id')
+except ValueError as e:
+    assert 'duplicate image hash' in str(e), e
+docs = (B/'STOREFRONT_V1.md').read_text()
+assert 'mhaephor' not in docs.lower()
+for name in ('Genshin Impact','Honkai: Star Rail','Wuthering Waves','Zenless Zone Zero','Duet Night Abyss','Clash of Clans','Love and Deepspace','Silver Palace'):
+    assert name in docs, name
+print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
