@@ -5,7 +5,7 @@ approved local image bytes, canonical platinamo.com URLs, RFC-822 dates.
 Held/future items (publish_at after --now) are excluded from feed+sitemap.
 Usage: python3 tools/generate_feed.py [--now 2026-12-29T00:00:00Z] [--check]
 """
-import argparse, hashlib, json, mimetypes, pathlib, re, sys
+import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
@@ -70,13 +70,25 @@ def render(live):
             "<title>Platinamo</title><link>https://platinamo.com/</link>"
             "<description>Platinamo updates — your trusted virtual companion</description>"
             + "".join(items) + "</channel></rss>\n")
-    urls = [BASE] + [it["url"] for _, it, _ in live]
+    urls = [BASE, BASE+"catalog.html", BASE+"help.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                + "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
                + "</urlset>\n")
     return feed, sitemap
 
+def render_updates(live):
+    cards = []
+    for when, it, f in live:
+        title = html.escape(it["title"]); desc = html.escape(it["description"])
+        url = html.escape(it["url"], quote=True); img = html.escape(BASE + it["image_path"], quote=True)
+        day = when.strftime("%d %b %Y")
+        cards.append(f'<article class="update-card"><a href="{url}"><img src="{img}" width="900" height="900" loading="lazy" alt="{title}"></a><p class="fine">{day}</p><h2><a href="{url}">{title}</a></h2><p>{desc}</p></article>')
+    template = (ROOT / "tools/updates-template.html").read_text()
+    if template.count("<!-- LIVE_POSTS -->") != 1:
+        raise ValueError("invalid updates template")
+    return template.replace("<!-- LIVE_POSTS -->", "\n".join(cards))
+    
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", default=None, help="ISO time; default: current UTC")
@@ -86,13 +98,15 @@ def main():
     items = json.loads((ROOT / "posts/manifest.json").read_text())
     live = validate(items, now)
     feed, sitemap = render(live)
+    updates = render_updates(live)
     if a.check:
-        for name, want in (("feed.xml", feed), ("sitemap.xml", sitemap)):
+        for name, want in (("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)):
             if (ROOT / name).read_text() != want:
                 print(f"STALE {name}: rerun tools/generate_feed.py", file=sys.stderr); return 1
         print(f"OK feed check: {len(live)} live item(s)"); return 0
     (ROOT / "feed.xml").write_text(feed)
     (ROOT / "sitemap.xml").write_text(sitemap)
+    (ROOT / "updates.html").write_text(updates)
     print(f"OK wrote feed.xml + sitemap.xml: {len(live)} live item(s)")
     return 0
 
