@@ -169,17 +169,31 @@ for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'spoiler_level'
     except ValueError: pass
 page = (B/'posts/genshin-adventure-awaits.html').read_text()
 index = (B/'updates.html').read_text()
-assert 'blog-v1.css' in page and 'blog-v1.css' in index
+assert 'blog-v2.css' in page and 'blog-v2.css' in index and '/assets/blog-v2.js' in index
 assert 'aria-label="Blog categories"' in index and 'id="journal-game-guides"' in index
 archive=(B/'updates/genshin-impact.html').read_text()
 assert 'aria-label="Browse by game"' in index and '/updates/genshin-impact.html' in index
 assert 'Genshin Impact Journal' in archive and 'id="journal-game-guides"' in archive
-assert 'https://platinamo.com/updates/genshin-impact.html' in archive and '/assets/blog-v1.css' in archive
+assert 'https://platinamo.com/updates/genshin-impact.html' in archive and '/assets/blog-v2.css' in archive
 assert 'blog-spoiler-warning' not in page
 assert 'itemtype="https://schema.org/BlogPosting"' in page and 'itemprop="articleBody"' in page
 assert 'How to enquire with Platinamo' in page and 'How to enquire with Platinamo' not in index
 assert '/catalog.html?q=genshin-impact' in page and 'Read full article' in index
 assert '<script' not in page and '<iframe' not in page
-assert 'blog-page' not in home and 'blog-v1.css' not in html
-assert all(x in (B/'assets/blog-v1.css').read_text() for x in ('.blog-page .float{display:none}', '@media(min-width:1320px)', 'grid-template-columns:minmax(0,1fr)'))
+assert 'blog-page' not in home and 'blog-v1.css' not in html and 'blog-v2.css' not in html and 'blog-v2.js' not in home
+assert all(x in (B/'assets/blog-v2.css').read_text() for x in ('.blog-page .float{display:none}', '@media(min-width:1320px)', 'grid-template-columns:minmax(0,1fr)'))
+# Optional locked illustration schema, safe media and no arbitrary injection.
+fixture = deepcopy(entry)
+art = B/'assets/games/Genshin_Impact.jpg'
+fig = {'image_path':'assets/games/Genshin_Impact.jpg','image_sha256':hashlib.sha256(art.read_bytes()).hexdigest(),'alt':'Illustration QA fixture','caption':'Sample illustration to validate the template.'}
+fixture['sections'][0]['illustration']=fig
+assert g.validate([fixture],now) and 'class="article-illustration"' in g.render_post(fixture,now)
+for bad in ({**fig,'image_path':'../image/secret.png'}, {**fig,'image_sha256':'0'*64}, {**fig,'caption':'<script>alert(1)</script>'}, {**fig,'style':'position:fixed'}, {**fig,'image_path':entry['image_path'],'image_sha256':entry['image_sha256']}):
+    wrong=deepcopy(fixture);wrong['sections'][0]['illustration']=bad
+    try:
+        g.validate([wrong],now);raise AssertionError('invalid illustration accepted')
+    except ValueError: pass
+assert '<details>' in index and 'id="game-search"' in index and 'id="game-links"' in index
+assert 'Featured story' in index and 'blog-browse' not in home
+assert 'innerHTML' not in (B/'assets/blog-v2.js').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
