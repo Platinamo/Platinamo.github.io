@@ -8,15 +8,23 @@ cat = json.loads((B/'catalog.json').read_text())
 man = json.loads((B/'posts/manifest.json').read_text())
 
 # Catalog schema + approved art only
-assert len(cat) == 8
-assert len({c['id'] for c in cat}) == 8
+expected = ["Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Solo Leveling","VALORANT","Love and Deepspace","Netflix","Spotify","YouTube","Crunchyroll","Discord","Duet Night Abyss","Honkai Impact","Steam","Clash of Clans","Clash Royale","Arknights","Call of Duty: Mobile","Neverness to Everness","Arknights: Endfield","Silver Palace"]
+assert len(cat) == 23 and len({c['id'] for c in cat}) == 23
+assert [c['name'] for c in cat] == expected
+assert sum(c['group']=='games' for c in cat)==17
+assert sum(c['group']=='subscriptions' for c in cat)==6
+assert sum(c['status']=='enquiry' for c in cat)==15
 for c in cat:
-    for k in ('id','name','method','tagline','method_bn','tagline_bn','status'):
+    for k in ('id','name','method','tagline','method_bn','tagline_bn','status','group','image'):
         assert isinstance(c[k], str) and c[k], (c, k)
-    assert c['status'] in ('available','new')
-    if c['image']:
-        assert re.fullmatch(r'assets/games/[A-Za-z0-9_-]+\.(jpg|png|webp)', c['image']), c
-        assert (B/c['image']).is_file(), c['image']
+    assert c['status'] in ('available','new','enquiry')
+    assert c['image'] == 'assets/games/Platinamo_Genshin_Adventure.jpg' or re.fullmatch(r'assets/catalog/[a-z0-9-]+\.svg', c['image'])
+    f = B/c['image']
+    assert f.is_file() and f.stat().st_size < 200_000
+    if f.suffix == '.svg':
+        raw=f.read_text()
+        ET.fromstring(raw)
+        assert '<script' not in raw and 'href=' not in raw and 'foreignObject' not in raw
 assert any(c['id']=='silver-palace' and 'Login' in c['method'] for c in cat)
 assert 'price' not in json.dumps(cat).lower()
 
@@ -33,22 +41,23 @@ assert 'plugins/page.php' in js and 'loadfb' in js  # only built in click handle
 assert js.index('plugins/page.php') > js.index("getElementById('loadfb')")
 
 # JS safety: validation, safe paths, storage guards, no injection sinks
-for s in ('r.ok','validCatalog','safeImage','storageGet','storageSet','textContent','new URL'):
+for s in ('r.ok','validCatalog','safeImage','textContent','new URL'):
     assert s in js, s
 assert 'innerHTML' not in js and 'eval(' not in js and 'document.write' not in js
-assert 'localStorage.getItem' in js and 'try{' in js
+assert 'navigator.clipboard' not in js and 'document.execCommand' not in js
 
-# A11y / i18n / promo / no-JS
+# Bilingual catalog, single welcome banner, direct contacts, no popup or missing images
 assert 'aria-pressed' in html and 'Switch language to Bangla' in html
-assert html.count('data-bn=') >= 20, html.count('data-bn=')
-assert 'role="region"' in html and 'id="promoCode"' in html and 'readonly' in html
-assert 'id="welcomeOffer"' in html and 'https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.' in html
-assert "document.visibilityState==='visible'" in js and 'userEngaged' in js
-assert "document.addEventListener(event,markEngaged" in js and '},6000)' in js
-assert 'promoCopy' in html and 'promoMsg' in html and 'm.me/platinamo' in html
-assert '<noscript>' in html and 'Silver Palace' in html.split('<noscript>')[1]
+assert html.count('data-bn=') >= 20
+assert 'class="welcome-banner"' in html and 'id="welcomeOffer"' in html and 'NEWCOMER10' in html
+assert 'id="promo"' not in html and 'Copy Messenger message' not in js
+assert 'id="gameCards"' in html and 'id="subscriptionCards"' in html
+assert 'data-filter="games"' in html and 'data-filter="subscriptions"' in html
+assert '<noscript>' in html and all(name in html.split('<noscript>')[1] for name in expected)
 assert 'prefers-reduced-motion' in css and 'min-height:44px' in css
-assert '@media(max-width:520px)' in css and 'top:84px' in css  # float/promo no overlap
+assert 'top:auto;bottom:' in css and 'repeat(2,minmax(0,1fr))' in css
+assert all(x not in html for x in ['>X @platinamo</a>','></svg>+8801331222317</a>','></svg>@platinamo</a>'])
+assert 'https://m.me/platinamo' in js and 'waUrl(' in js
 
 # Links allowlist
 hrefs = re.findall(r'href="([^"]+)"', html)
@@ -99,9 +108,8 @@ assert 'silver' not in feed.lower() and 'silver' not in sitemap.lower()
 for c in cat:
     assert isinstance(c.get('aliases'), list) and c['aliases'], c
     assert any(any('\u0980' <= ch <= '\u09ff' for ch in a) for a in c['aliases']), c
-for s_ in ('method_bn','tagline_bn','aliases','copyText','copyFail','msgCopied','Copy Messenger message'):
+for s_ in ('method_bn','tagline_bn','aliases','data-filter','Confirm availability'):
     assert s_ in js, s_
-assert 'Copy failed' in js and 'কপি হয়নি' in js
 # Distinct content_id, same image/hash must be rejected
 same_img = [dict(live[0]), dict(live[0], content_id='another-post', url='https://platinamo.com/posts/another-post.html')]
 try:
@@ -110,6 +118,6 @@ except ValueError as e:
     assert 'duplicate image hash' in str(e), e
 docs = (B/'STOREFRONT_V1.md').read_text()
 assert 'mhaephor' not in docs.lower()
-for name in ('Genshin Impact','Honkai: Star Rail','Wuthering Waves','Zenless Zone Zero','Duet Night Abyss','Clash of Clans','Love and Deepspace','Silver Palace'):
-    assert name in docs, name
+assert '23 canonical categories' in docs and 'no automated social ingestion' in docs.lower()
+assert 'Platinamo_Genshin_Adventure.jpg' in feed and 'assets/games/Genshin_Impact.jpg' not in feed
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)

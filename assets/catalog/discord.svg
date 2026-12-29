@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-label="Discord category illustration">
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#091126"/><stop offset="1" stop-color="#172345"/></linearGradient><radialGradient id="light"><stop stop-color="#8995ff" stop-opacity=".48"/><stop offset="1" stop-color="#8995ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="560" height="340" rx="22" fill="url(#bg)"/><circle cx="418" cy="132" r="210" fill="url(#light)"/><g fill="none" stroke="#8995ff" opacity=".19"><circle cx="416" cy="136" r="112"/><circle cx="416" cy="136" r="143" stroke-dasharray="3 10"/><path d="M0 310 330 0 M45 340 410 0 M496 340 560 276"/></g><g transform="translate(418 137) rotate(-8)" color="#8995ff"><path d="M-60 -38 Q-60 -50 -46 -50H46Q60 -50 60 -36V25Q60 38 46 38H-12L-43 61V38H-46Q-60 38 -60 24Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="-27" r="6" fill="currentColor"/><circle r="6" fill="currentColor"/><circle cx="27" r="6" fill="currentColor"/></g>
+<rect x="22" y="22" width="516" height="296" rx="16" fill="none" stroke="#8995ff" stroke-opacity=".24"/>
+<text x="40" y="64" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" font-weight="600" letter-spacing="4">PLATINAMO</text>
+<text x="40" y="224" fill="#ffffff" font-family="system-ui,sans-serif" font-size="76" font-weight="800" letter-spacing="-2">DC</text>
+<rect x="40" y="247" width="56" height="4" rx="2" fill="#8995ff"/>
+<text x="40" y="285" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17" letter-spacing="2">DIGITAL SERVICES</text></svg>

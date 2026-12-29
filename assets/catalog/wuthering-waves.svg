@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-label="Wuthering Waves category illustration">
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#091126"/><stop offset="1" stop-color="#172345"/></linearGradient><radialGradient id="light"><stop stop-color="#55d8ce" stop-opacity=".48"/><stop offset="1" stop-color="#55d8ce" stop-opacity="0"/></radialGradient></defs>
+<rect width="560" height="340" rx="22" fill="url(#bg)"/><circle cx="418" cy="132" r="210" fill="url(#light)"/><g fill="none" stroke="#55d8ce" opacity=".19"><circle cx="416" cy="136" r="112"/><circle cx="416" cy="136" r="143" stroke-dasharray="3 10"/><path d="M0 310 330 0 M45 340 410 0 M496 340 560 276"/></g><g transform="translate(418 137) rotate(-8)" color="#55d8ce"><path d="M-68 -23 Q-43 -57 -17 -23 T34 -23 T85 -23 M-85 7 Q-60 -27 -34 7 T17 7 T68 7 M-68 37 Q-43 3 -17 37 T34 37 T85 37" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="22" y="22" width="516" height="296" rx="16" fill="none" stroke="#55d8ce" stroke-opacity=".24"/>
+<text x="40" y="64" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" font-weight="600" letter-spacing="4">PLATINAMO</text>
+<text x="40" y="224" fill="#ffffff" font-family="system-ui,sans-serif" font-size="76" font-weight="800" letter-spacing="-2">WuWa</text>
+<rect x="40" y="247" width="56" height="4" rx="2" fill="#55d8ce"/>
+<text x="40" y="285" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17" letter-spacing="2">GAME CATALOG</text></svg>
