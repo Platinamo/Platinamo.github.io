@@ -1,8 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const source=fs.readFileSync(path.join(root,'assets/storefront.js'),'utf8');
-const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog.json'),'utf8'));
+const source=fs.readFileSync(path.join(root,'assets/storefront-v2.js'),'utf8');
+const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog-v2.json'),'utf8'));
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attrs={};this.listeners={};this._text='';this.hidden=false;this.value='';}
  set textContent(v){this._text=v;if(v==='')this.children=[];}
@@ -20,7 +20,7 @@ async function boot(error=false){
  const ctx={document:doc,URL,fetch:async u=>{calls.push(u);return {ok:!error,status:error?500:200,json:async()=>catalog};}};
  vm.createContext(ctx);vm.runInContext(source,ctx);
  await new Promise(resolve=>setImmediate(resolve));
- assert.deepEqual(calls,['catalog.json']);
+ assert.deepEqual(calls,['catalog-v2.json']);
  return {els,filters,doc};
 }
 (async()=>{

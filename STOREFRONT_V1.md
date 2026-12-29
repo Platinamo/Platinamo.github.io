@@ -7,3 +7,5 @@ Artwork: approved, already-public Genshin Adventure Awaits artwork (900px optimi
 RSS: generated from manifest, unique content ID and real image SHA-256, single live Genshin item; held New Year item and HTML stay unpublished. Manual manifest, no automated social ingestion. 
 Security: local-only catalog/image allowlist, textContent, strict CSP meta, no eager Facebook SDK, no credentials or payments collected. GitHub Pages has no custom response-header support.
 Local tests: python3 tests/test_storefront.py; node tests/runtime_test.js. CNAME, 404, legacy payment/exchange and backend untouched.
+
+Deploy coherently: index loads immutable v2 CSS/JS and catalog-v2.json so a stale cache cannot mix v1 HTML/script with v2. Unversioned legacy assets retain v1 compatibility and no supplier art references; the current canonical public catalog is catalog-v2.json. Future incompatible changes use new immutable asset version names.
