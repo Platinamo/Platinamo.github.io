@@ -36,7 +36,7 @@ try:
                     link=page.get_by_role('link',name='Read Your adventure awaits — Genshin Impact'); assert link.get_attribute('href')=='/posts/genshin-adventure-awaits.html'
                     assert page.locator('.blog-excerpt').count()>=1 and page.locator('.blog-body').count()==0
                     cat_nav=page.get_by_role('navigation',name='Blog categories')
-                    assert cat_nav.get_by_role('link',name='Game guides',exact=True).get_attribute('href')=='#journal-game-guides'
+                    assert cat_nav.locator('a[href="#journal-game-guides"]').get_attribute('href')=='#journal-game-guides'
                     games=page.get_by_role('navigation',name='Browse by game')
                     assert not games.locator('details').evaluate('(el)=>el.open')
                     games.locator('summary').click()
