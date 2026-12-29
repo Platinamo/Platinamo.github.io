@@ -100,8 +100,11 @@ dup = live + [dict(live[0])]
 try:
     g.validate(dup, now); raise AssertionError('duplicate accepted')
 except ValueError: pass
-evil = [dict(live[0], content_id='evil-post', title='<script>alert(1)</script>')]
-feed_evil, _ = g.render(g.validate(evil, now))
+evil = [dict(live[0], content_id='evil-post', url='https://platinamo.com/posts/evil-post.html', title='<script>alert(1)</script>')]
+try:
+    g.validate(evil, now); raise AssertionError('raw HTML accepted')
+except ValueError: pass
+feed_evil, _ = g.render([(now, evil[0], B/evil[0]['image_path'])])
 assert '<script>alert' not in feed_evil and '&lt;script&gt;' in feed_evil
 # Round-2: logo size, held page absent, no Silver in feed, aliases/Bangla search, copy honesty
 logo = B/'image/PLATINAMO_white.png'
@@ -153,4 +156,21 @@ for path in ('posts/genshin-adventure-awaits.html','posts/silver-palace-now-avai
 assert 'repeat(2,minmax(0,1fr))' in (B/'assets/post-v1.css').read_text()
 assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in g.render_post(evil[0],now)
 
+# Editorial content-only contract: no arbitrary design fields or short blog bodies.
+from copy import deepcopy
+entry = live[0]
+for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'description':'x'*201}, {'related_product_ids':['not-in-catalog']}, {'sections':[{'heading':'Thin','paragraphs':['Short.']}]}, {'references':[{'label':'Bad','url':'javascript:alert(1)'}]}, {'url':'https://platinamo.com/posts/other.html'}):
+    fixture=deepcopy(entry);fixture.update(patch)
+    try:
+        g.validate([fixture],now);raise AssertionError(('invalid post accepted',patch))
+    except ValueError: pass
+page = (B/'posts/genshin-adventure-awaits.html').read_text()
+index = (B/'updates.html').read_text()
+assert 'blog-v1.css' in page and 'blog-v1.css' in index
+assert 'itemtype="https://schema.org/BlogPosting"' in page and 'itemprop="articleBody"' in page
+assert 'How to enquire with Platinamo' in page and 'How to enquire with Platinamo' not in index
+assert '/catalog.html?q=genshin-impact' in page and 'Read full article' in index
+assert '<script' not in page and '<iframe' not in page
+assert 'blog-page' not in home and 'blog-v1.css' not in html
+assert all(x in (B/'assets/blog-v1.css').read_text() for x in ('.blog-page .float{display:none}', '@media(min-width:1320px)', 'grid-template-columns:minmax(0,1fr)'))
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)

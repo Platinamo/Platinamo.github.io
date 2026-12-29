@@ -2,23 +2,23 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@@TITLE@@ | Platinamo</title><meta name="description" content="@@DESCRIPTION@@"><link rel="canonical" href="@@URL@@">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Platinamo"><meta property="og:url" content="@@URL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:image" content="@@IMAGE_URL@@">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Platinamo"><meta property="og:url" content="@@URL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:image" content="@@IMAGE_URL@@"><meta property="og:image:alt" content="@@IMAGE_ALT@@"><meta property="article:published_time" content="@@ISO_DATE@@">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="@@TITLE@@"><meta name="twitter:description" content="@@DESCRIPTION@@"><meta name="twitter:image" content="@@IMAGE_URL@@">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="/assets/storefront-v5.css"><link rel="stylesheet" href="/assets/post-v1.css"><link rel="alternate" type="application/rss+xml" title="Platinamo feed" href="/feed.xml">
+<link rel="stylesheet" href="/assets/storefront-v5.css"><link rel="stylesheet" href="/assets/post-v1.css"><link rel="stylesheet" href="/assets/blog-v1.css"><link rel="alternate" type="application/rss+xml" title="Platinamo feed" href="/feed.xml">
 </head>
-<body>
+<body class="blog-page">
 <div class="aurora" aria-hidden="true"></div>
 <header class="wrap nav">
 <a class="brand" href="/"><img src="/image/PLATINAMO_white.png" alt="Platinamo" width="220" height="74"><span class="sr">your trusted virtual companion</span></a>
 <nav class="site-nav" aria-label="Main navigation"><a href="/" data-en="Home" data-bn="হোম">Home</a><a href="/catalog.html" data-en="Catalog" data-bn="ক্যাটালগ">Catalog</a><a href="/#faq" data-en="FAQ" data-bn="সাধারণ প্রশ্ন">FAQ</a><a href="/updates.html" aria-current="page" data-en="Updates" data-bn="আপডেট">Updates</a></nav></header>
 
 <main class="wrap post-main">
-<div class="post-breadcrumb"><a href="/updates.html">‹ All updates</a><span>Platinamo / News</span></div>
-<article class="post-article">
-<header class="post-heading"><p class="eyebrow">PLATINAMO UPDATE</p>@@DATE@@<h1>@@TITLE@@</h1></header>
-@@ART@@
-<p class="post-description">@@DESCRIPTION@@</p>
+<div class="post-breadcrumb"><a href="/updates.html">‹ All updates</a><span>Platinamo / @@CATEGORY@@</span></div>
+<article class="post-article" itemscope itemtype="https://schema.org/BlogPosting">
+<div class="blog-feature"><header class="post-heading"><p class="eyebrow">@@CATEGORY@@</p>@@DATE@@<h1 itemprop="headline">@@TITLE@@</h1><p class="post-description" itemprop="description">@@DESCRIPTION@@</p></header>@@ART@@</div>
+<div class="blog-body" itemprop="articleBody">@@BODY@@@@REFERENCES@@</div>
+@@RELATED@@
 <section class="post-contact" aria-label="Order enquiry"><h2>Interested?</h2><p>Talk to our team to confirm details and availability.</p>
 <div class="post-actions" aria-label="Contact Platinamo">
 <a class="btn btn-wa" href="@@WA@@" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>

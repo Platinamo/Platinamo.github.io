@@ -9,10 +9,69 @@ import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
+CATEGORIES = {"Game news", "Game guides", "Character banners", "Product updates", "Community", "Offers", "Celebrations"}
+POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references"}
+
+def catalog():
+    return {p["id"]: p for p in json.loads((ROOT / "catalog-v3.json").read_text())}
+
+def checked_text(value, maximum, label):
+    if not isinstance(value, str) or not value.strip() or len(value) > maximum:
+        raise ValueError(f"invalid {label}")
+    # Plain text only. Template escaping is a second, independent defense.
+    if re.search(r"<[^>]*>|[\x00-\x08\x0b\x0c\x0e-\x1f]", value):
+        raise ValueError(f"markup/control characters in {label}")
+    return value
+
+def reference_url(value):
+    checked_text(value, 500, "reference URL")
+    u = urlsplit(value)
+    if (u.scheme != "https" or not u.hostname or u.username or u.password or u.fragment
+            or u.port not in (None, 443) or not re.fullmatch(r"[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+", u.hostname)
+            or not re.search(r"\.[a-zA-Z]{2,}$", u.hostname) or u.hostname.endswith((".local", ".internal"))):
+        raise ValueError("unsafe reference URL")
+    return value
+
+def validate_article(it, products):
+    checked_text(it.get("title"), 105, "title")
+    checked_text(it.get("description"), 200, "short excerpt")
+    checked_text(it.get("image_alt"), 160, "image_alt")
+    if it.get("category") not in CATEGORIES:
+        raise ValueError("invalid editorial category")
+    ids = it.get("related_product_ids")
+    if not isinstance(ids, list) or len(ids) > 3 or any(not isinstance(i, str) or i not in products for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("invalid related product IDs")
+    if it["category"] in {"Game news", "Game guides", "Character banners", "Product updates"} and not ids:
+        raise ValueError("related catalog product required")
+    sections = it.get("sections")
+    if not isinstance(sections, list) or not 2 <= len(sections) <= 8:
+        raise ValueError("need 2–8 full article sections")
+    total = 0
+    for section in sections:
+        if not isinstance(section, dict) or set(section) != {"heading", "paragraphs"}:
+            raise ValueError("section accepts heading and paragraphs only")
+        checked_text(section["heading"], 100, "section heading")
+        ps = section["paragraphs"]
+        if not isinstance(ps, list) or not 1 <= len(ps) <= 5:
+            raise ValueError("need 1–5 paragraphs per section")
+        for paragraph in ps:
+            checked_text(paragraph, 1600, "article paragraph")
+            total += len(paragraph)
+    if total < 650 or total > 9000:
+        raise ValueError("article is too thin or exceeds editorial length")
+    refs = it.get("references")
+    if not isinstance(refs, list) or len(refs) > 5:
+        raise ValueError("invalid references")
+    for ref in refs:
+        if not isinstance(ref, dict) or set(ref) != {"label", "url"}:
+            raise ValueError("reference accepts label and URL only")
+        checked_text(ref["label"], 120, "reference label")
+        reference_url(ref["url"])
+
 
 def parse_dt(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
@@ -21,23 +80,33 @@ def validate(items, now):
     if not isinstance(items, list) or not items:
         raise ValueError("manifest must be a non-empty list")
     seen_id, seen_hash, seen_url, live = set(), set(), set(), []
+    products = catalog()
     for it in items:
+        if not isinstance(it, dict) or set(it) - POST_FIELDS:
+            raise ValueError("unknown post keys; JSON is content only, not layout")
+        if it.get("status") not in {"published", "held"}:
+            raise ValueError("explicit publication status required")
         for k in ("content_id", "title", "description", "publish_at", "url"):
             if not isinstance(it.get(k), str) or not it[k] or len(it[k]) > 300:
                 raise ValueError(f"bad {k}: {it.get('content_id')}")
-        if not re.fullmatch(r"[a-z0-9-]+", it["content_id"]):
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", it["content_id"]) or len(it["content_id"]) > 100:
             raise ValueError("bad content_id")
         if it["content_id"] in seen_id:
             raise ValueError(f"duplicate content_id {it['content_id']}")
         seen_id.add(it["content_id"])
-        if not re.fullmatch(r"https://platinamo\.com/posts/[a-z0-9-]+\.html", it["url"]):
+        if it["url"] != BASE + "posts/" + it["content_id"] + ".html":
             raise ValueError(f"non-canonical url {it['url']}")
         if it['url'] in seen_url:
             raise ValueError(f"duplicate canonical URL {it['url']}")
         seen_url.add(it['url'])
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})", it["publish_at"]):
+            raise ValueError("timestamp must include explicit timezone")
         when = parse_dt(it["publish_at"])
         if it.get("status") == "held" or when > now:
+            if (ROOT / it["url"].removeprefix(BASE)).exists():
+                raise ValueError("held/future post has a deployable HTML file; remove it before publication")
             continue  # held/future: excluded, image not required yet
+        validate_article(it, products)
         p = it.get("image_path", "")
         if not re.fullmatch(r"(assets/games|image)/[A-Za-z0-9_-]+\.(jpg|png|webp)", p or ""):
             raise ValueError(f"unsafe image_path {p}")
@@ -85,9 +154,12 @@ def render_updates(live):
     cards = []
     for when, it, f in live:
         title = html.escape(it["title"]); desc = html.escape(it["description"])
-        url = html.escape(it["url"], quote=True); img = html.escape(BASE + it["image_path"], quote=True)
+        url = html.escape("/" + it["url"].removeprefix(BASE), quote=True)
+        img = html.escape("/" + it["image_path"], quote=True)
+        alt = html.escape(it["image_alt"], quote=True)
+        tag = html.escape(it["category"])
         day = when.strftime("%d %b %Y")
-        cards.append(f'<article class="update-card"><a href="{url}"><img src="{img}" width="900" height="900" loading="lazy" alt="{title}"></a><p class="fine">{day}</p><h2><a href="{url}">{title}</a></h2><p>{desc}</p></article>')
+        cards.append(f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p><time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>')
     template = (ROOT / "tools/updates-template.html").read_text()
     if template.count("<!-- LIVE_POSTS -->") != 1:
         raise ValueError("invalid updates template")
@@ -99,10 +171,23 @@ def render_post(it, when=None):
     description = html.escape(it["description"], quote=True)
     url = html.escape(it["url"], quote=True)
     image_url = html.escape(BASE + it["image_path"], quote=True)
-    artwork = f'<figure class="post-figure"><img src="{image_url}" alt="{title}" fetchpriority="high"></figure>'
-    date = f'<time datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
+    image_alt = html.escape(it["image_alt"], quote=True)
+    local_image = html.escape("/" + it["image_path"], quote=True)
+    artwork = f'<figure class="post-figure"><img itemprop="image" src="{local_image}" alt="{image_alt}" fetchpriority="high"></figure>'
+    body = "".join('<section><h2>' + html.escape(section["heading"]) + '</h2>' + "".join('<p>' + html.escape(paragraph) + '</p>' for paragraph in section["paragraphs"]) + '</section>' for section in it["sections"])
+    references = ""
+    if it["references"]:
+        references = '<section aria-label="Official references"><h2>Official references</h2><ul>' + "".join('<li><a href="' + html.escape(ref["url"], quote=True) + '" target="_blank" rel="noopener noreferrer">' + html.escape(ref["label"]) + '</a></li>' for ref in it["references"]) + '</ul></section>'
+    products = catalog(); related = ""
+    if it["related_product_ids"]:
+        links = []
+        for product_id in it["related_product_ids"]:
+            product = products[product_id]
+            links.append(f'<a href="/catalog.html?{urlencode({"q": product_id})}"><img src="/{html.escape(product["image"], quote=True)}" width="56" height="56" alt=""><span><strong>{html.escape(product["name"])}</strong><small>Explore product and confirm available options</small></span><span class="blog-arrow" aria-hidden="true">↗</span></a>')
+        related = '<section class="blog-related" aria-label="Related products"><h2>Related products</h2>' + "".join(links) + '</section>' 
+    date = f'<time itemprop="datePublished" datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
-    values = {"TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "DATE": date, "ART": artwork, "WA": wa}
+    values = {"TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():

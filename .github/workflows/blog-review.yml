@@ -1,0 +1,41 @@
+name: Blog review checks
+on:
+  pull_request:
+    paths:
+      - 'posts/**'
+      - 'tools/**'
+      - 'assets/blog-v1.css'
+      - 'updates.html'
+      - 'feed.xml'
+      - 'sitemap.xml'
+      - 'tests/**'
+      - '.github/workflows/blog-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate generated content, security and catalog
+        run: |
+          python tools/generate_feed.py --check
+          python tests/test_storefront.py
+          node tests/runtime_test.js
+      - name: Install browser testing dependency
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Check mobile and desktop layout
+        run: python tests/blog_browser_test.py
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-review-screenshots
+          path: blog-review-screenshots/
+          if-no-files-found: ignore
