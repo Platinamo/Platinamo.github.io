@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const source=fs.readFileSync(path.join(root,'assets/storefront-v3.js'),'utf8');
+const source=fs.readFileSync(path.join(root,'assets/storefront-v4.js'),'utf8');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog-v3.json'),'utf8'));
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attrs={};this.listeners={};this._text='';this.hidden=false;this.value='';}
@@ -11,13 +11,13 @@ class El{
  setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,f){this.listeners[k]=f;}
  remove(){this.removed=true;}click(){return this.listeners.click?.({currentTarget:this});}
 }
-async function boot(error=false){
+async function boot(error=false,query=""){
  const ids=['search','lang','catalogError','gameCards','subscriptionCards','gameGroup','subscriptionGroup','empty','resultCount'];
  const els=Object.fromEntries(ids.map(i=>[i,new El('div')]));
  const filters=['all','games','subscriptions'].map(f=>{const b=new El('button');b.dataset.filter=f;return b;});
  const calls=[];
  const doc={createElement:t=>new El(t),getElementById:id=>els[id],querySelectorAll:q=>q==='[data-filter]'?filters:[],documentElement:{}};
- const ctx={document:doc,URL,fetch:async u=>{calls.push(u);return {ok:!error,status:error?500:200,json:async()=>catalog};}};
+ const ctx={document:doc,URL,URLSearchParams,location:{search:query},fetch:async u=>{calls.push(u);return {ok:!error,status:error?500:200,json:async()=>catalog};}};
  vm.createContext(ctx);vm.runInContext(source,ctx);
  await new Promise(resolve=>setImmediate(resolve));
  assert.deepEqual(calls,['catalog-v3.json']);
@@ -42,6 +42,7 @@ async function boot(error=false){
  x.filters[0].click();query('গেনশিন');x.els.lang.click();assert.equal(x.doc.documentElement.lang,'bn');assert.deepEqual(names(),['Genshin Impact']);assert.match(new URL(direct(cards()[0])[0].href).searchParams.get('text'),/Genshin Impact/);
 
  x=await boot(true);assert.equal(x.els.catalogError.hidden,false);assert.equal(x.els.gameGroup.hidden,true);
- const plain={...x.doc,getElementById:id=>id==='lang'?new El('button'):null,querySelectorAll:()=>[]};const pctx={document:plain,URL,fetch:()=>{throw Error('unexpected catalog fetch')}};vm.createContext(pctx);vm.runInContext(source,pctx);
+ const plain={...x.doc,getElementById:id=>id==='lang'?new El('button'):null,querySelectorAll:()=>[]};const pctx={document:plain,URL,URLSearchParams,fetch:()=>{throw Error('unexpected catalog fetch')}};vm.createContext(pctx);vm.runInContext(source,pctx);
+ x=await boot(false,'?q=spotify');assert.equal(x.els.subscriptionCards.children.length,1);assert.equal(x.els.gameCards.children.length,0);x=await boot(false,'?group=subscriptions');assert.equal(x.els.subscriptionCards.children.length,6);assert.equal(x.els.gameCards.children.length,0);
  console.log('PASS: 23 images and direct two-channel cards, 17 games, 6 digital services, 15 availability flags, EN/BN search, category filters, unsent WhatsApp, plain Messenger, no Facebook embed, catalog failure.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

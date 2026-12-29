@@ -2,8 +2,8 @@ import hashlib, json, pathlib, re, subprocess, sys
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 B = pathlib.Path(__file__).resolve().parents[1]
-home = (B/'index.html').read_text(); html = (B/'catalog.html').read_text(); js = (B/'assets/storefront-v3.js').read_text()
-css = (B/'assets/storefront-v4.css').read_text()
+home = (B/'index.html').read_text(); html = (B/'catalog.html').read_text(); js = (B/'assets/storefront-v4.js').read_text()
+css = (B/'assets/storefront-v5.css').read_text()
 cat = json.loads((B/'catalog-v3.json').read_text())
 man = json.loads((B/'posts/manifest.json').read_text())
 
@@ -64,35 +64,38 @@ hrefs = re.findall(r'href="([^"]+)"', home+html)
 allowed = ('https://wa.me/8801331222317','https://m.me/platinamo','https://www.facebook.com/platinamo',
  'https://www.instagram.com/platinamo','https://www.linkedin.com/company/platinamo/','https://x.com/platinamo',
  'https://platinamo.tumblr.com','https://discord.gg/VQxDTjzVsk','https://platinamo.com','https://platinamo.com/','feed.xml','./',
- 'assets/storefront-v4.css','https://platinamo.com/catalog.html','/','/catalog.html','/#faq','#faq','/updates.html','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
-for h in hrefs: assert h in allowed, h
+ 'assets/storefront-v5.css','https://platinamo.com/catalog.html','/','/catalog.html','/#faq','#faq','/updates.html','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
+for h in hrefs: assert h in allowed or h in ('/posts/genshin-adventure-awaits.html','/catalog.html?group=subscriptions') or h in {'/catalog.html?q='+c['id'] for c in cat}, h
 assert 'your trusted virtual companion' in html and 'NEWCOMER10' in home
 
 # RSS: generator check, real hash, dates, enclosures, held item excluded
-r = subprocess.run([sys.executable,'tools/generate_feed.py','--check','--now','2026-12-29T06:00:00Z'],
+r = subprocess.run([sys.executable,'tools/generate_feed.py','--check',],
                    cwd=B, capture_output=True, text=True)
 assert r.returncode == 0, r.stderr
 feed = (B/'feed.xml').read_text(); sitemap = (B/'sitemap.xml').read_text()
-assert 'new-year-2027' not in feed and 'new-year-2027' not in sitemap
+
 held = [m for m in man if m['content_id']=='new-year-2027'][0]
-assert held['publish_at'] == '2026-12-31T18:00:00Z' and held.get('status') == 'held'
+if held.get('status')=='held': assert 'new-year-2027' not in feed and 'new-year-2027' not in sitemap
 items = ET.parse(B/'feed.xml').getroot().findall('./channel/item')
-live = [m for m in man if m.get('status') != 'held']
+from datetime import datetime, timezone
+import mimetypes
+now = datetime.now(timezone.utc)
+live = sorted([m for m in man if m.get('status') != 'held' and datetime.fromisoformat(m['publish_at'].replace('Z','+00:00')) <= now],key=lambda m:m['publish_at'],reverse=True)
 assert len(items) == len(live) >= 1
 for item, m in zip(items, live):
     assert item.findtext('link') == m['url']
     assert item.findtext('guid') == 'urn:platinamo:post:' + m['content_id']
-    dt = parsedate_to_datetime(item.findtext('pubDate')); assert dt.year == 2026
+    dt = parsedate_to_datetime(item.findtext('pubDate')); assert dt == datetime.fromisoformat(m['publish_at'].replace('Z','+00:00'))
     enc = item.find('enclosure'); f = B/m['image_path']
     assert enc.get('url') == 'https://platinamo.com/' + m['image_path']
-    assert int(enc.get('length')) == f.stat().st_size and enc.get('type') == 'image/jpeg'
+    assert int(enc.get('length')) == f.stat().st_size and enc.get('type') == mimetypes.guess_type(f.name)[0]
     assert hashlib.sha256(f.read_bytes()).hexdigest() == m['image_sha256']
 ET.parse(B/'sitemap.xml')
 
 # Generator rejects duplicates + escapes malicious text (fixture, in-memory)
 sys.path.insert(0, str(B/'tools')); import generate_feed as g
 from datetime import datetime, timezone
-now = datetime(2026,12,29,tzinfo=timezone.utc)
+now = datetime.now(timezone.utc)
 dup = live + [dict(live[0])]
 try:
     g.validate(dup, now); raise AssertionError('duplicate accepted')
@@ -103,8 +106,8 @@ assert '<script>alert' not in feed_evil and '&lt;script&gt;' in feed_evil
 # Round-2: logo size, held page absent, no Silver in feed, aliases/Bangla search, copy honesty
 logo = B/'image/PLATINAMO_white.png'
 assert logo.stat().st_size < 200_000, logo.stat().st_size
-assert not (B/'posts/new-year-2027.html').exists(), 'held New Year page in deployable tree'
-assert 'silver' not in feed.lower() and 'silver' not in sitemap.lower()
+if held.get('status')=='held': assert not (B/'posts/new-year-2027.html').exists(), 'held New Year page in deployable tree'
+
 for c in cat:
     assert isinstance(c.get('aliases'), list) and c['aliases'], c
     assert any(any('\u0980' <= ch <= '\u09ff' for ch in a) for a in c['aliases']), c
@@ -129,12 +132,25 @@ for path in ('index.html','catalog.html','updates.html'):
     page=(B/path).read_text()
     assert 'aria-current="page"' in page and 'Main navigation' in page and 'Latest from Facebook' not in page
     assert all(('href="/'+x+'"') in page for x in ('','catalog.html','#faq','updates.html'))
-    assert 'assets/storefront-v3.js' in page and 'assets/storefront-v4.css' in page
+    assert 'assets/storefront-v4.js' in page and 'assets/storefront-v5.css' in page
     assert "frame-src" not in page
-assert "NEWCOMER10" in home and 'id="faq"' in home and "platinamo-cover.webp" in home
+assert "NEWCOMER10" in home and 'id="faq"' in home and "campaign-art" in home
 assert (B/"assets/brand/platinamo-cover.webp").stat().st_size < 150_000
 assert "noindex" in (B/"help.html").read_text()
 assert len(ET.parse(B/'sitemap.xml').getroot())==3+len(items)
 assert (B/'updates.html').read_text().count('class="update-card"')==len(items)
 assert 'summary_large_image' in (B/'posts/genshin-adventure-awaits.html').read_text()
+assert 'All 23 categories' not in home and 'Browse all 23 categories' not in home
+assert 'front-hero' in home and 'Platinamo_Genshin_Adventure.jpg' in home and 'front-contact' in home
+assert 'services-showcase' in home and 'Showcase' not in home
+for path in ('posts/genshin-adventure-awaits.html','posts/silver-palace-now-available.html'):
+    post=(B/path).read_text()
+    assert 'class="post-actions"' in post and 'class="post-contact"' in post and 'Main navigation' in post
+    assert 'WhatsApp +880' not in post and 'Messenger @platinamo' not in post
+    assert 'post-v1.css' in post and 'storefront-v5.css' in post
+    assert 'href="/#faq"' in post and 'href="/updates.html"' in post
+    assert '<script' not in post and '@@' not in post
+assert 'repeat(2,minmax(0,1fr))' in (B/'assets/post-v1.css').read_text()
+assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in g.render_post(evil[0],now)
+
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)

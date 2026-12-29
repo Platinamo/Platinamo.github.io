@@ -9,6 +9,7 @@ import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
+from urllib.parse import urlencode
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
@@ -19,7 +20,7 @@ def parse_dt(s):
 def validate(items, now):
     if not isinstance(items, list) or not items:
         raise ValueError("manifest must be a non-empty list")
-    seen_id, seen_hash, live = set(), set(), []
+    seen_id, seen_hash, seen_url, live = set(), set(), set(), []
     for it in items:
         for k in ("content_id", "title", "description", "publish_at", "url"):
             if not isinstance(it.get(k), str) or not it[k] or len(it[k]) > 300:
@@ -31,6 +32,9 @@ def validate(items, now):
         seen_id.add(it["content_id"])
         if not re.fullmatch(r"https://platinamo\.com/posts/[a-z0-9-]+\.html", it["url"]):
             raise ValueError(f"non-canonical url {it['url']}")
+        if it['url'] in seen_url:
+            raise ValueError(f"duplicate canonical URL {it['url']}")
+        seen_url.add(it['url'])
         when = parse_dt(it["publish_at"])
         if it.get("status") == "held" or when > now:
             continue  # held/future: excluded, image not required yet
@@ -89,6 +93,18 @@ def render_updates(live):
         raise ValueError("invalid updates template")
     return template.replace("<!-- LIVE_POSTS -->", "\n".join(cards))
     
+def render_post(it, when=None):
+    template = (ROOT / "tools/post-template.html").read_text()
+    title = html.escape(it["title"], quote=True)
+    description = html.escape(it["description"], quote=True)
+    url = html.escape(it["url"], quote=True)
+    image_url = html.escape(BASE + it["image_path"], quote=True)
+    artwork = f'<figure class="post-figure"><img src="{image_url}" alt="{title}" fetchpriority="high"></figure>'
+    date = f'<time datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
+    wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
+    values = {"TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "DATE": date, "ART": artwork, "WA": wa}
+    return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", default=None, help="ISO time; default: current UTC")
@@ -99,14 +115,16 @@ def main():
     live = validate(items, now)
     feed, sitemap = render(live)
     updates = render_updates(live)
+    outputs = [("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)]
+    for when, it, _ in live:
+        outputs.append((it["url"].removeprefix(BASE), render_post(it, when)))
     if a.check:
-        for name, want in (("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)):
+        for name, want in outputs:
             if (ROOT / name).read_text() != want:
                 print(f"STALE {name}: rerun tools/generate_feed.py", file=sys.stderr); return 1
         print(f"OK feed check: {len(live)} live item(s)"); return 0
-    (ROOT / "feed.xml").write_text(feed)
-    (ROOT / "sitemap.xml").write_text(sitemap)
-    (ROOT / "updates.html").write_text(updates)
+    for name, content in outputs:
+        (ROOT / name).write_text(content)
     print(f"OK wrote feed.xml + sitemap.xml: {len(live)} live item(s)")
     return 0
 
