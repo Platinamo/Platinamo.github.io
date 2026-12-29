@@ -9,10 +9,72 @@ import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
+CATEGORIES = {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
+SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
+POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
+
+def catalog():
+    return {p["id"]: p for p in json.loads((ROOT / "catalog-v3.json").read_text())}
+
+def checked_text(value, maximum, label):
+    if not isinstance(value, str) or not value.strip() or len(value) > maximum:
+        raise ValueError(f"invalid {label}")
+    # Plain text only. Template escaping is a second, independent defense.
+    if re.search(r"<[^>]*>|[\x00-\x08\x0b\x0c\x0e-\x1f]", value):
+        raise ValueError(f"markup/control characters in {label}")
+    return value
+
+def reference_url(value):
+    checked_text(value, 500, "reference URL")
+    u = urlsplit(value)
+    if (u.scheme != "https" or not u.hostname or u.username or u.password or u.fragment
+            or u.port not in (None, 443) or not re.fullmatch(r"[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+", u.hostname)
+            or not re.search(r"\.[a-zA-Z]{2,}$", u.hostname) or u.hostname.endswith((".local", ".internal"))):
+        raise ValueError("unsafe reference URL")
+    return value
+
+def validate_article(it, products):
+    checked_text(it.get("title"), 105, "title")
+    checked_text(it.get("description"), 200, "short excerpt")
+    checked_text(it.get("image_alt"), 160, "image_alt")
+    if it.get("category") not in CATEGORIES:
+        raise ValueError("invalid editorial category")
+    if it.get("spoiler_level") not in SPOILER_LABELS:
+        raise ValueError("explicit spoiler classification required")
+    ids = it.get("related_product_ids")
+    if not isinstance(ids, list) or len(ids) > 3 or any(not isinstance(i, str) or i not in products for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("invalid related product IDs")
+    if it["category"] in {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates"} and not ids:
+        raise ValueError("related catalog product required")
+    sections = it.get("sections")
+    if not isinstance(sections, list) or not 2 <= len(sections) <= 8:
+        raise ValueError("need 2–8 full article sections")
+    total = 0
+    for section in sections:
+        if not isinstance(section, dict) or set(section) != {"heading", "paragraphs"}:
+            raise ValueError("section accepts heading and paragraphs only")
+        checked_text(section["heading"], 100, "section heading")
+        ps = section["paragraphs"]
+        if not isinstance(ps, list) or not 1 <= len(ps) <= 5:
+            raise ValueError("need 1–5 paragraphs per section")
+        for paragraph in ps:
+            checked_text(paragraph, 1600, "article paragraph")
+            total += len(paragraph)
+    if total < 650 or total > 9000:
+        raise ValueError("article is too thin or exceeds editorial length")
+    refs = it.get("references")
+    if not isinstance(refs, list) or len(refs) > 5:
+        raise ValueError("invalid references")
+    for ref in refs:
+        if not isinstance(ref, dict) or set(ref) != {"label", "url"}:
+            raise ValueError("reference accepts label and URL only")
+        checked_text(ref["label"], 120, "reference label")
+        reference_url(ref["url"])
+
 
 def parse_dt(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
@@ -21,23 +83,33 @@ def validate(items, now):
     if not isinstance(items, list) or not items:
         raise ValueError("manifest must be a non-empty list")
     seen_id, seen_hash, seen_url, live = set(), set(), set(), []
+    products = catalog()
     for it in items:
+        if not isinstance(it, dict) or set(it) - POST_FIELDS:
+            raise ValueError("unknown post keys; JSON is content only, not layout")
+        if it.get("status") not in {"published", "held"}:
+            raise ValueError("explicit publication status required")
         for k in ("content_id", "title", "description", "publish_at", "url"):
             if not isinstance(it.get(k), str) or not it[k] or len(it[k]) > 300:
                 raise ValueError(f"bad {k}: {it.get('content_id')}")
-        if not re.fullmatch(r"[a-z0-9-]+", it["content_id"]):
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", it["content_id"]) or len(it["content_id"]) > 100:
             raise ValueError("bad content_id")
         if it["content_id"] in seen_id:
             raise ValueError(f"duplicate content_id {it['content_id']}")
         seen_id.add(it["content_id"])
-        if not re.fullmatch(r"https://platinamo\.com/posts/[a-z0-9-]+\.html", it["url"]):
+        if it["url"] != BASE + "posts/" + it["content_id"] + ".html":
             raise ValueError(f"non-canonical url {it['url']}")
         if it['url'] in seen_url:
             raise ValueError(f"duplicate canonical URL {it['url']}")
         seen_url.add(it['url'])
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})", it["publish_at"]):
+            raise ValueError("timestamp must include explicit timezone")
         when = parse_dt(it["publish_at"])
         if it.get("status") == "held" or when > now:
+            if (ROOT / it["url"].removeprefix(BASE)).exists():
+                raise ValueError("held/future post has a deployable HTML file; remove it before publication")
             continue  # held/future: excluded, image not required yet
+        validate_article(it, products)
         p = it.get("image_path", "")
         if not re.fullmatch(r"(assets/games|image)/[A-Za-z0-9_-]+\.(jpg|png|webp)", p or ""):
             raise ValueError(f"unsafe image_path {p}")
@@ -74,35 +146,91 @@ def render(live):
             "<title>Platinamo</title><link>https://platinamo.com/</link>"
             "<description>Platinamo updates — your trusted virtual companion</description>"
             + "".join(items) + "</channel></rss>\n")
-    urls = [BASE, BASE+"catalog.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live]
+    urls = [BASE, BASE+"catalog.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live] + [BASE+"updates/"+game+".html" for game in game_archives(live)]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                + "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
                + "</urlset>\n")
     return feed, sitemap
 
-def render_updates(live):
-    cards = []
+def game_archives(live):
+    products = catalog()
+    archives = {}
+    for entry in live:
+        for product_id in entry[1]["related_product_ids"]:
+            if products[product_id]["group"] == "games":
+                archives.setdefault(product_id, []).append(entry)
+    return archives
+
+def category_slug(category):
+    return re.sub(r"[^a-z0-9]+", "-", category.lower()).strip("-")
+
+def render_updates(live, selected_game=None, all_live=None):
+    products = catalog()
+    archives = game_archives(live if all_live is None else all_live)
+    game_links = ['<a href="/updates.html"' + (' aria-current="page"' if selected_game is None else '') + '>All games &amp; updates</a>']
+    for game in archives:
+        name = html.escape(products[game]["name"])
+        active = ' aria-current="page"' if game == selected_game else ''
+        game_links.append(f'<a href="/updates/{game}.html"{active}>{name}</a>')
+    game_nav = '<nav class="blog-categories blog-games" aria-label="Browse by game"><span>Browse by game</span><div>' + "".join(game_links) + '</div></nav>' if archives else ""
+    groups = {}
     for when, it, f in live:
         title = html.escape(it["title"]); desc = html.escape(it["description"])
-        url = html.escape(it["url"], quote=True); img = html.escape(BASE + it["image_path"], quote=True)
+        url = html.escape("/" + it["url"].removeprefix(BASE), quote=True)
+        img = html.escape("/" + it["image_path"], quote=True)
+        alt = html.escape(it["image_alt"], quote=True)
+        tag = html.escape(it["category"])
         day = when.strftime("%d %b %Y")
-        cards.append(f'<article class="update-card"><a href="{url}"><img src="{img}" width="900" height="900" loading="lazy" alt="{title}"></a><p class="fine">{day}</p><h2><a href="{url}">{title}</a></h2><p>{desc}</p></article>')
+        spoiler = SPOILER_LABELS[it["spoiler_level"]]
+        badge = f'<span class="blog-spoiler">{html.escape(spoiler)}</span>' if spoiler else ""
+        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
+        groups.setdefault(it["category"], []).append(card)
+    links = "".join(f'<a href="#journal-{category_slug(cat)}">{html.escape(cat)}</a>' for cat in groups)
+    navigation = f'<nav class="blog-categories" aria-label="Blog categories"><span>Explore by category</span><div>{links}</div></nav>' if groups else ""
+    sections = []
+    for i, (cat, cards) in enumerate(groups.items()):
+        featured = " blog-category-featured" if i == 0 else ""
+        slug = category_slug(cat)
+        sections.append(f'<section class="blog-category{featured}" id="journal-{slug}" aria-labelledby="category-{slug}"><h2 class="blog-category-heading" id="category-{slug}">{html.escape(cat)}</h2><div class="updates-grid">{"".join(cards)}</div></section>')
+    content = navigation + "\n".join(sections)
+    if not groups:
+        content = '<p class="fine">New stories and updates are coming soon.</p>'
     template = (ROOT / "tools/updates-template.html").read_text()
     if template.count("<!-- LIVE_POSTS -->") != 1:
         raise ValueError("invalid updates template")
-    return template.replace("<!-- LIVE_POSTS -->", "\n".join(cards))
-    
+    name = products[selected_game]["name"] if selected_game else None
+    title = f"{name} Journal" if name else "Latest updates"
+    description = f"Explore {name} news, characters, lore, world and gameplay guides from Platinamo." if name else "Game news, adventures, guides and discoveries. Explore what matters to your next adventure."
+    canonical = BASE + ("updates/"+selected_game+".html" if selected_game else "updates.html")
+    values = {"ARCHIVE_TITLE": html.escape(title, quote=True), "ARCHIVE_TITLE_BN": html.escape(title if name else "সর্বশেষ আপডেট", quote=True), "ARCHIVE_DESCRIPTION": html.escape(description, quote=True), "ARCHIVE_DESCRIPTION_BN": html.escape(description if name else "গেমের খবর, গাইড ও নতুন অভিজ্ঞতা।", quote=True), "ARCHIVE_CANONICAL": html.escape(canonical, quote=True)}
+    return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template).replace("<!-- LIVE_POSTS -->", game_nav+content)
+
 def render_post(it, when=None):
     template = (ROOT / "tools/post-template.html").read_text()
     title = html.escape(it["title"], quote=True)
     description = html.escape(it["description"], quote=True)
     url = html.escape(it["url"], quote=True)
     image_url = html.escape(BASE + it["image_path"], quote=True)
-    artwork = f'<figure class="post-figure"><img src="{image_url}" alt="{title}" fetchpriority="high"></figure>'
-    date = f'<time datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
+    image_alt = html.escape(it["image_alt"], quote=True)
+    local_image = html.escape("/" + it["image_path"], quote=True)
+    artwork = f'<figure class="post-figure"><img itemprop="image" src="{local_image}" alt="{image_alt}" fetchpriority="high"></figure>'
+    body = "".join('<section><h2>' + html.escape(section["heading"]) + '</h2>' + "".join('<p>' + html.escape(paragraph) + '</p>' for paragraph in section["paragraphs"]) + '</section>' for section in it["sections"])
+    references = ""
+    if it["references"]:
+        references = '<section aria-label="Official references"><h2>Official references</h2><ul>' + "".join('<li><a href="' + html.escape(ref["url"], quote=True) + '" target="_blank" rel="noopener noreferrer">' + html.escape(ref["label"]) + '</a></li>' for ref in it["references"]) + '</ul></section>'
+    products = catalog(); related = ""
+    if it["related_product_ids"]:
+        links = []
+        for product_id in it["related_product_ids"]:
+            product = products[product_id]
+            links.append(f'<a href="/catalog.html?{urlencode({"q": product_id})}"><img src="/{html.escape(product["image"], quote=True)}" width="56" height="56" alt=""><span><strong>{html.escape(product["name"])}</strong><small>Explore product and confirm available options</small></span><span class="blog-arrow" aria-hidden="true">↗</span></a>')
+        related = '<section class="blog-related" aria-label="Related products"><h2>Related products</h2>' + "".join(links) + '</section>' 
+    date = f'<time itemprop="datePublished" datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
-    values = {"TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "DATE": date, "ART": artwork, "WA": wa}
+    spoiler = SPOILER_LABELS[it["spoiler_level"]]
+    warning = f'<aside class="blog-spoiler-warning" aria-label="Spoiler warning">{html.escape(spoiler)}: this article discusses story details. Continue only if you are caught up.</aside>' if spoiler else ""
+    values = {"SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():
@@ -116,6 +244,11 @@ def main():
     feed, sitemap = render(live)
     updates = render_updates(live)
     outputs = [("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)]
+    for game, entries in game_archives(live).items():
+        outputs.append(("updates/" + game + ".html", render_updates(entries, game, live)))
+    expected_archives = {name for name, _ in outputs if name.startswith("updates/")}
+    if any(str(path.relative_to(ROOT)) not in expected_archives for path in (ROOT / "updates").glob("*.html")):
+        raise ValueError("stale game archive; remove obsolete generated archive before publishing")
     for when, it, _ in live:
         outputs.append((it["url"].removeprefix(BASE), render_post(it, when)))
     if a.check:
@@ -124,7 +257,9 @@ def main():
                 print(f"STALE {name}: rerun tools/generate_feed.py", file=sys.stderr); return 1
         print(f"OK feed check: {len(live)} live item(s)"); return 0
     for name, content in outputs:
-        (ROOT / name).write_text(content)
+        target = ROOT / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
     print(f"OK wrote feed.xml + sitemap.xml: {len(live)} live item(s)")
     return 0
 

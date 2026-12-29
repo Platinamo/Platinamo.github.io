@@ -2,11 +2,46 @@
   {
     "content_id": "genshin-adventure-awaits",
     "title": "Your adventure awaits — Genshin Impact",
-    "description": "Genshin Impact top-ups at Platinamo, your trusted virtual companion. Message to order.",
+    "description": "Get ready for your next Genshin adventure: plan your budget, choose an appropriate top-up or subscription, and enquire with Platinamo.",
     "publish_at": "2026-12-28T14:00:00Z",
     "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
     "image_path": "assets/games/Platinamo_Genshin_Adventure.jpg",
-    "image_sha256": "3421ffb0fc491fee5824a68a6e562ca39237baf87bec3d8219c3ab09217a75b9"
+    "image_sha256": "3421ffb0fc491fee5824a68a6e562ca39237baf87bec3d8219c3ab09217a75b9",
+    "status": "published",
+    "category": "Game guides",
+    "image_alt": "Platinamo Genshin Impact campaign artwork: Your adventure awaits",
+    "related_product_ids": [
+      "genshin-impact"
+    ],
+    "sections": [
+      {
+        "heading": "Plan your next adventure",
+        "paragraphs": [
+          "A new Genshin Impact banner can make it tempting to spend immediately. Before you top up, decide what you want to work toward and what budget you are comfortable spending. Check the current in-game notices and your account balance first, so you can choose an option that makes sense for you.",
+          "Platinamo offers Genshin Impact top-up and monthly subscription enquiries. The right option depends on your account, region and the purchase you have in mind. Our team confirms the current available options and amount before you proceed."
+        ]
+      },
+      {
+        "heading": "Choose the option that fits your plans",
+        "paragraphs": [
+          "If you are planning a one-time purchase, ask about top-up options. If you prefer a longer-term plan, ask about the available subscription option and its terms. Compare what is actually included and confirm the details before making payment.",
+          "For the latest game information and event timing, use the official Genshin Impact listing or in-game notices rather than assuming every banner or offer is still active."
+        ]
+      },
+      {
+        "heading": "How to enquire with Platinamo",
+        "paragraphs": [
+          "Open the Genshin Impact category below and contact us on WhatsApp or Messenger. Tell us the game and the type of purchase you are interested in. We will confirm the available method, region, price and any applicable requirements before you decide."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Genshin Impact · official publisher listing",
+        "url": "https://apps.apple.com/us/app/genshin-impact/id1517783697?uo=4"
+      }
+    ],
+    "spoiler_level": "none"
   },
   {
     "content_id": "new-year-2027",
