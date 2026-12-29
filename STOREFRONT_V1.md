@@ -16,3 +16,9 @@ Local review:
 Tests:
   python3 tests/test_storefront.py
 Note: existing CNAME, 404.html, payment.html, exchange.html untouched.
+
+Redesign (Mehedi-approved preview, 2026-12-29): premium dark gacha style, glass cards,
+gradient icon buttons, icon-only floating WhatsApp/Messenger, footer social icons with
+hyperlinked contacts. Messenger Customer Chat plugin page_id 827561344080060
+(platinamo.com whitelisted; fallback m.me icon if blocked). WhatsApp is wa.me
+click-to-chat (no official embeddable chat box). No 'enquiry only' / 'Bangladesh first' copy.
