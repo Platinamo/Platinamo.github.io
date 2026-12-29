@@ -1,56 +1,1122 @@
 [
-  {
-    "content_id": "genshin-adventure-awaits",
-    "title": "Your adventure awaits — Genshin Impact",
-    "description": "Get ready for your next Genshin adventure: plan your budget, choose an appropriate top-up or subscription, and enquire with Platinamo.",
-    "publish_at": "2026-12-28T14:00:00Z",
-    "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
-    "image_path": "assets/games/Platinamo_Genshin_Adventure.jpg",
-    "image_sha256": "3421ffb0fc491fee5824a68a6e562ca39237baf87bec3d8219c3ab09217a75b9",
-    "status": "published",
-    "category": "Game guides",
-    "image_alt": "Platinamo Genshin Impact campaign artwork: Your adventure awaits",
-    "related_product_ids": [
-      "genshin-impact"
+ {
+  "content_id": "genshin-adventure-awaits",
+  "title": "Your adventure awaits — Genshin Impact",
+  "description": "Get ready for your next Genshin adventure: plan your budget, choose an appropriate top-up or subscription, and enquire with Platinamo.",
+  "publish_at": "2026-12-28T14:00:16Z",
+  "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
+  "image_path": "assets/games/Platinamo_Genshin_Adventure.jpg",
+  "image_sha256": "3421ffb0fc491fee5824a68a6e562ca39237baf87bec3d8219c3ab09217a75b9",
+  "status": "published",
+  "category": "Game guides",
+  "image_alt": "Platinamo Genshin Impact campaign artwork: Your adventure awaits",
+  "related_product_ids": [
+   "genshin-impact"
+  ],
+  "sections": [
+   {
+    "heading": "Plan your next adventure",
+    "paragraphs": [
+     "A new Genshin Impact banner can make it tempting to spend immediately. Before you top up, decide what you want to work toward and what budget you are comfortable spending. Check the current in-game notices and your account balance first, so you can choose an option that makes sense for you.",
+     "Platinamo offers Genshin Impact top-up and monthly subscription enquiries. The right option depends on your account, region and the purchase you have in mind. Our team confirms the current available options and amount before you proceed."
     ],
-    "sections": [
-      {
-        "heading": "Plan your next adventure",
-        "paragraphs": [
-          "A new Genshin Impact banner can make it tempting to spend immediately. Before you top up, decide what you want to work toward and what budget you are comfortable spending. Check the current in-game notices and your account balance first, so you can choose an option that makes sense for you.",
-          "Platinamo offers Genshin Impact top-up and monthly subscription enquiries. The right option depends on your account, region and the purchase you have in mind. Our team confirms the current available options and amount before you proceed."
-        ]
-      },
-      {
-        "heading": "Choose the option that fits your plans",
-        "paragraphs": [
-          "If you are planning a one-time purchase, ask about top-up options. If you prefer a longer-term plan, ask about the available subscription option and its terms. Compare what is actually included and confirm the details before making payment.",
-          "For the latest game information and event timing, use the official Genshin Impact listing or in-game notices rather than assuming every banner or offer is still active."
-        ]
-      },
-      {
-        "heading": "How to enquire with Platinamo",
-        "paragraphs": [
-          "Open the Genshin Impact category below and contact us on WhatsApp or Messenger. Tell us the game and the type of purchase you are interested in. We will confirm the available method, region, price and any applicable requirements before you decide."
-        ]
-      }
+    "illustration": null
+   },
+   {
+    "heading": "Choose the option that fits your plans",
+    "paragraphs": [
+     "If you are planning a one-time purchase, ask about top-up options. If you prefer a longer-term plan, ask about the available subscription option and its terms. Compare what is actually included and confirm the details before making payment.",
+     "For the latest game information and event timing, use the official Genshin Impact listing or in-game notices rather than assuming every banner or offer is still active."
     ],
-    "references": [
-      {
-        "label": "Genshin Impact · official publisher listing",
-        "url": "https://apps.apple.com/us/app/genshin-impact/id1517783697?uo=4"
-      }
+    "illustration": null
+   },
+   {
+    "heading": "How to enquire with Platinamo",
+    "paragraphs": [
+     "Open the Genshin Impact category below and contact us on WhatsApp or Messenger. Tell us the game and the type of purchase you are interested in. We will confirm the available method, region, price and any applicable requirements before you decide."
     ],
-    "spoiler_level": "none"
-  },
-  {
-    "content_id": "new-year-2027",
-    "title": "Happy New Year 2027 from Platinamo",
-    "description": "New year, new pulls, new luck. Thank you for trusting Platinamo since 2017.",
-    "publish_at": "2026-12-31T18:00:00Z",
-    "status": "held",
-    "url": "https://platinamo.com/posts/new-year-2027.html",
-    "image_path": "",
-    "image_sha256": ""
-  }
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Genshin Impact · official publisher listing",
+    "url": "https://apps.apple.com/us/app/genshin-impact/id1517783697?uo=4"
+   },
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0PFzgvXDqhrCtHnp6ZuhGRTMeVRzwT2YeWGDaZKYZTtw5k7oRhnDN7MzJMGLHNx5Kl/"
+   }
+  ],
+  "spoiler_level": "none"
+ },
+ {
+  "content_id": "ellen-astra-yao",
+  "status": "published",
+  "publish_at": "2026-12-23T14:00:01Z",
+  "url": "https://platinamo.com/posts/ellen-astra-yao.html",
+  "category": "Character spotlight",
+  "spoiler_level": "none",
+  "title": "Ellen & Astra Yao Spotlight",
+  "description": "A shark maid who would rather finish early, and a singer who turns a fight into a performance — which one has your heart?",
+  "image_path": "assets/posts/ellen-astra-yao.jpg",
+  "image_sha256": "d658ef7f006cea8e6ad386d29e43a437b578be2a35ac35c4179fe8fc86dcf89f",
+  "image_alt": "Ellen & Astra Yao Spotlight — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Some characters win you over with spectacle. Others do it with one tired expression that says, quite clearly, that they would rather be anywhere else. Ellen and Astra Yao sit at opposite ends of that scale, which makes putting them side by side so much fun. One is all sharp edges and reluctant duty; the other walks in like the lights were already waiting for her.",
+     "That contrast is why the choice is rarely just about numbers: the agent who takes over the field, or the one who makes everybody around her better?"
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Ellen Joe is an Ice Attack agent from Victoria Housekeeping Co., and yes, the shark tail and maid outfit are doing a lot of the first-impression work. Stay with her a little longer, though, and the appeal becomes her attitude. She is efficient, blunt and famously not interested in overtime. Work gets done, properly and quickly, so she can stop working. Honestly, many of us respect the principle.",
+     "In combat she is built around movement and those oversized scissors. Her Roaming state lets her glide around enemies, charge up, and build Flash Freeze charges. Spend those charges and her basic attacks turn into heavy Ice slashes, with the later hits carrying much of the payoff. It feels less like standing still and trading blows, and more like circling prey until the exact moment to bite."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Astra Yao comes from the opposite world. A celebrated singer in New Eridu, associated with Stars of Lyra, she brings stage presence into a Hollow without ever seeming out of place. Where Ellen wants the job finished, Astra seems to enjoy the moment itself — the song, the attention, and the small drama of making an entrance.",
+     "Her gameplay matches that personality beautifully. As an Ether Support, she can enter her singing state, Idyllic Cadenza, and stay present while you switch to other agents. From there she strengthens the squad, helps open up Quick Assist opportunities, and can contribute healing and extra Chain Attack moments. She does not need to hog the field to change a fight; she changes the rhythm of the whole team."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Pick Ellen if you love being in control of the damage yourself: dashing, charging, freezing the moment, then cutting through it. Pick Astra if you enjoy building a team around a favourite damage dealer and watching that character suddenly perform at a higher level. Neither answer is wrong, and plenty of players will quietly want both for very different reasons.",
+     "Tell us where you stand. Are you team Ellen, team Astra, or are you saving and hoping the gacha gods are kind? If you are preparing a pull and want help topping up, message Platinamo with the game and pack you have in mind, and our team will confirm the details with you before anything is paid."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0KXkzyEr5XqCYEAtYTpfLJzDHfnKvJ2xwKMkWmSL4R5dyYPWGyYp2RgD9P3ibgLL2l/"
+   }
+  ]
+ },
+ {
+  "content_id": "anastasya-vs-danica-poll",
+  "status": "published",
+  "publish_at": "2026-12-19T14:00:01Z",
+  "url": "https://platinamo.com/posts/anastasya-vs-danica-poll.html",
+  "category": "Character spotlight",
+  "spoiler_level": "light",
+  "title": "Anastasya vs Danica — Who Are You Pulling For?",
+  "description": "The Cryo bow or the Electro claymore? The ruler's presence or the head maid's loyalty? Our community poll needs your vote.",
+  "image_path": "assets/posts/anastasya-vs-danica-poll.jpg",
+  "image_sha256": "2b1521a0a689a412c29bd761469dc321d6e763d63c2cf83e2a346bea163eb5a3",
+  "image_alt": "Anastasya vs Danica — Who Are You Pulling For? — Platinamo banner",
+  "related_product_ids": [
+   "genshin-impact"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Every so often, Genshin Impact gives us two characters who feel designed to start arguments in the group chat. Anastasya and Danica are exactly that kind of pair. One carries the weight and mystery of Snezhnaya's ruler, the Tsaritsa. The other serves that court as its head maid, claymore in hand. Majesty on one side, devoted service on the other — and both look ready for a fight.",
+     "So we are putting it to you. Not just who looks better in the splash art — although that counts — but who fits your account and how you play."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Anastasya is presented as a five-star Cryo bow user, and her previewed kit has an interesting flexibility to it. Depending on how you use her Elemental Skill, she can take a more active role on the field or step back and support the party from off-field, with a CRIT DMG bonus for the team in the mix. That kind of dual identity is attractive if you like a character who can adapt as your roster grows.",
+     "There is also the lore pull, and we should not pretend it is small. Players have wondered about the Tsaritsa for a long time, so seeing Anastasya step into the playable spotlight carries a different weight from an ordinary debut. If you collect characters for story significance as much as strength, she is hard to ignore."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Danica, a five-star Electro claymore user, brings a more grounded kind of appeal. Her previewed kit revolves around her anchor, lowering enemy resistance — particularly around Cryo and Electro — and then choosing between protecting the team with a shield or leaning into Electro damage herself. Her Burst can support the party's attack or strengthen her own contribution, depending on the form and situation.",
+     "That makes her feel like the dependable one, which fits the head maid idea perfectly. She is there to keep the household standing while everyone else makes a scene. If your favourite carry is already built and what you really need is someone to make that carry safer and stronger, Danica may quietly be the smarter pull."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Here is our honest way to decide. If you need a flexible Cryo centrepiece, or the Tsaritsa's story moment matters to you, lean Anastasya. If you already have a Cryo or Electro damage dealer you love and want resistance shred, shielding and support around them, lean Danica. And if you simply fell for a design at first sight, that is a valid reason too — this is a game, not an exam.",
+     "Now it is your turn: Anastasya or Danica, and what decided it for you? Drop your vote in the comments and defend your pick. If you are planning wishes and want a top-up arranged calmly, message Platinamo first and we will confirm the pack and amount with you before payment."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid028xS9fqMcNiJVwR6Qs9XtSaQGDJC1cAHVAGyuahH4LmSukPFApKCQG36y5ftZUHgZl/"
+   }
+  ]
+ },
+ {
+  "content_id": "year-end-lottery",
+  "status": "published",
+  "publish_at": "2026-12-24T14:00:06Z",
+  "url": "https://platinamo.com/posts/year-end-lottery.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Year-End Lottery at Platinamo",
+  "description": "Your year-end purchase could also put your name in the draw — here is exactly how the Platinamo lottery works.",
+  "image_path": "assets/posts/year-end-lottery.jpg",
+  "image_sha256": "86348c8572634f6ad107785e9e0a5b95ed6e07ec5dffeb7bbccf901889ed0c3b",
+  "image_alt": "Year-End Lottery at Platinamo — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "December has a particular feeling for gamers. New banners, holiday events, friends coming back online, and that familiar promise that this time we will definitely save our pulls for later. At Platinamo, we wanted to add one more small reason to smile before the year closes, so our Year-End Lottery is running for qualifying purchases.",
+     "It is simple on purpose. There is no separate game to learn and no long form to fill in. If you were already planning a top-up or another purchase with us, that purchase can also earn you entries into the draw. Think of it as a bonus attached to something you were going to do anyway, not a reason to overspend."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "The rule is clear: a $5 purchase equals 1 entry. So if your confirmed purchase reaches that level, you receive an entry; larger qualifying purchases earn entries accordingly, based on the same $5-per-entry rule. If you are ever unsure how many entries your order gives you, ask our team in chat before you pay and we will confirm it with you directly.",
+     "As always, message us on WhatsApp or Messenger with the game and pack you want. Our team confirms the product, method and amount before payment, and payment should only be made through the verified bKash Merchant instructions given by our staff. Your order is then completed and confirmed in chat, so keep that conversation handy as your record."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Please note the closing time carefully: entries close on 31 December at 11:30 Bangladesh time. Purchases confirmed after that point will not be added to this draw, so if you are planning an order, do not leave it to the final rushed minutes. A calm order earlier is better for you and for our team.",
+     "The winner will be announced after 31 December at 23:59 Bangladesh time. That gap gives us time to close entries properly, check the list and make the announcement fairly. Please wait for the official announcement from Platinamo rather than trusting screenshots or messages from anyone else claiming you have won."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "A quick, friendly reminder from us: buy what you actually need for the game you love. A lottery entry is a lovely extra, but it should never push you into a purchase that does not fit your budget. We would rather help you choose the right pack than watch you regret a bigger one.",
+     "If you are ready, send us a message and tell us what you are topping up for — a favourite banner, a subscription, or a gift for a friend. We will confirm everything step by step, complete your order, and make sure your qualifying entries are counted before entries close. Good luck, and thank you for spending another year with Platinamo."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid02Wqg4dEtKtTvfrE5TfbGrpfKCTzxLPqaZmMDs6L1uUop3HxydXL2tDdaguxZaNTVxl/"
+   }
+  ]
+ },
+ {
+  "content_id": "ellen-spotlight",
+  "status": "published",
+  "publish_at": "2026-12-21T14:00:02Z",
+  "url": "https://platinamo.com/posts/ellen-spotlight.html",
+  "category": "Character spotlight",
+  "spoiler_level": "none",
+  "title": "Ellen Spotlight",
+  "description": "Shark maid energy, giant scissors, no interest in overtime — Ellen deserves a closer look.",
+  "image_path": "assets/posts/ellen-spotlight.jpg",
+  "image_sha256": "de8385d1967cd2e310791562d34705c69af844864c804489b3108435a32d90aa",
+  "image_alt": "Ellen Spotlight — Platinamo banner",
+  "related_product_ids": [
+   "zenless-zone-zero"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Let us be honest about how most of us met Ellen. We saw the maid outfit, the shark tail, the enormous scissors, and the expression of someone who has already decided this conversation is taking too long. It is an unforgettable design, and Zenless Zone Zero knew exactly what it was doing. Ellen looks cute, dangerous and mildly annoyed all at once.",
+     "But a design alone does not keep a character loved. Ellen stays memorable because everything about her points in the same direction. She works for Victoria Housekeeping Co., an agency whose staff handle far more than ordinary housework, and she approaches every job with the same philosophy: do it efficiently, do it properly, and finish on time."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Ellen is not the cheerful, eager hero type. She can seem lazy at first glance, but that is not quite right. She values her time and protects it. If a task can be done well without unnecessary drama, that is how she will do it. In a cast full of big personalities, her dry, tired honesty feels refreshingly human.",
+     "There is also a nice contrast between her everyday life and her work. She is a student as well as a Victoria Housekeeping agent, balancing classes, friends and assignments that can turn dangerous. That double life makes her feel grounded. She is not only a fighter; she is a young person trying to keep her schedule from eating her alive. Relatable, honestly."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "On the field, Ellen is an S-Rank Ice Attack agent, and her kit rewards players who like to keep moving. Her dash can put her into a Roaming state, letting her circle enemies rather than standing in front of them. A charged scissors strike from that movement builds Flash Freeze charges, which then power up her basic attacks into stronger Ice slashes.",
+     "The rhythm is satisfying once it clicks: glide in, charge up, spend the charges on a sequence of cuts, and use her tail-based Special Attacks when the opening is right. Her EX Special Attack, Tail Swipe, can flow into Sharknami, a flurry that feels exactly as dramatic as the name promises. She is not a character you park in one spot; she hunts."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Ellen suits players who enjoy an active main damage dealer and do not mind learning a rotation. If you like dodging through danger, repositioning constantly and being rewarded for timing, she will feel great. If you prefer a character who does most of the work from off-field while you relax, she may ask for more attention than you want to give.",
+     "And of course, there is the simplest reason of all: you like her. Favourite characters keep us playing long after a tier list has moved on. If Ellen is the one you keep coming back to, tell us what won you over — the design, the gameplay, or that no-overtime attitude. If you need a top-up for your pull, message Platinamo and we will confirm the details with you first."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0izJHx5LPA9gDiccahZMNQ87zZfFKx8ZWiPouANMPLgABgq85zi1iYjHiRSgeog64l/"
+   }
+  ]
+ },
+ {
+  "content_id": "free-5-star-last-chance",
+  "status": "published",
+  "publish_at": "2026-12-22T13:30:04Z",
+  "url": "https://platinamo.com/posts/free-5-star-last-chance.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Free 5-Star — Last Chance",
+  "description": "A free five-star is easy to miss behind a claim button — check before the window closes.",
+  "image_path": "assets/posts/free-5-star-last-chance.jpg",
+  "image_sha256": "46f2d131605df0ad7e9ef8692ff66e18ef79878ed92d57a06de4879bdea389d0",
+  "image_alt": "Free 5-Star — Last Chance — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "There is a special kind of pain in gacha games, and it is not losing a fifty-fifty. It is logging in one day too late and realising a free five-star character was sitting there, waiting to be claimed, and now the window has closed. No amount of saved currency makes that feeling better. So consider this your friendly tap on the shoulder.",
+     "Offers can appear as a selector, claim screen, mailbox reward or event choice. Open the game, check the official reward screens, and confirm what is offered and what you must do."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Start with the in-game mail, then the events page, then any banner or announcement screen that mentions a reward. Sometimes a character is delivered directly; sometimes you must choose from a list; sometimes there is a small task attached, like logging in or clearing a stage. Read the screen slowly. Two careful minutes now are worth far more than a rushed tap on the wrong option.",
+     "If it is a selector, do not choose in a panic. Think about your account first. Which role are you missing? Which element or team is thin? Is there a favourite you have wanted for ages, even if they are not the so-called optimal pick? A free five-star you actually enjoy using will serve you better than a meta choice gathering dust."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "A useful way to decide is to look at what your roster cannot do today. Maybe you have damage dealers but no reliable support. Maybe one team carries you through everything while the second team struggles. Maybe a character you already own would become much stronger with another copy, while a brand-new character would need weeks of building. There is no single right answer, only the right answer for your account.",
+     "Also check what happens after you claim. Some rewards arrive ready to use, while others still need levels, gear or materials before they shine. That is normal, and it does not make the gift any less valuable. Just plan a little farming time so your new five-star does not sit at level one while you wonder why they feel weak."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "If you have not checked yet, please do it today rather than trusting your memory. Screenshots from friends and social posts can help you notice an offer, but the game's own screens are the source of truth for eligibility and timing. And if a message outside the game asks for your password in exchange for a free character, ignore it — a real claim never needs that.",
+     "Once you have claimed yours, tell us who you picked and why. We love hearing whether people chose with their head, their heart, or a dramatic coin flip. And if your next banner needs a top-up to go with your new arrival, message Platinamo with the game and pack you want, and we will confirm everything with you before payment."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid02J75xibcXKhDEdQ17Dbcnnk6exa1evMFsfk1A66wCerrWLXLsVHS93zEqP51Ciu9al/"
+   }
+  ]
+ },
+ {
+  "content_id": "honkai-star-rail-4-8",
+  "status": "published",
+  "publish_at": "2026-12-23T14:00:01Z",
+  "url": "https://platinamo.com/posts/honkai-star-rail-4-8.html",
+  "category": "Community",
+  "spoiler_level": "light",
+  "title": "Honkai: Star Rail 4.8 — Trailblaze Further",
+  "description": "A new version is the perfect excuse to return to the Astral Express — here is how to make the most of 4.8.",
+  "image_path": "assets/posts/honkai-star-rail-4-8.jpg",
+  "image_sha256": "d658ef7f006cea8e6ad386d29e43a437b578be2a35ac35c4179fe8fc86dcf89f",
+  "image_alt": "Honkai: Star Rail 4.8 — Trailblaze Further — Platinamo campaign artwork",
+  "related_product_ids": [
+   "honkai-star-rail"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "There is something comforting about a new Honkai: Star Rail version. The Express feels familiar, the crew feels like old friends, and yet there is always a new corner of the universe asking to be explored. Version 4.8 is another chapter in that journey, and whether you have played every day or drifted away for a while, it is a good moment to climb back aboard.",
+     "If you are returning, do not let a quest backlog intimidate you. Pick up the main trail where you left it; you will find your footing faster than you expect."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "For newer Trailblazers, the charm is in the mix. Turn-based battles are easy to understand but reward planning: break enemy weaknesses, manage skill points, and time ultimates for the moment they matter most. Between fights, you are exploring strange worlds, meeting memorable characters, and following a story that can swing from comedy to genuine emotion without warning.",
+     "The cast carries so much of it. Every character arrives with a personality, a past and usually a few mysteries, and building a team starts to feel like choosing travelling companions rather than filling slots. That is why a new version always sparks the same questions: who is joining us, who is returning, and whose story are we about to understand better?"
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "A little housekeeping goes a long way. Spend your Trailblaze Power instead of letting it sit full, check your relics before farming more, and make sure your main team has its traces and levels in a reasonable place. If you are saving Stellar Jade for a particular character, decide your limit before the banner tempts you, not during a late-night pulling session.",
+     "It also helps to look at your roster honestly. Do you need a sustain character to survive harder content, a support to lift your favourite damage dealer, or a new element to cover a weakness? Pulling for a gap in your account usually feels better in the long run than pulling only because everyone else is excited — although pulling for a favourite is always a respectable choice."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "The best way to enjoy version 4.8 is simply to play it your way. Chase the story, clear the events that interest you, take screenshots of the views, and let your team grow a little stronger each session. There is no prize for finishing everything on the first day, and the Express will wait for you.",
+     "Tell us what you are looking forward to most this version, and who you are saving for. If you decide to top up for a pull, message Platinamo with the pack you have in mind. Our team will confirm the product, method and amount with you before payment, and confirm your completed order in chat. Happy trailblazing."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0KXkzyEr5XqCYEAtYTpfLJzDHfnKvJ2xwKMkWmSL4R5dyYPWGyYp2RgD9P3ibgLL2l/"
+   }
+  ]
+ },
+ {
+  "content_id": "ai-subscriptions-guide",
+  "status": "published",
+  "publish_at": "2026-12-24T11:00:03Z",
+  "url": "https://platinamo.com/posts/ai-subscriptions-guide.html",
+  "category": "Guides",
+  "spoiler_level": "none",
+  "title": "AI Subscriptions — What to Know First",
+  "description": "Before you pay for any AI plan, understand what you are actually buying.",
+  "image_path": "assets/posts/ai-subscriptions-guide.jpg",
+  "image_sha256": "b8f977e55ad76e9a6c859120825665f1ee5df0af6be57abd44643c122475499e",
+  "image_alt": "AI Subscriptions — What to Know First — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "This article is educational only. Platinamo is still confirming supplier arrangements for AI subscriptions, so we are not announcing availability, prices or specific plans here. We would rather explain how these subscriptions work and help you ask the right questions than promise something we have not verified. When there is confirmed news to share, we will share it clearly.",
+     "A good subscription can save hours weekly; a badly chosen one sits unused while it quietly renews. Understanding your needs first makes the difference."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Most AI services offer a free level for trying things out, then paid tiers that unlock some combination of stronger models, higher usage limits, faster responses, file uploads, image or voice features, and tools for research or coding. The exact mix varies a lot between providers, and it changes often, so always read the provider's own plan page rather than relying on an old screenshot or a friend's summary.",
+     "Think about your real use. If you only ask occasional questions, a free plan may be enough. If you write, study, summarise documents, brainstorm content or work with code every day, higher limits and better models can be worth it. The smartest question is not which plan is best in general, but which limits you personally keep hitting."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Before subscribing anywhere, check four things: the billing period, whether it renews automatically, how cancellation works, and what happens to your access when a plan ends. Monthly plans cost more over time but let you leave easily; longer commitments can be cheaper per month but are harder to walk away from if your needs change. Put a reminder in your calendar before any renewal date.",
+     "Protect the account itself, too. Use a strong, unique password, turn on two-factor authentication where available, and be careful with what you upload. Avoid sharing passwords, financial details or sensitive personal documents with any AI tool, and remember that a subscription does not make the answers automatically correct. Always verify important facts, numbers and advice from a second source."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Try this simple approach. Use the free version for a week and note every moment you wished it could do more. If that list is long and tied to real work, a paid tier may earn its place. If the list is mostly curiosity, wait. AI tools improve quickly, and there is no prize for subscribing early to something you barely open.",
+     "If you are curious about AI subscriptions through Platinamo, you are welcome to message us and ask. We will tell you honestly what is confirmed and what is not, and we will not take payment for anything until availability and details are properly verified. Knowing before you pay is the whole point — and that is a habit worth keeping for every subscription, AI or otherwise."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid032WPW6UVMHBMWFJLT7J7k8UCowXZwbXJ9n6v7Avj66dTz9iRseJNsXED1AucCS1vtl/"
+   }
+  ]
+ },
+ {
+  "content_id": "first-impressions",
+  "status": "published",
+  "publish_at": "2026-12-24T14:00:06Z",
+  "url": "https://platinamo.com/posts/first-impressions.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "First Impressions Matter: Starting Your Platinamo Journey",
+  "description": "A first top-up should feel simple, clear and a little exciting — not like a leap of faith.",
+  "image_path": "assets/posts/first-impressions.jpg",
+  "image_sha256": "86348c8572634f6ad107785e9e0a5b95ed6e07ec5dffeb7bbccf901889ed0c3b",
+  "image_alt": "First Impressions Matter: Starting Your Platinamo Journey — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Every gamer remembers a first impression. It might be the opening cutscene of a new world, the first character you really wanted, or the moment a banner finally turned gold. Those moments stick because they are personal. You were not just buying currency or a subscription; you were backing a team, a character, or a story you wanted to spend more time with.",
+     "That is also why a first order with any top-up service can feel tense. The game matters to you, the account holds months of progress, and nobody wants a small typing mistake to turn excitement into a support headache. A good first experience should slow that moment down just enough to make everything clear."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "One of the most useful things a new customer can learn is the difference between a UID top-up and an account-based purchase. Some products only need your player ID and, where the game asks for it, your server or region. Others are delivered through a login-based method. They are not interchangeable, and sharing the wrong thing helps nobody.",
+     "Our simple rule is easy to remember: share what the order needs, and guard everything else. If a product works by UID, your password should stay with you. If you are ever unsure which method applies to your game, ask before paying rather than guessing. A thirty-second question is always cheaper than fixing a wrong delivery."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Before confirming, read your details back once, slowly. Check the spelling of the game, the server, the UID digits, and the exact package or subscription you selected. Gacha games love similar names and limited-time bundles, and it is surprisingly easy to tap the neighbouring option when a banner countdown is ticking in your head.",
+     "It also helps to screenshot your in-game profile page before ordering. That one image shows your nickname, UID and server together, which makes it much easier to spot a mismatch. Keep your payment confirmation until the delivery lands in your account, too. If something looks off, clear records help the team trace the order quickly and calmly."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Platinamo has always wanted to be more than a checkout button — a trusted virtual companion for the games you already love. That means honest guidance when a package is not right for you, clear answers about how delivery works, and no invented promises about prices, stock or pull results. Luck in a gacha banner is never something anyone can guarantee.",
+     "So if this is your first visit, welcome in. Take your time, ask the awkward questions, and double-check the details that matter. The best first impression is not a flashy claim. It is that quiet feeling after your first order lands correctly: that was easy, I understood every step, and I would come back again."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid02Wqg4dEtKtTvfrE5TfbGrpfKCTzxLPqaZmMDs6L1uUop3HxydXL2tDdaguxZaNTVxl/"
+   }
+  ]
+ },
+ {
+  "content_id": "christmas-platinamo",
+  "status": "published",
+  "publish_at": "2026-12-25T04:01:45Z",
+  "url": "https://platinamo.com/posts/christmas-platinamo.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Christmas at Platinamo: A Festive Season for Gamers",
+  "description": "Snow may be rare in Bangladesh, but in our favourite games, Christmas arrives with lights, music and limited-time banners.",
+  "image_path": "assets/posts/christmas-platinamo.jpg",
+  "image_sha256": "6ceee5a7da4cc8397d50e472f856e8222b021952290047de164c93761e5eecbb",
+  "image_alt": "Christmas at Platinamo: A Festive Season for Gamers — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Christmas in a gacha game rarely looks like Christmas at home. One world decorates its city streets with wreaths and warm lights, another releases a winter outfit for a beloved character, and somewhere a login event quietly hands out rewards just for showing up. The details differ, but the feeling is familiar: a pause in the year, dressed up and glowing.",
+     "For many of us in Bangladesh, the season is less about snow and more about the mood — cooler evenings, family time, good food, and a few extra hours to finally clear that story chapter we kept postponing. Games understand that mood well. Their festive events are built for exactly those slower, cosier sessions."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Limited-time characters and outfits work because they are tied to a memory. A Christmas skin is not only a costume; it is a marker that says you were there that December, playing with those friends, chasing that banner. Years later, seeing it in your roster brings the whole season back in a way a normal pull rarely does.",
+     "That emotional pull is worth enjoying, but it is also worth respecting. Festive countdowns are designed to feel urgent, and urgency is a poor budgeting tool. Decide what the season is worth to you before the banner drops, not at midnight on the final day. A pull you planned feels like a celebration. A pull you panicked into rarely does."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "A game top-up can be a genuinely good Christmas gift for a friend who plays, because it turns into something they choose themselves — a character they love, a battle pass they will use daily, or simply savings toward a future banner. The gift is not the currency. The gift is the choice.",
+     "Just gift it safely. Never ask a friend for their password as a surprise, and never accept a stranger's offer to log in and deliver a gift for you. Where a UID method is available, that is usually all you need, along with the correct server. If you are unsure how a particular game handles gifting, message us first and we will walk you through the safest route."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "From the Platinamo team, thank you for spending another year of banners, events, near-misses and impossible luck with us. Every message, every order and every shared screenshot of a pull that finally came home is part of why this community exists. We do not take that trust lightly, at Christmas or any other time.",
+     "However you celebrate — with family, with friends, or with a quiet night in your favourite game world — we hope the season is kind to you. May your dailies be quick, your events be generous, and your next ten-pull be the one you screenshot. Merry Christmas, and happy gaming."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0F6ZzTxSqDkghZNxAqWxCEucdSDAaZwMjpiAfB4AnmFckjVm85ndMz3sw3id4sm2yl/"
+   }
+  ]
+ },
+ {
+  "content_id": "astra-yao-free-claim",
+  "status": "published",
+  "publish_at": "2026-12-25T11:00:01Z",
+  "url": "https://platinamo.com/posts/astra-yao-free-claim.html",
+  "category": "Rewards",
+  "spoiler_level": "none",
+  "title": "Astra Yao and the 'Free Claim' Question: What to Check First",
+  "description": "New Eridu's brightest singer inspires a lot of excitement — and a lot of confusing posts. Here is how to read them safely.",
+  "image_path": "assets/posts/astra-yao-free-claim.jpg",
+  "image_sha256": "25885846833e7e6aa9ec70445bbb29f3715ad09e1e36a10a3bc01c1b41a31b00",
+  "image_alt": "Astra Yao and the 'Free Claim' Question: What to Check First — Platinamo banner",
+  "related_product_ids": [
+   "zenless-zone-zero"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "In Zenless Zone Zero, Astra Yao is one of New Eridu's most recognisable faces: a celebrated singer and actress associated with the Stars of Lyra, performing under the entertainment company Odeum HAE. On stage she is glamour and confidence. Off stage, her story carries the weight of surviving the Hollow Zero disaster as a child, and of finding strength in music when the world gave her every reason to give up.",
+     "That contrast is why players connect with her: her performances mean something to the city around her. With Evelyn Chevalier as manager and bodyguard, Astra's world mixes show business, danger and a determination to keep singing on her own terms."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "As a playable Agent, Astra Yao is an S-Rank Ether Support, and her kit is built around performance. Her Special Attack lets her enter the Idyllic Cadenza state, where she keeps singing while you switch to another Agent. While she performs, the squad gains damage and critical damage bonuses, and her Energy becomes Chords that trigger follow-up attacks and extra Quick Assists as teammates swap in.",
+     "Her Ultimate, Fantasian Sonata, restores squad health and can turn upcoming Quick Assists into Chain Attacks. She needs little field time to change a fight: more damage, faster rotations, healing in a pinch, and a fit in many teams."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "This is where we ask you to slow down. Astra Yao is a limited S-Rank Agent, normally obtained through her banner when it is available, not a standard free character handed to every account. So if you see a post promising a free Astra Yao claim, read exactly what it is actually offering, who is running it, and what conditions apply before you do anything.",
+     "Sometimes a 'free claim' post means a giveaway or promotion with its own rules. Sometimes it is bait. A real offer states its terms, names its organiser, and never needs your password."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Never hand your login details to a stranger, a random page, or anyone promising to add a character directly to your account. That is how accounts are lost, and no single Agent — not even Astra Yao — is worth the roster and progress you have built. Official rewards arrive through the game itself or through clearly announced channels.",
+     "If a Platinamo post mentions Astra Yao, check the caption for the exact terms, dates and entry steps, and message us if anything is unclear. We would rather answer ten careful questions than see one player lose an account to a fake claim. Enjoy the music, plan your pulls, and keep your account yours."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid02Rcj2j3FWbAsMsHXWf5vbDi17AbfAYcvejX2Nka1QADKQVbCCtjAxAzGqursGoX6Ql/"
+   }
+  ]
+ },
+ {
+  "content_id": "wuthering-waves",
+  "status": "published",
+  "publish_at": "2026-12-26T14:00:13Z",
+  "url": "https://platinamo.com/posts/wuthering-waves.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Wuthering Waves: A Beginner's Guide to Solaris-3",
+  "description": "You wake up with no memories on a scarred planet — and the combat immediately asks you to dance.",
+  "image_path": "assets/posts/wuthering-waves.jpg",
+  "image_sha256": "889db6ee26fd150dac3744c998dec8e7a2a0270417d81b6cb626f44de627f60e",
+  "image_alt": "Wuthering Waves: A Beginner's Guide to Solaris-3 — Platinamo banner",
+  "related_product_ids": [
+   "wuthering-waves"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Wuthering Waves, developed by Kuro Games, is a free-to-play open-world action RPG set on Solaris-3, a planet repeatedly devastated by a catastrophe known as the Lament. The Lament shattered the old civilisation and left behind Tacet Discords — strange, hostile beings that still roam the ruins. Humanity survived, rebuilt in scattered nations, and learned to live with a sky that cannot quite be trusted.",
+     "You play as the Rover, a wanderer who awakens from a long slumber with no memory of who they were. Strangers seem to know your name, old organisations seem to expect great things from you, and your small floating companion Abby is as confused as you are. That gap between who you were and who you are now drives the story forward."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "If there is one reason players stay, it is the fighting. Combat is fast and expressive: dodge at the last instant to slow time and open a counter window, parry an enemy's glowing attack to break its posture, and swap between your three Resonators so their Intro and Outro skills chain into one another. Switching is not a pause in the action — it is the action.",
+     "A typical team blends a main damage dealer, a sub-DPS who supports from the sidelines, and a healer or buffer who keeps everyone standing. But the game is forgiving about experimentation. Because so much power comes from timing rather than raw numbers, a team you enjoy playing will usually carry you further than a meta team you find boring."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "The Echo system is Wuthering Waves' signature idea. Defeat enemies in the open world, clear Tacet Fields, or finish events, and you can absorb Echoes — equippable remnants of the creatures you fought. An Echo gives your Resonator stats, and its active skill might summon that creature or briefly transform your character into it for a powerful strike.",
+     "Each Resonator equips five Echoes within a cost limit, and matching sets grant Sonata effects that strengthen a particular element or playstyle. Early on, do not obsess over perfect substats. Get the right main stat and a sensible set bonus first; the fine-tuning can wait until your account and your roster have grown into themselves."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Exploration is built for momentum. Sprinting across open ground does not drain stamina, and a grappling hook, wall-running and gliding make cliffs feel like invitations rather than obstacles. New Resonators and weapons arrive through Convenes, the game's gacha banners, so it pays to save your Astrite for characters you genuinely want rather than spending on every new face.",
+     "Our advice: follow the main story, learn dodge timing early, build one team properly, and let yourself wander. Solaris-3 rewards curiosity. When you top up for a Resonator you love, check your UID and server carefully."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid02Tt75g5qVFrTD3XxstaBwmukzHUnqzneREXxVdKmu8UZibXJjX4K64RfPQwrCcXLbl/"
+   }
+  ]
+ },
+ {
+  "content_id": "giveaway",
+  "status": "held",
+  "publish_at": "2026-12-26T18:00:00+04:00",
+  "url": "https://platinamo.com/posts/giveaway.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Platinamo Giveaways: How They Work and How to Join Safely",
+  "description": "A giveaway should be a bit of fun for the community — clear rules, no tricks, and no risk to your account.",
+  "image_path": "",
+  "image_sha256": "",
+  "image_alt": "",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Giveaways are our way of giving a little back to the community that keeps Platinamo going. Most of our days are orders, banners and game news, but the best moments are usually shared ones — a lucky pull in the comments, a new player finding their first favourite character, a regular customer who has been with us since the early days. A giveaway turns that shared excitement into a small celebration.",
+     "They also help new players discover us without pressure. You do not need to buy anything to join a community event or the banner conversation. If you later top up with us, great; if not, you are still part of the community."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Every giveaway is different, so the official post is the only reliable source for that round. It will state what is being given away, how to enter, who is eligible, and when entries close and winners are announced. Read the full caption before entering, including any conditions — a comment, a share, a follow, or a specific hashtag might be part of the entry.",
+     "Please do not rely on screenshots shared by other pages or on old posts from previous rounds. Rules change, dates pass, and an entry made under last month's conditions may not count this month. If anything in the post is unclear, ask in the comments or message the page. A quick question protects your entry far better than a guess."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Fair entry keeps giveaways fun for everyone. Use your own account, follow the steps as written, and avoid spam entries, fake profiles or copy-pasted comments that drown out other players. Entries that break the stated rules may be removed, not out of strictness, but because every honest participant deserves the same chance you would want for yourself.",
+     "When winners are announced, check that the announcement comes from our official page and matches the details in the original post. We will explain how winners should claim their prize and by when. If you win, congratulations — and if you do not, there will be other rounds, other banners and other chances. Luck, in giveaways as in gacha, is patient work."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Sadly, popular giveaways attract imitators. Fake pages copy our name and artwork, then message players claiming they have won and asking for a password, a payment, or a click on a suspicious link. Remember this clearly: Platinamo will never ask for your game password to deliver a giveaway prize, and winning never requires paying a fee.",
+     "Check the page name and history, compare it with the account that posted the original giveaway, and be suspicious of any message that pressures you to act in the next few minutes. If something feels off, screenshot it and send it to us through our official channels before replying. Protecting your account is always worth more than any prize."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": []
+ },
+ {
+  "content_id": "refer-and-win",
+  "status": "held",
+  "publish_at": "2026-12-26T18:00:00+04:00",
+  "url": "https://platinamo.com/posts/refer-and-win.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Refer and Win: Share Platinamo With Your Gaming Friends",
+  "description": "The best recommendations in gaming do not come from ads. They come from the friend whose pulls you have watched for a year.",
+  "image_path": "",
+  "image_sha256": "",
+  "image_alt": "",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Think about how you found your favourite game. Chances are a friend would not stop talking about it, sent you a trailer at midnight, or dragged you into a co-op session that quietly became a weekly habit. Gaming spreads person to person, through trust. A referral programme simply recognises that reality and says thank you for it.",
+     "When you refer a friend to Platinamo, you are lending us a little of your own reputation. We know that, and it is why the experience your friend gets matters as much as any reward. Clear guidance, honest answers and a careful first order are what turn your recommendation into their good first impression."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "The idea is simple: invite friends who play the games we support, and when they join and take part under the programme's conditions, you earn the referral benefit described in the official announcement. The exact steps — how your referral is recorded, what your friend needs to do, and when rewards are credited — are set out in the current programme post, so read that first.",
+     "Make sure your friend mentions your referral exactly as instructed, whether that is a name, a code or a message to the page before ordering. Referrals usually cannot be added backwards after an order is complete, so a ten-second reminder to your friend before they buy can save a lot of disappointment afterwards."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "The best referrals are honest ones. Tell your friend what you actually use Platinamo for, which games you top up, and what your experience has been — including the boring parts, like double-checking a UID. If they play a game we do not support, or they simply are not interested, let it go gracefully. A friendship is worth more than any referral reward.",
+     "Please also keep it fair. Do not create fake accounts, refer yourself, or spam groups and comment sections with referral links where they are not welcome. Programmes like this survive only while they stay genuine, and abuse is the fastest way to get a good thing cancelled for everyone, including you."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Before sharing, read the current terms in the official post: eligibility, reward details, any limits, and the programme period. Terms can be updated between rounds, and the version that counts is the one published for the round you are joining. If a detail matters to you and is not stated, ask us rather than assuming.",
+     "One safety note for your friends: a real referral never requires them to share their game password with you or with anyone else. They order through official Platinamo channels, check their own details, and keep control of their account. Share the invitation, share your honest experience, and let the win take care of itself."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": []
+ },
+ {
+  "content_id": "year-end-lottery-reminder",
+  "status": "held",
+  "publish_at": "2026-12-26T18:00:00+04:00",
+  "url": "https://platinamo.com/posts/year-end-lottery-reminder.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Year-End Lottery Reminder: Entries Close 31 December",
+  "description": "The year is nearly done, the banners are still rolling — and the lottery clock is ticking. Here is what to know before it closes.",
+  "image_path": "",
+  "image_sha256": "",
+  "image_alt": "",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Consider this your friendly nudge before the year runs out. Entries for Platinamo's year-end lottery close on 31 December at 11:30 Bangladesh time. That is the cut-off, so please do not leave your qualifying order until the final minutes of the year, when messages pile up and everyone is watching the clock instead of checking their details.",
+     "The winner will be announced after 23:59 Bangladesh time on 31 December, once entries have closed and the draw can be done properly. If you are celebrating with family at midnight, do not worry — check our official page afterwards for the announcement, and make sure any claim steps and deadlines in that post are followed exactly."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "The counting is deliberately simple: every $5 counts as one entry. So a larger qualifying order earns proportionally more entries, while a smaller one still gets you into the draw. There is no complicated points table to memorise — just remember the $5-to-one-entry rule when you are deciding on your year-end top-up.",
+     "As always, the official lottery post carries the full terms for this round, including which orders qualify and how entries are recorded. Read it before ordering, keep your payment confirmation, and make sure the name and contact details on your order are ones you actually check. An entry we cannot reach is an entry that cannot claim."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Year-end is exactly when mistakes happen. Banners are ending, friends are messaging, and it is tempting to rush a top-up between dinner and midnight. Slow down for the thirty seconds that matter: confirm the game, the server, the UID and the package before you pay. A correct order before the deadline beats a rushed, wrong one every time.",
+     "And a word of honest advice: only spend what you were already comfortable spending. The lottery is a bonus on top of a top-up you wanted, not a reason to stretch a budget at the most expensive time of year. No draw, however festive, is worth starting January with regret. Plan the pull, enjoy the bonus chance, and keep it fun."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "However the draw goes, thank you. A year of Platinamo means a year of your banners, your near-misses, your screenshot-worthy luck and your trust with accounts you have built over months and years. The year-end lottery is a small way of celebrating that community before we all step into a fresh calendar of new games and new characters.",
+     "So here is the summary to screenshot: every $5 is one entry, entries close 31 December at 11:30 Bangladesh time, and the winner is announced after 11:59 PM that night. Place your qualifying order in good time, double-check your details, and then go enjoy your New Year's Eve. Good luck — and happy gaming in the year ahead."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": []
+ },
+ {
+  "content_id": "join-platinamo-discord",
+  "status": "published",
+  "publish_at": "2026-12-27T11:00:04Z",
+  "url": "https://platinamo.com/posts/join-platinamo-discord.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Join the Platinamo Discord — Your Squad Is Already There",
+  "description": "Pulls are better with witnesses, and bad luck hurts less when someone else is awake at 2 a.m. to laugh with you. Come say hi in the Platinamo Discord.",
+  "image_path": "assets/posts/join-platinamo-discord.png",
+  "image_sha256": "b033fae44b26e6eb204cd0727f5135f8280853f90d88dab8021ef7b3f7c2f934",
+  "image_alt": "Join the Platinamo Discord — Your Squad Is Already There — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "A store page can tell you what is available. A community tells you what is actually worth your time. In our Discord, players share banner plans, argue kindly about team builds, post their best and worst pulls, and warn each other before someone spends on a character they will regret by Friday.",
+     "That everyday conversation is the point. New versions land, events open, codes drop, and somebody in the server has usually tried it first. You get the honest version early, from people who play the same games you do, not a polished paragraph written to sell you something."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Expect game updates, event reminders, and a place to ask the small questions that never feel worth a support ticket. Which banner should you save for? Is this character good without their signature weapon? Did that login reward actually arrive? Someone will answer, and usually someone else will add the detail the first person forgot.",
+     "We also share Platinamo news there first when we can, including giveaways, seasonal events and changes to how ordering works. If something is delayed or a service needs attention, Discord is where we say so plainly, so you are not left refreshing a page and wondering."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "If you have a question about an order, bring your order details to the team through the proper support channel in the server and we will look into it with you. Please never post your password or private account details in public chat. We will never ask for them there, and anyone who does is not us.",
+     "That safety habit matters in every gaming community. Keep your login to yourself, double-check who you are talking to, and let the team guide you to the right place. A few seconds of care saves a lot of heartache later, and we would rather remind you than watch you lose an account."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "You do not need a stacked account, perfect builds, or years of gacha experience to belong here. New players ask beginner questions every week. Veterans still ask beginner questions about games they just started. Nobody is keeping score, and the best conversations usually start with someone admitting they have no idea what they are doing.",
+     "Join us at discord.gg/VQxDTjzVsk, introduce yourself, and tell us what you are playing right now. Bring your favourite character, your current saving goal, or your most painful lost 50/50. We will take it from there, together."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0B9LZPntzQzDhfwggkuX9a5RzRPycd6eApV8sPPsYB8WS4bHsgoPA452YMTZAejKNl/"
+   }
+  ]
+ },
+ {
+  "content_id": "uid-vs-login-guide",
+  "status": "published",
+  "publish_at": "2026-12-27T14:00:09Z",
+  "url": "https://platinamo.com/posts/uid-vs-login-guide.html",
+  "category": "Game guides",
+  "spoiler_level": "none",
+  "title": "UID vs Login Top-Up: Which One Should You Choose?",
+  "description": "Two ways to top up, one simple question: how much access are you comfortable sharing? Here is the honest difference, so you can pick with confidence.",
+  "image_path": "assets/posts/uid-vs-login-guide.jpg",
+  "image_sha256": "64db3b2baf2e35f9170ae0f6caed8db2de914bafe730b48283b661d355e413cd",
+  "image_alt": "UID vs Login Top-Up: Which One Should You Choose? — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "A UID top-up only needs your in-game ID number and your server or region. The currency is sent straight to your account, nobody logs in as you, and your password stays exactly where it belongs: with you. For most players, this is the cleanest and calmest option.",
+     "A login top-up means the seller signs into your account to complete the purchase from inside the game. Some products are only available this way, especially certain packs, passes or store offers. It can work perfectly well, but it asks for more trust, so it deserves more care."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Choose UID whenever the product you want supports it. You share the least information, there is no waiting for someone to finish inside your account, and you can keep playing while the top-up is processed. Just double-check your UID and server before you send them, because one wrong digit can send your purchase to a stranger.",
+     "That one careful check is the whole job. Copy the number from inside the game rather than typing it from memory, confirm the region matches the account you actually play on, and keep your order confirmation until the currency shows up in your balance."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Some offers simply cannot be delivered by UID. When that happens, use a seller you trust, agree on a time, and stay reachable while the order is completed. Before handing over access, remove or protect anything sensitive, and never reuse your game password anywhere else in your life.",
+     "After the purchase is done, change your password and review your account's linked devices and login history. That is not paranoia; it is good housekeeping, the same way you would lock your door after giving a spare key to a friend who came to water your plants."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "On every product, we try to make the delivery method clear before you order, so there are no surprises after payment. If you are unsure which method your game or pack uses, message us first and ask. A two-minute question beats a stressful evening every single time.",
+     "Whichever route you choose, never share your password in public chats, never trust someone who contacts you out of nowhere with a too-good deal, and keep your receipts. Your account holds your time, your characters and your memories. Treat it that way, and it will keep treating you well."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0259B67EGDVyDYKA5Bd1d7TuYPUfxSdScmhdLwsQG9wzyZQpf2mqzVvrjGHgwNcmCXl/"
+   }
+  ]
+ },
+ {
+  "content_id": "silver-palace-now-available",
+  "status": "published",
+  "publish_at": "2026-12-28T16:48:22Z",
+  "url": "https://platinamo.com/posts/silver-palace-now-available.html",
+  "category": "Game guides",
+  "spoiler_level": "none",
+  "title": "Silver Palace Is Now Available at Platinamo",
+  "description": "Silver hair, a top hat, a revolver, and ravens in blue and purple circling overhead. Silver Palace has arrived, and its detective is already watching you.",
+  "image_path": "assets/posts/silver-palace-now-available.png",
+  "image_sha256": "866537709560d200645db2e9563962b11a0b7fb05001ca227be2658a94568b8c",
+  "image_alt": "Silver Palace Is Now Available at Platinamo — Platinamo banner",
+  "related_product_ids": [
+   "silver-palace"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Some characters walk into a story. This one seems to have been standing in the shadows the whole time, waiting for you to notice. Silver hair under a sharp top hat, a revolver carried like a punctuation mark, and ravens in shades of blue and purple that gather wherever the truth is hiding. The silhouette alone tells you this is not a cheerful little mystery.",
+     "There is a particular pleasure in a detective who looks like the most suspicious person in the room. Is the elegance a disguise, a warning, or simply who they are? Silver Palace leans into that question, and every scene with its lead feels like a negotiation between charm and danger."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "The setting does half the storytelling. A palace suggests wealth, ceremony and locked doors, and this one seems to hold all three in equal measure. Behind the polished surfaces are old debts, quiet rivalries and the kind of family history nobody writes down. Your job is to walk those halls and notice what everyone else is pretending not to see.",
+     "That atmosphere suits players who like their gacha with a little noir in it. Expect clues, confrontations and characters who smile while they lie to you. The ravens are never just decoration; in a story like this, birds that watch are birds that know."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "At its heart, Silver Palace blends character-driven investigation with the team-building and progression gacha players already know. You gather a cast of suspects, allies and wild cards, grow their strength, and take them into encounters where positioning and timing matter as much as raw numbers. A revolver, after all, rewards the person who waits for the right moment.",
+     "New players should take the opening chapters slowly and let the cast introduce themselves properly. Returning gacha veterans will feel at home with the daily rhythm, but the mystery structure gives each session a hook: one more clue, one more conversation, one more door you probably should not open."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Silver Palace purchases through Platinamo are handled by login. To place an order, simply message us, tell us what you would like to buy, and our team will walk you through the next steps personally. We will confirm the details with you before anything goes ahead, so you always know exactly what is happening with your account.",
+     "As always, never share your login details in public chats, and only ever deal with our official channels. Message us when you are ready, and we will take it from there. The detective is waiting, the ravens are circling, and the palace doors are open."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid03uXvTW4DvGhcfEBgcdfWgZtHgMzWEzJa7nCsPuyeYeBJn8bASFNk6LXrUYLB52b4l/"
+   }
+  ]
+ },
+ {
+  "content_id": "anastasya-arrives",
+  "status": "published",
+  "publish_at": "2026-12-29T14:00:03Z",
+  "url": "https://platinamo.com/posts/anastasya-arrives.html",
+  "category": "Character spotlight",
+  "spoiler_level": "none",
+  "title": "Anastasya Arrives: A New Presence Steps Into the Light",
+  "description": "Some arrivals are announced with trumpets. Anastasya's feels like a door opening in a quiet house. Here is why players are paying attention.",
+  "image_path": "assets/posts/anastasya-arrives.jpg",
+  "image_sha256": "4a80a00b16281915df0872b7c6bc59ae8bbb27547105e733ba835b83c13e1741",
+  "image_alt": "Anastasya Arrives: A New Presence Steps Into the Light — Platinamo banner",
+  "related_product_ids": [
+   "genshin-impact"
+  ],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Every roster has characters who demand attention and characters who simply hold it. Anastasya belongs to the second kind. There is a composure to her design, the sense of someone who has already decided how this conversation ends and is politely letting everyone else catch up. She does not need to raise her voice, and somehow that makes her harder to ignore.",
+     "That restraint is exactly what makes a character preview exciting. The details you notice second, a glance held a moment too long, a smile that does not quite reach the eyes, are usually the ones the story is built on. Anastasya looks like she is carrying a history, and the game knows we want to know what it is."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "New characters are never just new units. They are new questions. Where has Anastasya been while the rest of the cast was fighting their battles? Who does she answer to, and what does she want badly enough to step into the open now? The best arrivals rearrange what you thought you knew, and hers has that energy.",
+     "Watch how other characters react to her. In good ensemble writing, a newcomer's true introduction is written on everyone else's faces: who relaxes, who stiffens, who suddenly finds somewhere else to be. Those small reactions will tell you more about Anastasya than any trailer voiceover."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Before you pull, think about the job you need done. Every strong team balances damage, support and survival, and a new character earns her place by making the whole group better, not just by posting big numbers alone. Check her kit in-game, read what her skills actually do, and picture her beside the characters you already love using.",
+     "If she fills a gap in your roster, she is an easy decision. If she overlaps with someone you have already built, the decision is about joy instead of logic, and that is fine too. Gacha is a hobby, not an exam. Pulling for a character whose animations make you smile is a perfectly good reason."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "Set your budget before the banner opens, not while the summoning animation is playing. Decide how far you are willing to go, keep enough aside for the characters you know are coming, and remember that banners return. The fear of missing out is loudest on day one and quietest a week later.",
+     "When you are ready, Platinamo is here to help with your top-up, and our community will happily share pull results, build ideas and team suggestions. Anastasya has arrived. Whether she joins your roster today or on her next appearance, she has already made an entrance."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": [
+   {
+    "label": "Original Platinamo Facebook post",
+    "url": "https://facebook.com/100051533292927/posts/pfbid0y2neua9YwNUULnDZYfUezFrjLLwm5ifsAH6t4pUkWw65VR9Nh2D9y86vM8yP72VRl/"
+   }
+  ]
+ },
+ {
+  "content_id": "year-end-lottery-last-chance",
+  "status": "held",
+  "publish_at": "2026-12-30T18:00:00+04:00",
+  "url": "https://platinamo.com/posts/year-end-lottery-last-chance.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Year-End Lottery: Your Last Chance to Enter",
+  "description": "The year is almost out of days, and so is this lottery. If you have been meaning to enter, meaning to is about to expire.",
+  "image_path": "",
+  "image_sha256": "",
+  "image_alt": "",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Every December has that one thing you keep saying you will do tomorrow. This is your friendly interruption: the Platinamo year-end lottery is in its final stretch, and once entries close, they close. No extensions hiding in the fine print, no quiet reopening for people who ask nicely. When it is done, it is done.",
+     "That is not pressure for its own sake. A deadline is what makes a lottery fair. Everyone who entered on time stands in the same pool, and everyone watching the draw knows the result was earned by showing up, not by knowing somebody. All you have to do is be one of the people who showed up."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "Take one minute to read the entry instructions on the official announcement before you submit anything. Confirm which platform the entry belongs on, what information is being asked for, and that you are following the real Platinamo account. December is also the season when copycat pages appear, hoping you will not look closely.",
+     "We will never ask for your password, payment details or private account information to enter a community lottery. If a message claims otherwise, it is not from us, no matter how convincing the profile picture looks. Report it, ignore it, and come back to the official post."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "Platinamo grew because players trusted us with the moments that matter to them: the banner they saved for, the character they could not miss, the account they have built for years. A year-end lottery is a small way of handing some of that luck back to the community that made this year possible.",
+     "It is also just fun. Watching a draw with people who understand gacha luck, who know that probability has a sense of humour, is its own reward. Win or lose, you will be in good company, and somebody in the chat will absolutely claim they predicted the result."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "So here is the plan. Enter through the official announcement, double-check your details once, and then join us in the Platinamo Discord at discord.gg/VQxDTjzVsk to wait for the results with everyone else. Share your year in gaming while you are there: your best pull, your worst luck, the character who carried you.",
+     "Thank you for spending another year with us, through every banner, update and lost 50/50. Good luck in the draw. May your entry be the one the year was saving its last bit of luck for."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": []
+ },
+ {
+  "content_id": "new-year-2027",
+  "status": "held",
+  "publish_at": "2026-12-31T22:00:00+04:00",
+  "url": "https://platinamo.com/posts/new-year-2027.html",
+  "category": "Community",
+  "spoiler_level": "none",
+  "title": "Happy New Year 2027 From Platinamo",
+  "description": "New year, fresh banners, and the same promise we started with: take care of players, and the rest follows. Happy New Year from all of us at Platinamo.",
+  "image_path": "assets/posts/new-year-2027.jpg",
+  "image_sha256": "afab063c5a5f13838fc7a0c69e7fb9c35b26db3a7f03879c2c7fdb0c06ab4b4d",
+  "image_alt": "Happy New Year 2027 From Platinamo — Platinamo banner",
+  "related_product_ids": [],
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Before we talk about resolutions, a proper thank you. This year you trusted Platinamo with your top-ups, your questions, your banner plans and your 2 a.m. pull results. You told friends about us, corrected us when we could do better, and turned a store into a community. None of that is small, and none of it goes unnoticed.",
+     "We remember the shape of the year the way players do: the character everyone saved for, the update that broke every routine, the event that had the whole Discord awake far past reasonable hours. Those shared moments are the real catalogue. The games just give us somewhere to meet."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "A closer look",
+    "paragraphs": [
+     "A new year in gaming always arrives carrying more than anyone can play. New titles, new versions, anniversaries, collaborations, and at least one banner that will test every saving plan you make in January. Our job stays the same through all of it: clear information, honest delivery, and help that sounds like a person, because it is one.",
+     "We will keep improving the boring parts too, the ordering flow, the response times, the clarity of every announcement. Excitement is easy to promise. Reliability is built quietly, order by order, and that is the part we intend to keep earning throughout 2027."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Gameplay and details",
+    "paragraphs": [
+     "May your first ten-pull of the year glow the right colour. May the character you have wanted since their first trailer finally come home, and may you have the resources ready when they do. May your dailies be quick, your co-op partners kind, and your pity counter mercifully short.",
+     "And on the days the luck goes the other way, may you remember it is only a game, close the app, and come tell the Discord about it. Bad luck shared is half the sting, and somebody there has always lost a 50/50 in a more dramatic fashion than you."
+    ],
+    "illustration": null
+   },
+   {
+    "heading": "Platinamo notes",
+    "paragraphs": [
+     "If you have not joined the community yet, the new year is a fine excuse. Come to discord.gg/VQxDTjzVsk, say hello, and tell us which game is getting your January. New players, returning veterans and professional banner planners are all equally welcome at the table.",
+     "From everyone at Platinamo, Happy New Year 2027. Thank you for playing, saving, pulling and laughing with us. Here is to a year of good health, good company and very good luck. We will see you in game."
+    ],
+    "illustration": null
+   }
+  ],
+  "references": []
+ }
 ]
