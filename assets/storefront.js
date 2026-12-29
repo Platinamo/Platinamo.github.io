@@ -77,7 +77,20 @@ const promo=document.getElementById('promo');
 document.getElementById('promoChat').href=waUrl('Hi Platinamo, I am a new customer. I want to order and use NEWCOMER10 for BDT 10 discount.');
 function storageGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function storageSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){/* private mode: dismiss for this view only */}}
-if(!storageGet('platinamo_newcomer10_dismissed'))setTimeout(()=>{promo.hidden=false;},6000);
+// Show the offer automatically only before a visitor starts interacting.
+let userEngaged=false;
+const markEngaged=()=>{userEngaged=true;};
+for(const event of ['pointerdown','keydown','input','focusin','scroll'])
+  document.addEventListener(event,markEngaged,{capture:true,passive:true,once:true});
+if(!storageGet('platinamo_newcomer10_dismissed')){
+  setTimeout(()=>{
+    const active=document.activeElement;
+    if(!userEngaged&&document.visibilityState==='visible'&&
+       (!active||active===document.body||active===document.documentElement)){
+      promo.hidden=false;
+    }
+  },6000);
+}
 document.getElementById('promoClose').addEventListener('click',()=>{
   promo.hidden=true;storageSet('platinamo_newcomer10_dismissed','1');
 });
