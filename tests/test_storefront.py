@@ -42,6 +42,9 @@ assert 'localStorage.getItem' in js and 'try{' in js
 assert 'aria-pressed' in html and 'Switch language to Bangla' in html
 assert html.count('data-bn=') >= 20, html.count('data-bn=')
 assert 'role="region"' in html and 'id="promoCode"' in html and 'readonly' in html
+assert 'id="welcomeOffer"' in html and 'https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.' in html
+assert "document.visibilityState==='visible'" in js and 'userEngaged' in js
+assert "document.addEventListener(event,markEngaged" in js and '},6000)' in js
 assert 'promoCopy' in html and 'promoMsg' in html and 'm.me/platinamo' in html
 assert '<noscript>' in html and 'Silver Palace' in html.split('<noscript>')[1]
 assert 'prefers-reduced-motion' in css and 'min-height:44px' in css
@@ -52,7 +55,7 @@ hrefs = re.findall(r'href="([^"]+)"', html)
 allowed = ('https://wa.me/8801331222317','https://m.me/platinamo','https://www.facebook.com/platinamo',
  'https://www.instagram.com/platinamo','https://www.linkedin.com/company/platinamo/','https://x.com/platinamo',
  'https://platinamo.tumblr.com','https://discord.gg/VQxDTjzVsk','https://platinamo.com','https://platinamo.com/','feed.xml','./',
- 'assets/storefront.css')
+ 'assets/storefront.css','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
 for h in hrefs: assert h in allowed, h
 assert 'your trusted virtual companion' in html and 'NEWCOMER10' in html
 
