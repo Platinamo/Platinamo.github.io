@@ -12,8 +12,20 @@
   "image_alt": "Replace with an accurate description of the approved campaign artwork.",
   "related_product_ids": [],
   "sections": [
-    {"heading": "Replace with a meaningful first section", "paragraphs": ["Write the verified article context and useful detail in plain text."]},
-    {"heading": "Replace with a meaningful next section", "paragraphs": ["Write the substantive explanation, guide or practical advice in plain text."]}
+    {
+      "heading": "Replace with a meaningful first section",
+      "paragraphs": [
+        "Write the verified article context and useful detail in plain text."
+      ],
+      "illustration": null
+    },
+    {
+      "heading": "Replace with a meaningful next section",
+      "paragraphs": [
+        "Write the substantive explanation, guide or practical advice in plain text."
+      ],
+      "illustration": null
+    }
   ],
   "references": []
 }

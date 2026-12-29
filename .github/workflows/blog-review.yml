@@ -4,7 +4,9 @@ on:
     paths:
       - 'posts/**'
       - 'tools/**'
-      - 'assets/blog-v1.css'
+      - 'assets/blog-*.css'
+      - 'assets/blog-*.js'
+      - 'updates/**'
       - 'updates.html'
       - 'feed.xml'
       - 'sitemap.xml'

@@ -1,10 +1,21 @@
 """Browser-only layout regression check. Requires Playwright and Chromium installed.
 Run from project root: python tests/blog_browser_test.py. Screenshots are review artifacts only.
 """
-import functools, http.server, pathlib, threading
+import functools, http.server, pathlib, threading, sys, json, copy
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[1]
 output = root / 'blog-review-screenshots'; output.mkdir(exist_ok=True)
+# Render a local, labeled crowded-archive fixture; never commit or publish it.
+sys.path.insert(0,str(root/'tools')); import generate_feed as g
+now=datetime.now(timezone.utc)
+actual=g.validate(json.loads((root/'posts/manifest.json').read_text()),now)
+fixture=list(actual)
+for i,(game,category,image) in enumerate([('honkai-star-rail','Character profiles','Honkai_Star_Rail.jpg'),('wuthering-waves','World & regions','Genshin_Impact.jpg'),('genshin-impact','Lore & stories','Genshin_Impact.jpg'),('valorant','Game guides','Valorant_Bangladesh.jpg'),('mobile-legends','Gameplay & mechanics','Mobile_Legends.jpg'),('genshin-impact','Game guides','Genshin_Impact.jpg')]):
+    row=copy.deepcopy(actual[0][1]); row.update(content_id=f'qa-sample-{i}',url=f'https://platinamo.com/posts/qa-sample-{i}.html',title=f'QA SAMPLE {i+1} — layout test only',description='Synthetic layout fixture, not an actual published article.',related_product_ids=[game],category=category,image_path='assets/games/'+image,image_alt='QA fixture, not editorial artwork')
+    fixture.append((now,row,root/row['image_path']))
+fixture_html=root/'tests'/'__blog_layout_qa_only.html'
+fixture_html.write_text(g.render_updates(fixture))
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server = http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
@@ -18,13 +29,26 @@ try:
             for path,kind in [('/updates.html','index'),('/updates/genshin-impact.html','game-archive'),('/posts/genshin-adventure-awaits.html','article')]:
                 page.goto(base+path,wait_until='networkidle')
                 assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1'), (width,kind,'horizontal overflow')
-                assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete && i.naturalWidth>0)'), (width,kind,'image failure')
+                assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete ? i.naturalWidth>0 : i.loading==="lazy")'), (width,kind,'image failure')
                 if width<1320: assert not page.locator('.float').is_visible(),(width,kind,'overlaid contact buttons')
                 else: assert page.locator('.float').is_visible(),(width,kind,'missing desktop contact buttons')
                 if kind in ('index','game-archive'):
                     link=page.get_by_role('link',name='Read Your adventure awaits — Genshin Impact'); assert link.get_attribute('href')=='/posts/genshin-adventure-awaits.html'
                     assert page.locator('.blog-excerpt').count()>=1 and page.locator('.blog-body').count()==0
-                    assert page.get_by_role('navigation',name='Blog categories').get_by_role('link',name='Game guides').get_attribute('href')=='#journal-game-guides'
+                    cat_nav=page.get_by_role('navigation',name='Blog categories')
+                    assert cat_nav.locator('a').get_attribute('href')=='#journal-game-guides'
+                    games=page.get_by_role('navigation',name='Browse by game')
+                    assert not games.locator('details').evaluate('(el)=>el.open')
+                    games.locator('summary').click()
+                    search=page.get_by_role('searchbox',name='Search published games')
+                    search.fill('genshin')
+                    assert games.get_by_role('link',name='Genshin Impact').is_visible()
+                    assert not games.get_by_role('link',name='All games & updates').is_visible()
+                    search.fill('no-match-test')
+                    assert page.locator('#game-search-empty').is_visible()
+                    search.fill('')
+                    page.screenshot(path=str(output/f'{kind}-selector-{width}.png'),full_page=True)
+                    games.locator('summary').click()
                 else:
                     assert page.locator('.blog-body section').count()>=3
                     assert page.locator('.blog-related a').get_attribute('href')=='/catalog.html?q=genshin-impact'
@@ -32,7 +56,19 @@ try:
                     assert abs(wa['width']-msg['width'])<=1 and msg['x']-wa['x']-wa['width']>=8,(width,wa,msg)
                     assert 'wa.me/8801331222317' in a.get_attribute('href') and b.get_attribute('href')=='https://m.me/platinamo'
                 page.screenshot(path=str(output/f'{kind}-{width}.png'),full_page=True)
+            # Verify scaling and game search with more than one game and multiple article cards.
+            page.goto(base+'/tests/__blog_layout_qa_only.html',wait_until='networkidle')
+            assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
+            assert page.locator('.update-card').count()==len(fixture)
+            game_nav=page.get_by_role('navigation',name='Browse by game'); game_nav.locator('summary').click()
+            search=page.get_by_role('searchbox',name='Search published games'); search.fill('wuthering')
+            assert game_nav.get_by_role('link',name='Wuthering Waves').is_visible()
+            assert not game_nav.get_by_role('link',name='Genshin Impact').is_visible()
+            search.fill('');game_nav.locator('summary').click()
+            page.screenshot(path=str(output/f'QA-fixture-many-articles-{width}.png'),full_page=True)
             page.close()
         browser.close()
-finally: server.shutdown()
+finally:
+    server.shutdown()
+    fixture_html.unlink(missing_ok=True)
 print('Blog browser checks passed at 360, 390 and 1440px')

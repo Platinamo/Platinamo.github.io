@@ -54,9 +54,11 @@ def validate_article(it, products):
     if not isinstance(sections, list) or not 2 <= len(sections) <= 8:
         raise ValueError("need 2–8 full article sections")
     total = 0
+    image_hashes = {it.get("image_sha256")}
+    illustrations = 0
     for section in sections:
-        if not isinstance(section, dict) or set(section) != {"heading", "paragraphs"}:
-            raise ValueError("section accepts heading and paragraphs only")
+        if not isinstance(section, dict) or not {"heading", "paragraphs"} <= set(section) or set(section) - {"heading", "paragraphs", "illustration"}:
+            raise ValueError("section accepts heading, paragraphs and optional illustration only")
         checked_text(section["heading"], 100, "section heading")
         ps = section["paragraphs"]
         if not isinstance(ps, list) or not 1 <= len(ps) <= 5:
@@ -64,6 +66,26 @@ def validate_article(it, products):
         for paragraph in ps:
             checked_text(paragraph, 1600, "article paragraph")
             total += len(paragraph)
+        art = section.get("illustration")
+        if art is not None:
+            illustrations += 1
+            if illustrations > 3 or not isinstance(art, dict) or set(art) != {"image_path", "image_sha256", "alt", "caption"}:
+                raise ValueError("invalid illustration fields or count")
+            checked_text(art["alt"], 160, "illustration alt")
+            checked_text(art["caption"], 240, "illustration caption")
+            path = art["image_path"]
+            if not isinstance(path, str) or not re.fullmatch(r"(?:assets/blog|assets/games|image)/[A-Za-z0-9_-]+\.(?:jpg|png|webp)", path):
+                raise ValueError("unsafe illustration path")
+            f = ROOT / path
+            if not f.is_file() or f.stat().st_size > 2_000_000:
+                raise ValueError("missing or oversized approved illustration")
+            payload = f.read_bytes()
+            digest = hashlib.sha256(payload).hexdigest()
+            if digest != art["image_sha256"] or digest in image_hashes:
+                raise ValueError("illustration hash mismatch or duplicate artwork in article")
+            if not ((f.suffix == ".jpg" and payload.startswith(b"\xff\xd8\xff")) or (f.suffix == ".png" and payload.startswith(b"\x89PNG\r\n\x1a\n")) or (f.suffix == ".webp" and payload[:4] == b"RIFF" and payload[8:12] == b"WEBP")):
+                raise ValueError("illustration does not match its raster format")
+            image_hashes.add(digest)
     if total < 650 or total > 9000:
         raise ValueError("article is too thin or exceeds editorial length")
     refs = it.get("references")
@@ -173,7 +195,8 @@ def render_updates(live, selected_game=None, all_live=None):
         name = html.escape(products[game]["name"])
         active = ' aria-current="page"' if game == selected_game else ''
         game_links.append(f'<a href="/updates/{game}.html"{active}>{name}</a>')
-    game_nav = '<nav class="blog-categories blog-games" aria-label="Browse by game"><span>Browse by game</span><div>' + "".join(game_links) + '</div></nav>' if archives else ""
+    active_game = html.escape(products[selected_game]["name"]) if selected_game else "All games"
+    game_nav = ('<nav class="blog-selector" aria-label="Browse by game"><details><summary><span><small>Browse by game</small> <strong>' + active_game + '</strong></span><span class="selector-chevron" aria-hidden="true">⌄</span></summary><div class="selector-panel"><div id="game-search-wrap" hidden><label for="game-search" class="sr">Search published games</label><input id="game-search" type="search" placeholder="Find a game…" autocomplete="off"></div><div class="selector-links" id="game-links">' + "".join(game_links) + '</div><p id="game-search-empty" class="fine" aria-live="polite" hidden>No matching published game articles.</p></div></details></nav>') if archives else ""
     groups = {}
     for when, it, f in live:
         title = html.escape(it["title"]); desc = html.escape(it["description"])
@@ -187,13 +210,14 @@ def render_updates(live, selected_game=None, all_live=None):
         card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
         groups.setdefault(it["category"], []).append(card)
     links = "".join(f'<a href="#journal-{category_slug(cat)}">{html.escape(cat)}</a>' for cat in groups)
-    navigation = f'<nav class="blog-categories" aria-label="Blog categories"><span>Explore by category</span><div>{links}</div></nav>' if groups else ""
+    navigation = f'<nav class="blog-selector" aria-label="Blog categories"><details><summary><span><small>Explore by category</small> <strong>All topics</strong></span><span class="selector-chevron" aria-hidden="true">⌄</span></summary><div class="selector-panel"><div class="selector-links">{links}</div></div></details></nav>' if groups else ""
     sections = []
     for i, (cat, cards) in enumerate(groups.items()):
         featured = " blog-category-featured" if i == 0 else ""
         slug = category_slug(cat)
-        sections.append(f'<section class="blog-category{featured}" id="journal-{slug}" aria-labelledby="category-{slug}"><h2 class="blog-category-heading" id="category-{slug}">{html.escape(cat)}</h2><div class="updates-grid">{"".join(cards)}</div></section>')
-    content = navigation + "\n".join(sections)
+        label = '<p class="journal-feature-label eyebrow">Featured story</p>' if i == 0 else ""
+        sections.append(f'<section class="blog-category{featured}" id="journal-{slug}" aria-labelledby="category-{slug}">{label}<h2 class="blog-category-heading" id="category-{slug}">{html.escape(cat)}</h2><div class="updates-grid">{"".join(cards)}</div></section>')
+    content = "\n".join(sections)
     if not groups:
         content = '<p class="fine">New stories and updates are coming soon.</p>'
     template = (ROOT / "tools/updates-template.html").read_text()
@@ -204,7 +228,7 @@ def render_updates(live, selected_game=None, all_live=None):
     description = f"Explore {name} news, characters, lore, world and gameplay guides from Platinamo." if name else "Game news, adventures, guides and discoveries. Explore what matters to your next adventure."
     canonical = BASE + ("updates/"+selected_game+".html" if selected_game else "updates.html")
     values = {"ARCHIVE_TITLE": html.escape(title, quote=True), "ARCHIVE_TITLE_BN": html.escape(title if name else "সর্বশেষ আপডেট", quote=True), "ARCHIVE_DESCRIPTION": html.escape(description, quote=True), "ARCHIVE_DESCRIPTION_BN": html.escape(description if name else "গেমের খবর, গাইড ও নতুন অভিজ্ঞতা।", quote=True), "ARCHIVE_CANONICAL": html.escape(canonical, quote=True)}
-    return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template).replace("<!-- LIVE_POSTS -->", game_nav+content)
+    return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template).replace("<!-- LIVE_POSTS -->", '<div class="journal-browse">'+game_nav+navigation+'</div>'+content)
 
 def render_post(it, when=None):
     template = (ROOT / "tools/post-template.html").read_text()
@@ -215,7 +239,13 @@ def render_post(it, when=None):
     image_alt = html.escape(it["image_alt"], quote=True)
     local_image = html.escape("/" + it["image_path"], quote=True)
     artwork = f'<figure class="post-figure"><img itemprop="image" src="{local_image}" alt="{image_alt}" fetchpriority="high"></figure>'
-    body = "".join('<section><h2>' + html.escape(section["heading"]) + '</h2>' + "".join('<p>' + html.escape(paragraph) + '</p>' for paragraph in section["paragraphs"]) + '</section>' for section in it["sections"])
+    body = ""
+    for section in it["sections"]:
+        body += '<section><h2>' + html.escape(section["heading"]) + '</h2>' + "".join('<p>' + html.escape(paragraph) + '</p>' for paragraph in section["paragraphs"])
+        if section.get("illustration"):
+            art = section["illustration"]
+            body += '<figure class="article-illustration"><img src="/' + html.escape(art["image_path"], quote=True) + '" alt="' + html.escape(art["alt"], quote=True) + '" loading="lazy" decoding="async"><figcaption>' + html.escape(art["caption"]) + '</figcaption></figure>'
+        body += '</section>' 
     references = ""
     if it["references"]:
         references = '<section aria-label="Official references"><h2>Official references</h2><ul>' + "".join('<li><a href="' + html.escape(ref["url"], quote=True) + '" target="_blank" rel="noopener noreferrer">' + html.escape(ref["label"]) + '</a></li>' for ref in it["references"]) + '</ul></section>'
