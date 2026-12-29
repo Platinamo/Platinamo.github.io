@@ -159,6 +159,9 @@ assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in
 # Editorial content-only contract: no arbitrary design fields or short blog bodies.
 from copy import deepcopy
 entry = live[0]
+editorial_template=json.loads((B/'tools/blog-entry.template.json').read_text())
+assert set(editorial_template)==g.POST_FIELDS and editorial_template['status']=='held'
+assert g.validate([editorial_template],now)==[]
 for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'spoiler_level':'unknown'}, {'description':'x'*201}, {'related_product_ids':['not-in-catalog']}, {'sections':[{'heading':'Thin','paragraphs':['Short.']}]}, {'references':[{'label':'Bad','url':'javascript:alert(1)'}]}, {'url':'https://platinamo.com/posts/other.html'}):
     fixture=deepcopy(entry);fixture.update(patch)
     try:

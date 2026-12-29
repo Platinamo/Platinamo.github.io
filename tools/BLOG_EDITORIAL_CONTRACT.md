@@ -2,6 +2,9 @@
 
 **The JSON is not a design file.** The single source is `posts/manifest.json`; the generator owns `updates.html`, canonical post pages, `feed.xml`, and `sitemap.xml`. Shared templates and CSS are developer-owned. An editorial update must not modify CSS, HTML templates, JavaScript or the homepage/catalog. Generated HTML is committed for static GitHub Pages, never hand-edited.
 
+## Maintained entry template
+Copy `tools/blog-entry.template.json`, fill the actual content, use approved artwork, and append to the manifest only when ready. It starts as held with a far-future placeholder date; replace that date with the independently verified actual public timestamp. Do not mark published until the editor confirms the public publication. The generator and template field-set test are maintained together; no editor may introduce layout fields or hand-edit generated files.
+
 ## Published entries
 - `content_id`: unique lowercase hyphenated slug, never change after publication; `url` must equal `https://platinamo.com/posts/<content_id>.html`.
 - `status`: explicitly `published` only after the matching public post is verified, otherwise `held`. `publish_at`: actual public timestamp with timezone; future and held entries cannot have a deployable article file and never appear in RSS/index/sitemap.

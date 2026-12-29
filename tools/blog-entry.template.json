@@ -1,0 +1,19 @@
+{
+  "content_id": "replace-with-unique-slug",
+  "status": "held",
+  "publish_at": "2099-01-01T00:00:00Z",
+  "url": "https://platinamo.com/posts/replace-with-unique-slug.html",
+  "category": "Game guides",
+  "spoiler_level": "none",
+  "title": "Replace with a concise factual editorial headline",
+  "description": "Replace with a compelling spoiler-free preview under 200 characters.",
+  "image_path": "",
+  "image_sha256": "",
+  "image_alt": "Replace with an accurate description of the approved campaign artwork.",
+  "related_product_ids": [],
+  "sections": [
+    {"heading": "Replace with a meaningful first section", "paragraphs": ["Write the verified article context and useful detail in plain text."]},
+    {"heading": "Replace with a meaningful next section", "paragraphs": ["Write the substantive explanation, guide or practical advice in plain text."]}
+  ],
+  "references": []
+}
