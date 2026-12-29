@@ -6,7 +6,9 @@ Clash of Clans Gold Pass, Love and Deepspace Aurum, Silver Palace (login purchas
 WhatsApp primary +8801331222317, Messenger @platinamo, Facebook fallback.
 NEWCOMER10: accessible region, copyable code, WhatsApp prefilled order message, Messenger
 link (paste copied code; Messenger has no supported prefill). Dismiss remembered in
-localStorage only, guarded for private mode.
+localStorage only, guarded for private mode. The six-second offer is shown only to an
+idle visitor on a visible page with no active control. A permanent, bilingual WhatsApp
+offer link in the hero also works without JavaScript.
 Chat: direct wa.me / m.me floating icon buttons. No Facebook Customer Chat SDK is loaded.
 Facebook Page feed loads only after the visitor clicks "Load Facebook feed", with a plain
 fallback link. CSP meta: default-src 'none', no connect.facebook.net, no unsafe-inline.
