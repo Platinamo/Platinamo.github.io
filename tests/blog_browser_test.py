@@ -15,13 +15,13 @@ try:
         browser=p.chromium.launch()
         for width,height in ((360,800),(390,844),(1440,1000)):
             page=browser.new_page(viewport={'width':width,'height':height})
-            for path,kind in [('/updates.html','index'),('/posts/genshin-adventure-awaits.html','article')]:
+            for path,kind in [('/updates.html','index'),('/updates/genshin-impact.html','game-archive'),('/posts/genshin-adventure-awaits.html','article')]:
                 page.goto(base+path,wait_until='networkidle')
                 assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1'), (width,kind,'horizontal overflow')
                 assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete && i.naturalWidth>0)'), (width,kind,'image failure')
                 if width<1320: assert not page.locator('.float').is_visible(),(width,kind,'overlaid contact buttons')
                 else: assert page.locator('.float').is_visible(),(width,kind,'missing desktop contact buttons')
-                if kind=='index':
+                if kind in ('index','game-archive'):
                     link=page.get_by_role('link',name='Read Your adventure awaits — Genshin Impact'); assert link.get_attribute('href')=='/posts/genshin-adventure-awaits.html'
                     assert page.locator('.blog-excerpt').count()>=1 and page.locator('.blog-body').count()==0
                     assert page.get_by_role('navigation',name='Blog categories').get_by_role('link',name='Game guides').get_attribute('href')=='#journal-game-guides'

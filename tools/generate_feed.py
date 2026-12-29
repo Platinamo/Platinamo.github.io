@@ -13,7 +13,7 @@ from urllib.parse import urlencode, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
-CATEGORIES = {"Game news", "Game guides", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
+CATEGORIES = {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
 SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
 POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
 
@@ -48,7 +48,7 @@ def validate_article(it, products):
     ids = it.get("related_product_ids")
     if not isinstance(ids, list) or len(ids) > 3 or any(not isinstance(i, str) or i not in products for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("invalid related product IDs")
-    if it["category"] in {"Game news", "Game guides", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates"} and not ids:
+    if it["category"] in {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates"} and not ids:
         raise ValueError("related catalog product required")
     sections = it.get("sections")
     if not isinstance(sections, list) or not 2 <= len(sections) <= 8:
@@ -146,17 +146,34 @@ def render(live):
             "<title>Platinamo</title><link>https://platinamo.com/</link>"
             "<description>Platinamo updates — your trusted virtual companion</description>"
             + "".join(items) + "</channel></rss>\n")
-    urls = [BASE, BASE+"catalog.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live]
+    urls = [BASE, BASE+"catalog.html", BASE+"updates.html"] + [it["url"] for _, it, _ in live] + [BASE+"updates/"+game+".html" for game in game_archives(live)]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                + "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
                + "</urlset>\n")
     return feed, sitemap
 
+def game_archives(live):
+    products = catalog()
+    archives = {}
+    for entry in live:
+        for product_id in entry[1]["related_product_ids"]:
+            if products[product_id]["group"] == "games":
+                archives.setdefault(product_id, []).append(entry)
+    return archives
+
 def category_slug(category):
     return re.sub(r"[^a-z0-9]+", "-", category.lower()).strip("-")
 
-def render_updates(live):
+def render_updates(live, selected_game=None, all_live=None):
+    products = catalog()
+    archives = game_archives(live if all_live is None else all_live)
+    game_links = ['<a href="/updates.html"' + (' aria-current="page"' if selected_game is None else '') + '>All games &amp; updates</a>']
+    for game in archives:
+        name = html.escape(products[game]["name"])
+        active = ' aria-current="page"' if game == selected_game else ''
+        game_links.append(f'<a href="/updates/{game}.html"{active}>{name}</a>')
+    game_nav = '<nav class="blog-categories blog-games" aria-label="Browse by game"><span>Browse by game</span><div>' + "".join(game_links) + '</div></nav>' if archives else ""
     groups = {}
     for when, it, f in live:
         title = html.escape(it["title"]); desc = html.escape(it["description"])
@@ -182,7 +199,12 @@ def render_updates(live):
     template = (ROOT / "tools/updates-template.html").read_text()
     if template.count("<!-- LIVE_POSTS -->") != 1:
         raise ValueError("invalid updates template")
-    return template.replace("<!-- LIVE_POSTS -->", content)
+    name = products[selected_game]["name"] if selected_game else None
+    title = f"{name} Journal" if name else "Latest updates"
+    description = f"Explore {name} news, characters, lore, world and gameplay guides from Platinamo." if name else "Game news, adventures, guides and discoveries. Explore what matters to your next adventure."
+    canonical = BASE + ("updates/"+selected_game+".html" if selected_game else "updates.html")
+    values = {"ARCHIVE_TITLE": html.escape(title, quote=True), "ARCHIVE_TITLE_BN": html.escape(title if name else "সর্বশেষ আপডেট", quote=True), "ARCHIVE_DESCRIPTION": html.escape(description, quote=True), "ARCHIVE_DESCRIPTION_BN": html.escape(description if name else "গেমের খবর, গাইড ও নতুন অভিজ্ঞতা।", quote=True), "ARCHIVE_CANONICAL": html.escape(canonical, quote=True)}
+    return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template).replace("<!-- LIVE_POSTS -->", game_nav+content)
 
 def render_post(it, when=None):
     template = (ROOT / "tools/post-template.html").read_text()
@@ -222,6 +244,11 @@ def main():
     feed, sitemap = render(live)
     updates = render_updates(live)
     outputs = [("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)]
+    for game, entries in game_archives(live).items():
+        outputs.append(("updates/" + game + ".html", render_updates(entries, game, live)))
+    expected_archives = {name for name, _ in outputs if name.startswith("updates/")}
+    if any(str(path.relative_to(ROOT)) not in expected_archives for path in (ROOT / "updates").glob("*.html")):
+        raise ValueError("stale game archive; remove obsolete generated archive before publishing")
     for when, it, _ in live:
         outputs.append((it["url"].removeprefix(BASE), render_post(it, when)))
     if a.check:
@@ -230,7 +257,9 @@ def main():
                 print(f"STALE {name}: rerun tools/generate_feed.py", file=sys.stderr); return 1
         print(f"OK feed check: {len(live)} live item(s)"); return 0
     for name, content in outputs:
-        (ROOT / name).write_text(content)
+        target = ROOT / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
     print(f"OK wrote feed.xml + sitemap.xml: {len(live)} live item(s)")
     return 0
 

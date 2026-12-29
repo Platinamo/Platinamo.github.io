@@ -140,7 +140,7 @@ for path in ('index.html','catalog.html','updates.html'):
 assert "NEWCOMER10" in home and 'id="faq"' in home and "campaign-art" in home
 assert (B/"assets/brand/platinamo-cover.webp").stat().st_size < 150_000
 assert "noindex" in (B/"help.html").read_text()
-assert len(ET.parse(B/'sitemap.xml').getroot())==3+len(items)
+assert len(ET.parse(B/'sitemap.xml').getroot())==3+len(items)+len(g.game_archives(g.validate(man,now)))
 assert (B/'updates.html').read_text().count('class="update-card"')==len(items)
 assert 'summary_large_image' in (B/'posts/genshin-adventure-awaits.html').read_text()
 assert 'All 23 categories' not in home and 'Browse all 23 categories' not in home
@@ -168,6 +168,10 @@ page = (B/'posts/genshin-adventure-awaits.html').read_text()
 index = (B/'updates.html').read_text()
 assert 'blog-v1.css' in page and 'blog-v1.css' in index
 assert 'aria-label="Blog categories"' in index and 'id="journal-game-guides"' in index
+archive=(B/'updates/genshin-impact.html').read_text()
+assert 'aria-label="Browse by game"' in index and '/updates/genshin-impact.html' in index
+assert 'Genshin Impact Journal' in archive and 'id="journal-game-guides"' in archive
+assert 'https://platinamo.com/updates/genshin-impact.html' in archive and '/assets/blog-v1.css' in archive
 assert 'blog-spoiler-warning' not in page
 assert 'itemtype="https://schema.org/BlogPosting"' in page and 'itemprop="articleBody"' in page
 assert 'How to enquire with Platinamo' in page and 'How to enquire with Platinamo' not in index
