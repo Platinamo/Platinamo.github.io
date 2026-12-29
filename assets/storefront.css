@@ -59,3 +59,25 @@ summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
 .promo-x{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:520px){.hero{padding:40px 0 26px}.float{right:14px;bottom:92px}.float-btn{width:52px;height:52px}.promo{left:14px;right:14px;max-width:none;bottom:14px}}
+
+/* Veyra review fixes: contrast, touch, overlap, motion */
+:root{--muted:#c3cdea}
+.btn,.lang-btn,.socials a,summary{min-height:44px}
+.socials a{align-items:center}
+.promo-x{width:44px;height:44px}
+.search input{min-height:44px}
+.error{background:rgba(127,29,29,.55);border:1px solid #fca5a5;border-radius:14px;padding:14px 18px}
+.code-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.code-row input{font:inherit;font-weight:800;letter-spacing:.06em;padding:11px 14px;border-radius:12px;border:1px dashed var(--gold);background:rgba(0,0,0,.35);color:var(--gold);width:170px;min-height:44px}
+.promo-actions{display:flex;gap:9px;flex-wrap:wrap}
+.fb-frame{max-width:100%;border:none;border-radius:14px;background:#fff}
+.float{bottom:18px}
+@media(max-width:520px){
+  .float{right:14px;bottom:auto;top:84px}
+  .promo{left:14px;right:14px;bottom:14px;max-height:62vh;overflow:auto}
+  .footer{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .btn:hover,.card:hover,.socials a:hover,.float-btn:hover{transform:none}
+}

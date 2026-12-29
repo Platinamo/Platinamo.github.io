@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Generate feed.xml + sitemap.xml from posts/manifest.json.
+Validates: schema, unique content_id + image hash, real SHA-256 of the
+approved local image bytes, canonical platinamo.com URLs, RFC-822 dates.
+Held/future items (publish_at after --now) are excluded from feed+sitemap.
+Usage: python3 tools/generate_feed.py [--now 2026-12-29T00:00:00Z] [--check]
+"""
+import argparse, hashlib, json, mimetypes, pathlib, re, sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from xml.sax.saxutils import escape
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+BASE = "https://platinamo.com/"
+
+def parse_dt(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+def validate(items, now):
+    if not isinstance(items, list) or not items:
+        raise ValueError("manifest must be a non-empty list")
+    seen_id, seen_hash, live = set(), set(), []
+    for it in items:
+        for k in ("content_id", "title", "description", "publish_at", "url"):
+            if not isinstance(it.get(k), str) or not it[k] or len(it[k]) > 300:
+                raise ValueError(f"bad {k}: {it.get('content_id')}")
+        if not re.fullmatch(r"[a-z0-9-]+", it["content_id"]):
+            raise ValueError("bad content_id")
+        if it["content_id"] in seen_id:
+            raise ValueError(f"duplicate content_id {it['content_id']}")
+        seen_id.add(it["content_id"])
+        if not re.fullmatch(r"https://platinamo\.com/posts/[a-z0-9-]+\.html", it["url"]):
+            raise ValueError(f"non-canonical url {it['url']}")
+        when = parse_dt(it["publish_at"])
+        if it.get("status") == "held" or when > now:
+            continue  # held/future: excluded, image not required yet
+        p = it.get("image_path", "")
+        if not re.fullmatch(r"(assets/games|image)/[A-Za-z0-9_-]+\.(jpg|png|webp)", p or ""):
+            raise ValueError(f"unsafe image_path {p}")
+        f = ROOT / p
+        if not f.is_file():
+            raise ValueError(f"missing approved image {p}")
+        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if digest != it.get("image_sha256"):
+            raise ValueError(f"image hash mismatch {p}: {digest}")
+        if digest in seen_hash:
+            raise ValueError(f"duplicate image hash {p}")
+        seen_hash.add(digest)
+        live.append((when, it, f))
+    live.sort(key=lambda x: x[0], reverse=True)
+    return live
+
+def render(live):
+    items = []
+    for when, it, f in live:
+        img_url = BASE + it["image_path"]
+        mime = mimetypes.guess_type(f.name)[0] or "image/jpeg"
+        items.append(
+            "<item>"
+            f"<title>{escape(it['title'])}</title>"
+            f"<link>{escape(it['url'])}</link>"
+            f"<guid isPermaLink=\"false\">urn:platinamo:post:{escape(it['content_id'])}</guid>"
+            f"<description>{escape(it['description'])}</description>"
+            f"<pubDate>{format_datetime(when)}</pubDate>"
+            f"<enclosure url=\"{escape(img_url)}\" length=\"{f.stat().st_size}\" type=\"{mime}\"/>"
+            f"<media:content url=\"{escape(img_url)}\" medium=\"image\" type=\"{mime}\"/>"
+            "</item>")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+            "<title>Platinamo</title><link>https://platinamo.com/</link>"
+            "<description>Platinamo updates — your trusted virtual companion</description>"
+            + "".join(items) + "</channel></rss>\n")
+    urls = [BASE] + [it["url"] for _, it, _ in live]
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+               + "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
+               + "</urlset>\n")
+    return feed, sitemap
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--now", default=None, help="ISO time; default: current UTC")
+    ap.add_argument("--check", action="store_true", help="fail if outputs differ")
+    a = ap.parse_args()
+    now = parse_dt(a.now) if a.now else datetime.now(timezone.utc)
+    items = json.loads((ROOT / "posts/manifest.json").read_text())
+    live = validate(items, now)
+    feed, sitemap = render(live)
+    if a.check:
+        for name, want in (("feed.xml", feed), ("sitemap.xml", sitemap)):
+            if (ROOT / name).read_text() != want:
+                print(f"STALE {name}: rerun tools/generate_feed.py", file=sys.stderr); return 1
+        print(f"OK feed check: {len(live)} live item(s)"); return 0
+    (ROOT / "feed.xml").write_text(feed)
+    (ROOT / "sitemap.xml").write_text(sitemap)
+    print(f"OK wrote feed.xml + sitemap.xml: {len(live)} live item(s)")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

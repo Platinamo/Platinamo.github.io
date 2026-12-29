@@ -9,7 +9,7 @@
 <meta property="og:title" content="Platinamo — your trusted virtual companion">
 <meta property="og:description" content="Silver Palace, Genshin Impact, Honkai: Star Rail and more. Message to order.">
 <meta property="og:image" content="https://platinamo.com/image/PLATINAMO_white.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://*.fbcdn.net; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; frame-src https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; frame-src https://www.facebook.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="assets/storefront.css">
 <link rel="alternate" type="application/rss+xml" title="Platinamo feed" href="feed.xml">
@@ -18,13 +18,13 @@
 <div class="aurora" aria-hidden="true"></div>
 <header class="wrap nav">
 <a class="brand" href="./"><img src="image/PLATINAMO_white.png" alt="Platinamo" width="220" height="74"><span>your trusted virtual companion</span></a>
-<button id="lang" class="lang-btn" type="button" aria-label="Toggle language">বাংলা</button>
+<button id="lang" class="lang-btn" type="button" aria-label="Switch language to Bangla / ভাষা বাংলায় বদলান" aria-pressed="false">বাংলা</button>
 </header>
 <main class="wrap">
 <section class="hero">
 <p class="eyebrow" data-en="✦ Trusted since 2017" data-bn="✦ ২০১৭ থেকে বিশ্বস্ত">✦ Trusted since 2017</p>
 <h1 data-en="Your next pull starts here." data-bn="আপনার পরের পুল শুরু হোক এখান থেকে।">Your next pull starts here.</h1>
-<p class="hero-sub" data-en="Premium top-ups and subscriptions for the games you love — personal service, honest guidance, and a team that plays alongside you." data-bn="আপনার প্রিয় গেমের জন্য প্রিমিয়াম টপ-আপ ও সাবস্ক্রিপশন — ব্যক্তিগত সেবা আর বিশ্বস্ত গাইডেন্স।">Premium top-ups and subscriptions for the games you love — personal service, honest guidance, and a team that plays alongside you.</p>
+<p class="hero-sub" data-en="Top-ups and subscriptions for the games you love. Message our team and we confirm the details with you before payment." data-bn="আপনার প্রিয় গেমের টপ-আপ ও সাবস্ক্রিপশন। মেসেজ করুন, পেমেন্টের আগে আমরা বিস্তারিত নিশ্চিত করব।">Top-ups and subscriptions for the games you love. Message our team and we confirm the details with you before payment.</p>
 <p class="hero-cta">
 <a class="btn btn-wa" href="https://wa.me/8801331222317" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>
 <a class="btn btn-msg" href="https://m.me/platinamo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2Zm1.1 12.5-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8Z"/></svg>Messenger</a>
@@ -36,31 +36,33 @@
 <h2 id="games" data-en="Games &amp; services" data-bn="গেম ও সার্ভিস">Games &amp; services</h2>
 <label class="search"><span class="sr" data-en="Search" data-bn="খুঁজুন">Search</span><input id="search" type="search" placeholder="Silver Palace, Genshin…"></label>
 </div>
+<p id="catalogError" class="error" role="alert" hidden></p>
 <div id="cards" class="grid" aria-live="polite"></div>
-<p id="empty" hidden>No matches — message us and we will help you find it.</p>
+<noscript><div class="panel"><h3>Games &amp; services</h3><ul><li>Genshin Impact</li><li>Honkai: Star Rail</li><li>Wuthering Waves</li><li>Zenless Zone Zero</li><li>Duet Night Abyss</li><li>Clash of Clans — Gold Pass</li><li>Love and Deepspace — Aurum</li><li>Silver Palace — login purchase</li></ul><p>Order on <a href="https://wa.me/8801331222317">WhatsApp +8801331222317</a> or <a href="https://m.me/platinamo">Messenger @platinamo</a>.</p></div></noscript>
+<p id="empty" hidden data-en="No matches — message us and we will help you find it." data-bn="কোনো মিল নেই — মেসেজ করুন, আমরা সাহায্য করব।">No matches — message us and we will help you find it.</p>
 </section>
 
 <section class="panel">
 <h2 data-en="How to order" data-bn="কীভাবে অর্ডার করবেন">How to order</h2>
 <ol class="steps">
-<li><strong>Choose your game</strong><span>Pick a title above and tap WhatsApp or Messenger.</span></li>
-<li><strong>Talk to our team</strong><span>We confirm your product, method and amount personally.</span></li>
-<li><strong>Pay securely</strong><span>Only through verified bKash Merchant instructions from our staff.</span></li>
-<li><strong>Play</strong><span>Your top-up is completed and confirmed in chat.</span></li>
+<li><strong data-en="Choose your game" data-bn="আপনার গেম বেছে নিন">Choose your game</strong><span data-en="Pick a title above and tap WhatsApp or Messenger." data-bn="উপরে একটি গেম বেছে WhatsApp বা Messenger-এ ট্যাপ করুন।">Pick a title above and tap WhatsApp or Messenger.</span></li>
+<li><strong data-en="Talk to our team" data-bn="আমাদের টিমের সঙ্গে কথা বলুন">Talk to our team</strong><span data-en="We confirm your product, method and amount personally." data-bn="আমরা আপনার পণ্য, পদ্ধতি ও পরিমাণ নিশ্চিত করব।">We confirm your product, method and amount personally.</span></li>
+<li><strong data-en="Make payment" data-bn="পেমেন্ট করুন">Make payment</strong><span data-en="Only through verified bKash Merchant instructions from our staff." data-bn="শুধু আমাদের স্টাফের দেওয়া যাচাইকৃত bKash Merchant নির্দেশনা অনুযায়ী।">Only through verified bKash Merchant instructions from our staff.</span></li>
+<li><strong data-en="Play" data-bn="খেলুন">Play</strong><span data-en="Your top-up is completed and confirmed in chat." data-bn="সম্পন্ন হলে চ্যাটে নিশ্চিত করা হবে।">Your top-up is completed and confirmed in chat.</span></li>
 </ol>
 </section>
 
 <section>
-<h2>FAQ</h2>
-<details><summary>How do I know the current amount?</summary><p>Message us with your game and what you need — our team confirms the exact product and amount before you pay anything.</p></details>
-<details><summary>How do I pay?</summary><p>Only by verified bKash Merchant instructions provided by our staff after confirmation. There is no payment form on this site, and we never ask for passwords or OTPs here.</p></details>
-<details><summary>What is NEWCOMER10?</summary><p>New customers receive a BDT 10 discount with code NEWCOMER10. Mention it when you message us.</p></details>
+<h2 data-en="FAQ" data-bn="সাধারণ প্রশ্ন">FAQ</h2>
+<details><summary data-en="How do I know the current amount?" data-bn="বর্তমান পরিমাণ কীভাবে জানব?">How do I know the current amount?</summary><p data-en="Message us with your game and what you need — our team confirms the exact product and amount before you pay anything." data-bn="আপনার গেম ও প্রয়োজন মেসেজ করুন — পেমেন্টের আগে আমরা সঠিক পণ্য ও পরিমাণ নিশ্চিত করব।">Message us with your game and what you need — our team confirms the exact product and amount before you pay anything.</p></details>
+<details><summary data-en="How do I pay?" data-bn="কীভাবে পেমেন্ট করব?">How do I pay?</summary><p data-en="Only by verified bKash Merchant instructions provided by our staff after confirmation. There is no payment form on this site, and we never ask for passwords or OTPs here." data-bn="নিশ্চিতকরণের পর শুধু স্টাফের দেওয়া যাচাইকৃত bKash Merchant নির্দেশনায়। এই সাইটে পেমেন্ট ফর্ম নেই, পাসওয়ার্ড বা OTP চাওয়া হয় না।">Only by verified bKash Merchant instructions provided by our staff after confirmation. There is no payment form on this site, and we never ask for passwords or OTPs here.</p></details>
+<details><summary data-en="What is NEWCOMER10?" data-bn="NEWCOMER10 কী?">What is NEWCOMER10?</summary><p data-en="New customers receive a BDT 10 discount with code NEWCOMER10. Mention it when you message us." data-bn="নতুন গ্রাহকরা NEWCOMER10 কোডে BDT 10 ছাড় পাবেন। মেসেজে কোডটি উল্লেখ করুন।">New customers receive a BDT 10 discount with code NEWCOMER10. Mention it when you message us.</p></details>
 </section>
 
 <section class="panel">
-<h2>Latest from Facebook</h2>
-<div id="fbfeed"><p><a href="https://www.facebook.com/platinamo" target="_blank" rel="noopener noreferrer">See Platinamo on Facebook</a></p></div>
-<button id="loadfb" class="btn btn-ghost" type="button">Load Facebook feed</button>
+<h2 data-en="Latest from Facebook" data-bn="Facebook থেকে সর্বশেষ">Latest from Facebook</h2>
+<div id="fbfeed"><p><a href="https://www.facebook.com/platinamo" target="_blank" rel="noopener noreferrer" data-en="See Platinamo on Facebook" data-bn="Facebook-এ Platinamo দেখুন">See Platinamo on Facebook</a></p></div>
+<button id="loadfb" class="btn btn-ghost" type="button" data-en="Load Facebook feed" data-bn="Facebook ফিড লোড করুন">Load Facebook feed</button>
 </section>
 </main>
 
@@ -86,16 +88,18 @@
 <a id="floatMsg" class="float-btn float-msg" href="https://m.me/platinamo" target="_blank" rel="noopener noreferrer" aria-label="Chat on Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2Zm1.1 12.5-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8Z"/></svg></a>
 </div>
 
-<div id="promo" class="promo" role="dialog" aria-labelledby="promoTitle" hidden>
-<button id="promoClose" class="promo-x" type="button" aria-label="Dismiss">×</button>
-<p class="eyebrow">Welcome gift</p>
+<section id="promo" class="promo" role="region" aria-labelledby="promoTitle" hidden>
+<button id="promoClose" class="promo-x" type="button" aria-label="Dismiss NEWCOMER10 offer">×</button>
+<p class="eyebrow" data-en="Welcome gift" data-bn="স্বাগত উপহার">Welcome gift</p>
 <h2 id="promoTitle">NEWCOMER10</h2>
-<p>New here? Enjoy <strong>BDT 10 off</strong> your first order. Mention <strong>NEWCOMER10</strong> when you message us.</p>
-<p><a id="promoChat" class="btn btn-wa" target="_blank" rel="noopener noreferrer">Claim on WhatsApp</a></p>
-</div>
+<p data-en="New here? Enjoy BDT 10 off your first order. Use this code when you message us:" data-bn="নতুন এসেছেন? প্রথম অর্ডারে BDT 10 ছাড়। মেসেজে এই কোডটি ব্যবহার করুন:">New here? Enjoy BDT 10 off your first order. Use this code when you message us:</p>
+<p class="code-row"><label class="sr" for="promoCode">NEWCOMER10 code</label><input id="promoCode" value="NEWCOMER10" readonly><button id="promoCopy" class="btn btn-ghost" type="button" data-en="Copy code" data-bn="কোড কপি করুন">Copy code</button></p>
+<p id="promoCopied" aria-live="polite"></p>
+<p class="promo-actions"><a id="promoChat" class="btn btn-wa" target="_blank" rel="noopener noreferrer" data-en="Order on WhatsApp" data-bn="WhatsApp-এ অর্ডার করুন">Order on WhatsApp</a>
+<a id="promoMsg" class="btn btn-msg" href="https://m.me/platinamo" target="_blank" rel="noopener noreferrer" data-en="Order on Messenger" data-bn="Messenger-এ অর্ডার করুন">Order on Messenger</a></p>
+<p class="fine" data-en="On Messenger, paste the copied code in your message." data-bn="Messenger-এ কপি করা কোডটি মেসেজে পেস্ট করুন।">On Messenger, paste the copied code in your message.</p>
+</section>
 
-<div id="fb-root"></div>
-<div class="fb-customerchat" attribution="setup_tool" page_id="827561344080060" theme_color="#7c3aed" logged_in_greeting="Hi! How can Platinamo help you today?" logged_out_greeting="Hi! How can Platinamo help you today?"></div>
 <script src="assets/storefront.js" defer></script>
 </body>
 </html>
