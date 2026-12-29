@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b1d;color:#f4f6ff;line-height:1.55}
+a{color:#8fd3ff}.wrap{max-width:1100px;margin:auto;padding:20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#fff;text-decoration:none;display:flex;flex-direction:column}.brand img{max-width:220px;height:auto}
+.hero{padding:48px 0;background:radial-gradient(600px 300px at 80% 0,#3b2a7a,transparent)}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:.2em 0}.eyebrow{color:#ffd166;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#1b2450;color:#fff;text-decoration:none;margin:4px;border:1px solid #ffffff33}
+.btn.wa{background:#128c4a}button,input{font:inherit;padding:10px 14px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:#111936;border:1px solid #ffffff22;border-radius:18px;padding:18px}.card img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+.card .ph{height:140px;border-radius:12px;background:linear-gradient(135deg,#4a2fb5,#0ea5e9);display:grid;place-items:center;font-size:2rem}
+.float{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;z-index:20}
+.promo{position:fixed;left:14px;bottom:14px;max-width:340px;background:#fff;color:#111;border-radius:18px;padding:18px;z-index:30;box-shadow:0 20px 60px #0009}
+details{background:#111936;border-radius:12px;padding:14px;margin:10px 0}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media(max-width:480px){.float{flex-direction:row;left:14px;right:14px}.float .btn{flex:1;text-align:center}.promo{bottom:76px}}

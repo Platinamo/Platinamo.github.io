@@ -1,568 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Platinamo - Game Shop</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-
-        body {
-            background-color: #0a192f;
-            padding: 20px;
-            position: relative;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        #stars-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding: 20px 30px;
-            background-color: rgba(17, 34, 64, 0.8);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 100;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        header img {
-            width: 512px;
-            height: 512px;
-            max-height: 80px;
-            max-width: 80px;
-            object-fit: contain;
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            color: #fff;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .nav-items {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav-items a {
-            color: #8892b0;
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: color 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .nav-items a:hover {
-            color: #64ffda;
-        }
-
-        /* Mobile menu button */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 21px;
-            cursor: pointer;
-            z-index: 1000;
-        }
-
-        .menu-toggle span {
-            display: block;
-            height: 3px;
-            width: 100%;
-            background-color: #64ffda;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        /* Media queries for responsive header */
-        @media (max-width: 768px) {
-            .brand {
-                gap: 15px;
-            }
-            
-            header h1 {
-                font-size: 2rem;
-            }
-            
-            .menu-toggle {
-                display: flex;
-            }
-            
-            .nav-items {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 250px;
-                height: 100vh;
-                background-color: rgba(17, 34, 64, 0.95);
-                flex-direction: column;
-                justify-content: center;
-                padding: 50px 0;
-                transition: right 0.3s ease;
-                z-index: 999;
-                backdrop-filter: blur(10px);
-                border-left: 1px solid rgba(255, 255, 255, 0.1);
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
-            }
-            
-            .nav-items.active {
-                right: 0;
-            }
-            
-            .nav-items a {
-                padding: 15px 30px;
-                width: 100%;
-                text-align: center;
-            }
-            
-            /* Hamburger menu animation */
-            .menu-toggle.active span:nth-child(1) {
-                transform: translateY(9px) rotate(45deg);
-            }
-            
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-            
-            .menu-toggle.active span:nth-child(3) {
-                transform: translateY(-9px) rotate(-45deg);
-            }
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .games-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .game-card {
-            background-color: rgba(23, 42, 69, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .game-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-            background-color: rgba(29, 53, 87, 0.9);
-        }
-
-        .game-image {
-            height: 200px;
-            overflow: hidden;
-            position: relative;
-            background-color: rgba(13, 25, 45, 0.8);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .game-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .game-card:hover .game-image img {
-            transform: scale(1.05);
-        }
-
-        .game-info {
-            padding: 15px;
-            text-align: center;
-        }
-
-        .game-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #fff;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-        }
-
-        .buy-btn {
-            display: inline-block;
-            background-color: #64ffda;
-            color: #0a192f;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-size: 0.9rem;
-        }
-
-        .buy-btn:hover {
-            background-color: #4cd8b9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(100, 255, 218, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 20px;
-            }
-
-            header img {
-                height: 60px;
-                max-width: 60px;
-            }
-
-            header h1 {
-                font-size: 2rem;
-            }
-
-            header p {
-                font-size: 1.2rem;
-            }
-
-            .games-container {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            }
-        }
-
-        @media (max-width: 480px) {
-            header {
-                padding: 15px;
-            }
-
-            header img {
-                height: 50px;
-                max-width: 50px;
-            }
-
-            header h1 {
-                font-size: 1.5rem;
-            }
-
-            header p {
-                font-size: 1rem;
-            }
-
-            .games-container {
-                grid-template-columns: 1fr 1fr;
-                gap: 15px;
-            }
-
-            .game-image {
-                height: 150px;
-            }
-
-            .buy-btn {
-                padding: 10px 20px;
-                font-size: 0.8rem;
-            }
-        }
-
-        /* Maintenance Mode Overlay */
-        .maintenance-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(10, 25, 47, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow-y: auto;
-            box-sizing: border-box;
-        }
-
-        .maintenance-content {
-            text-align: center;
-            max-width: 600px;
-            width: 90%;
-            padding: 40px 30px;
-            background-color: rgba(23, 42, 69, 0.8);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            box-sizing: border-box;
-        }
-
-        .maintenance-icon {
-            font-size: 4rem;
-            color: #64ffda;
-            margin-bottom: 20px;
-            animation: spin 4s linear infinite;
-        }
-
-        .maintenance-title {
-            font-size: 2.5rem;
-            color: #fff;
-            margin-bottom: 15px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-            word-wrap: break-word;
-            hyphens: auto;
-        }
-
-        .maintenance-message {
-            font-size: 1.2rem;
-            color: #8892b0;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            word-wrap: break-word;
-            hyphens: auto;
-        }
-
-        .maintenance-message a {
-            color: #64ffda;
-            text-decoration: underline;
-            display: inline-block;
-            margin: 0 5px;
-        }
-
-        .maintenance-time {
-            font-size: 1rem;
-            color: #64ffda;
-            font-weight: bold;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .maintenance-content {
-                width: 90%;
-                padding: 30px 25px;
-            }
-            
-            .maintenance-title {
-                font-size: 2rem;
-            }
-            
-            .maintenance-message {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .maintenance-overlay {
-                padding: 15px;
-            }
-            
-            .maintenance-content {
-                width: 100%;
-                padding: 25px 15px;
-                border-radius: 12px;
-            }
-
-            .maintenance-icon {
-                font-size: 2.5rem;
-                margin-bottom: 15px;
-            }
-
-            .maintenance-title {
-                font-size: 1.5rem;
-                margin-bottom: 10px;
-            }
-
-            .maintenance-message {
-                font-size: 0.95rem;
-                margin-bottom: 15px;
-                line-height: 1.5;
-            }
-            
-            .maintenance-message a {
-                display: block;
-                margin: 10px auto;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platinamo — your trusted virtual companion</title>
+<meta name="description" content="Gacha game top-ups and subscriptions since 2017. Bangladesh first. Order by WhatsApp or Messenger.">
+<link rel="canonical" href="https://platinamo.com/">
+<meta property="og:title" content="Platinamo — your trusted virtual companion">
+<meta property="og:description" content="Silver Palace, Genshin Impact, Honkai: Star Rail and more. Message to order.">
+<meta property="og:image" content="https://platinamo.com/image/PLATINAMO_white.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com; style-src 'self'; script-src 'self'; frame-src https://www.facebook.com; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/storefront.css">
+<link rel="alternate" type="application/rss+xml" title="Platinamo feed" href="feed.xml">
 </head>
-
 <body>
-    <div class="maintenance-overlay">
-        <div class="maintenance-content">
-            <i class="fas fa-cog maintenance-icon"></i>
-            <h1 class="maintenance-title">Under Maintenance</h1>
-            <p class="maintenance-message">We're currently performing scheduled maintenance to improve your gaming
-                experience. Our team is working hard to bring you an even better platform.</p>
-            <p class="maintenance-message">
-                You can reach us on:
-            </p>
-            <p class="maintenance-message">
-                <a href="https://www.facebook.com/Platinamo" target="_blank">Facebook</a>
-                <a href="https://wa.me/8801331222317" target="_blank">WhatsApp</a>
-            </p>
-        </div>
-    </div>
-    <canvas id="stars-canvas"></canvas>
-    <header>
-        <div class="brand">
-            <img src="assets/logo.png" alt="Platinamo Logo">
-            <h1>Platinamo</h1>
-        </div>
-    </header>
+<header class="wrap nav">
+<a class="brand" href="./"><img src="image/PLATINAMO_white.png" alt="Platinamo" width="220" height="74"><span>your trusted virtual companion</span></a>
+<button id="lang" type="button" aria-label="Toggle language">বাংলা</button>
+</header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow" data-en="Since 2017 · Bangladesh first" data-bn="২০১৭ থেকে · বাংলাদেশ প্রথম">Since 2017 · Bangladesh first</p>
+<h1 data-en="Your next pull starts here." data-bn="আপনার পরের পুল শুরু হোক এখান থেকে।">Your next pull starts here.</h1>
+<p data-en="Choose a game, message our staff, confirm product and amount. No prices or packs are promised on this page — staff confirm availability first." data-bn="গেম বেছে নিন, স্টাফকে মেসেজ করুন, পণ্য ও পরিমাণ নিশ্চিত করুন। এই পেজে দাম বা প্যাকের প্রতিশ্রুতি নেই — আগে স্টাফ নিশ্চিত করবেন।">Choose a game, message our staff, confirm product and amount. No prices or packs are promised on this page — staff confirm availability first.</p>
+<p><a class="btn wa" href="https://wa.me/8801331222317" target="_blank" rel="noopener noreferrer">WhatsApp +8801331222317</a>
+<a class="btn" href="https://m.me/platinamo" target="_blank" rel="noopener noreferrer">Messenger @platinamo</a></p>
+</section>
 
-    <div class="container">
-        <div class="games-container" id="games-container">
-            <!-- Game cards will be inserted here by JavaScript -->
-        </div>
-    </div>
+<section aria-labelledby="games">
+<h2 id="games" data-en="Games & services" data-bn="গেম ও সার্ভিস">Games &amp; services</h2>
+<label><span data-en="Search" data-bn="খুঁজুন">Search</span> <input id="search" type="search" placeholder="Silver Palace, Genshin…"></label>
+<div id="cards" class="grid" aria-live="polite"></div>
+<p id="empty" hidden>No matches. Message us on WhatsApp and ask.</p>
+</section>
 
-    <script>
-        // Stars animation
-        const canvas = document.getElementById('stars-canvas');
-        const ctx = canvas.getContext('2d');
+<section>
+<h2 data-en="How to order" data-bn="কীভাবে অর্ডার করবেন">How to order</h2>
+<ol>
+<li>Choose a game/service above.</li>
+<li>Contact staff on WhatsApp (primary) or Messenger.</li>
+<li>Confirm product, method and amount with staff.</li>
+<li>Pay only using verified bKash Merchant instructions provided by staff. Never share passwords or OTPs on this site.</li>
+</ol>
+</section>
 
-        // Set canvas size
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+<section>
+<h2>FAQ</h2>
+<details><summary>Do you show prices here?</summary><p>No. Staff confirm current product, amount and availability in chat before payment.</p></details>
+<details><summary>How do I pay?</summary><p>Only by verified bKash Merchant instructions provided by staff after confirmation. There is no payment form on this site.</p></details>
+<details><summary>NEWCOMER10</summary><p>New customers get BDT 10 discount with NEWCOMER10. Mention it when you message us.</p></details>
+</section>
 
-        // Star properties
-        const stars = [];
-        const numStars = 200;
-        const starSpeed = 0.2;
+<section>
+<h2>Latest from Facebook</h2>
+<div id="fbfeed"><p><a href="https://www.facebook.com/platinamo" target="_blank" rel="noopener noreferrer">See Platinamo on Facebook</a></p></div>
+<button id="loadfb" type="button">Load Facebook feed</button>
+</section>
+</main>
+<footer class="wrap"><p>Platinamo — your trusted virtual companion · <a href="https://www.facebook.com/platinamo" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="feed.xml">RSS</a></p></footer>
 
-        // Create stars
-        for (let i = 0; i < numStars; i++) {
-            stars.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: Math.random() * 2,
-                speed: Math.random() * starSpeed + 0.1
-            });
-        }
+<div class="float" role="group" aria-label="Chat">
+<a class="btn wa" href="https://wa.me/8801331222317" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a class="btn" href="https://m.me/platinamo" target="_blank" rel="noopener noreferrer">Messenger</a>
+</div>
 
-        // Animate stars
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#ffffff';
-
-            stars.forEach(star => {
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Move star
-                star.y += star.speed;
-
-                // Reset star position if it goes off screen
-                if (star.y > canvas.height) {
-                    star.y = 0;
-                    star.x = Math.random() * canvas.width;
-                }
-            });
-
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-
-        document.addEventListener('DOMContentLoaded', function () {
-            // Fetch the products data from products.json
-            fetch('products.json')
-                .then(response => response.json())
-                .then(data => {
-                    displayGames(data);
-                })
-                .catch(error => {
-                    console.error('Error fetching the products data:', error);
-                });
-
-            // Function to display games in cards
-            function displayGames(games) {
-                const gamesContainer = document.getElementById('games-container');
-
-                // Clear the container
-                gamesContainer.innerHTML = '';
-
-                // For each game in the products.json
-                games.forEach(game => {
-                    // Create a slug for the image filename from the title
-                    const gameSlug = game.title
-                        .replace(/[\(\)]/g, '') // Remove parentheses
-                        .replace(/: Bang Bang/g, '') // Remove subtitle for Mobile Legends
-                        .replace(/[^\w\s-]/g, '') // Remove special characters except hyphen
-                        .replace(/\s+/g, '_') // Replace spaces with underscores
-                        .replace(/-+/g, '_') // Replace hyphens with underscores
-                        .replace(/^_+|_+$/g, ''); // Remove leading/trailing underscores
-
-                    // Create the game card HTML
-                    const gameCard = document.createElement('div');
-                    gameCard.className = 'game-card';
-
-                    gameCard.innerHTML = `
-                        <div class="game-image">
-                            <img src="assets/games/${gameSlug}.jpg" 
-                                 alt="${game.title}" 
-                                 onerror="this.src='assets/games/default-game.jpg'">
-                        </div>
-                        <div class="game-info">
-                            <h2 class="game-title">${game.title}</h2>
-                            <a href="products.html?product=${encodeURIComponent(game.title)}" class="buy-btn">Buy Now</a>
-                        </div>
-                    `;
-
-                    // Add the card to the container
-                    gamesContainer.appendChild(gameCard);
-                });
-            }
-        });
-    </script>
+<div id="promo" class="promo" role="dialog" aria-modal="false" aria-labelledby="promoTitle" hidden>
+<h2 id="promoTitle">NEWCOMER10</h2>
+<p>New customer? Get BDT 10 discount. Mention NEWCOMER10 when you message us.</p>
+<p><a id="promoChat" class="btn wa" target="_blank" rel="noopener noreferrer">Claim on WhatsApp</a>
+<button id="promoClose" type="button">Dismiss</button></p>
+</div>
+<script src="assets/storefront.js" defer></script>
 </body>
-
 </html>

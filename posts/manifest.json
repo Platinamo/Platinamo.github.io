@@ -1,0 +1,29 @@
+[
+  {
+    "content_id": "silver-palace-now-available",
+    "title": "Silver Palace now available at Platinamo",
+    "description": "Login purchases \u2014 message to order. A new mystery begins in Silvernia.",
+    "date": "2026-12-28",
+    "url": "https://platinamo.com/posts/silver-palace-now-available.html",
+    "image": "https://platinamo.com/image/PLATINAMO_white.png",
+    "image_sha256": "c57715ab4e660375e0a51786ede5f6228f595f0140a6eaa75925c3be68cb88c0"
+  },
+  {
+    "content_id": "genshin-adventure-awaits",
+    "title": "Your adventure awaits \u2014 Genshin Impact",
+    "description": "Genshin Impact top-ups available at Platinamo, your trusted virtual companion.",
+    "date": "2026-12-28",
+    "url": "https://platinamo.com/posts/genshin-adventure-awaits.html",
+    "image": "https://platinamo.com/image/PLATINAMO_white.png",
+    "image_sha256": "60287befdb67c184df9ac0c775147bdb7f3b664f5cab0876f50811c64194efe1"
+  },
+  {
+    "content_id": "new-year-2027",
+    "title": "Happy New Year 2027 from Platinamo",
+    "description": "New year, new pulls, new luck. Thank you for trusting Platinamo since 2017.",
+    "date": "2026-12-31",
+    "url": "https://platinamo.com/posts/new-year-2027.html",
+    "image": "https://platinamo.com/image/PLATINAMO_white.png",
+    "image_sha256": "74b7b5e1c039c8c01501a01b3001d695ecd6a0a1aec9735331fc56c8d8500161"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "genshin-impact",
+    "name": "Genshin Impact",
+    "method": "UID / login enquiry",
+    "image": "assets/games/Genshin_Impact.jpg",
+    "status": "enquiry"
+  },
+  {
+    "id": "honkai-star-rail",
+    "name": "Honkai: Star Rail",
+    "method": "UID / login enquiry",
+    "image": "assets/games/Honkai_Star_Rail.jpg",
+    "status": "enquiry"
+  },
+  {
+    "id": "wuthering-waves",
+    "name": "Wuthering Waves",
+    "method": "Enquiry only",
+    "image": "",
+    "status": "enquiry"
+  },
+  {
+    "id": "zenless-zone-zero",
+    "name": "Zenless Zone Zero",
+    "method": "Enquiry only",
+    "image": "",
+    "status": "enquiry"
+  },
+  {
+    "id": "duet-night-abyss",
+    "name": "Duet Night Abyss",
+    "method": "Enquiry only",
+    "image": "",
+    "status": "enquiry"
+  },
+  {
+    "id": "clash-of-clans-gold-pass",
+    "name": "Clash of Clans \u2014 Gold Pass",
+    "method": "Enquiry only",
+    "image": "",
+    "status": "enquiry"
+  },
+  {
+    "id": "love-and-deepspace-aurum",
+    "name": "Love and Deepspace \u2014 Aurum",
+    "method": "Enquiry only",
+    "image": "assets/games/Love_and_Deepspace.jpg",
+    "status": "enquiry"
+  },
+  {
+    "id": "silver-palace",
+    "name": "Silver Palace",
+    "method": "Login purchases",
+    "image": "",
+    "status": "enquiry"
+  }
+]
