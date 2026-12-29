@@ -1,0 +1,369 @@
+[
+  {
+    "id": "genshin-impact",
+    "name": "Genshin Impact",
+    "group": "games",
+    "method": "Top-ups · Monthly subscription",
+    "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
+    "tagline": "Open-world adventure top-ups for your next banner.",
+    "tagline_bn": "আপনার পরের ব্যানারের জন্য টপ-আপ।",
+    "status": "available",
+    "aliases": [
+      "gi",
+      "গেনশিন",
+      "genshin",
+      "গেনশিন ইমপ্যাক্ট",
+      "ক্রিস্টাল"
+    ],
+    "image": "assets/product-art/genshin-impact.webp"
+  },
+  {
+    "id": "honkai-star-rail",
+    "name": "Honkai: Star Rail",
+    "group": "games",
+    "method": "Top-ups · Monthly subscription",
+    "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
+    "tagline": "Trailblaze further with trusted top-ups.",
+    "tagline_bn": "Trailblaze-এর জন্য টপ-আপ।",
+    "status": "available",
+    "aliases": [
+      "hsr",
+      "হংকাই স্টার রেল",
+      "star rail",
+      "honkai",
+      "হংকাই",
+      "স্টার রেল"
+    ],
+    "image": "assets/product-art/honkai-star-rail.webp"
+  },
+  {
+    "id": "zenless-zone-zero",
+    "name": "Zenless Zone Zero",
+    "group": "games",
+    "method": "Top-ups · Monthly subscription",
+    "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
+    "tagline": "New Eridu awaits. Charge up and dive in.",
+    "tagline_bn": "New Eridu আপনার অপেক্ষায়।",
+    "status": "available",
+    "aliases": [
+      "zzz",
+      "জেনলেস",
+      "zenless"
+    ],
+    "image": "assets/product-art/zenless-zone-zero.webp"
+  },
+  {
+    "id": "wuthering-waves",
+    "name": "Wuthering Waves",
+    "group": "games",
+    "method": "Top-ups · Monthly subscription",
+    "method_bn": "টপ-আপ · মাসিক সাবস্ক্রিপশন",
+    "tagline": "Resonate stronger — top-ups for every Resonator.",
+    "tagline_bn": "প্রতিটি Resonator-এর জন্য টপ-আপ।",
+    "status": "available",
+    "aliases": [
+      "wuwa",
+      "উদারিং ওয়েভস",
+      "wuthering"
+    ],
+    "image": "assets/product-art/wuthering-waves.webp"
+  },
+  {
+    "id": "mobile-legends",
+    "name": "Mobile Legends",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "mlbb",
+      "মোবাইল লেজেন্ডস"
+    ],
+    "image": "assets/product-art/mobile-legends.webp"
+  },
+  {
+    "id": "solo-leveling",
+    "name": "Solo Leveling",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "sl",
+      "সোলো লেভেলিং"
+    ],
+    "image": "assets/product-art/solo-leveling.webp"
+  },
+  {
+    "id": "valorant",
+    "name": "VALORANT",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "val",
+      "ভ্যালোরেন্ট"
+    ],
+    "image": "assets/product-art/valorant.webp"
+  },
+  {
+    "id": "love-and-deepspace",
+    "name": "Love and Deepspace",
+    "group": "games",
+    "method": "Aurum",
+    "method_bn": "Aurum",
+    "tagline": "For the moments that matter, in Linkon City.",
+    "tagline_bn": "Linkon City-র বিশেষ মুহূর্তের জন্য।",
+    "status": "available",
+    "aliases": [
+      "l&d",
+      "লাভ অ্যান্ড ডিপস্পেস",
+      "lads",
+      "love and deepspace",
+      "aurum",
+      "অরাম"
+    ],
+    "image": "assets/product-art/love-and-deepspace.webp"
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "n",
+      "নেটফ্লিক্স"
+    ],
+    "image": "assets/product-art/netflix.webp"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "sp",
+      "স্পটিফাই"
+    ],
+    "image": "assets/product-art/spotify.webp"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "yt",
+      "ইউটিউব"
+    ],
+    "image": "assets/product-art/youtube.webp"
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "cr",
+      "ক্রাঞ্চিরোল"
+    ],
+    "image": "assets/product-art/crunchyroll.webp"
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "dc",
+      "ডিসকর্ড"
+    ],
+    "image": "assets/product-art/discord.webp"
+  },
+  {
+    "id": "duet-night-abyss",
+    "name": "Duet Night Abyss",
+    "group": "games",
+    "method": "Top-ups & subscriptions",
+    "method_bn": "টপ-আপ ও সাবস্ক্রিপশন",
+    "tagline": "Step into the abyss, beautifully prepared.",
+    "tagline_bn": "Abyss-এ যাত্রার প্রস্তুতি নিন।",
+    "status": "available",
+    "aliases": [
+      "dna",
+      "ডুয়েট নাইট অ্যাবিস",
+      "duet"
+    ],
+    "image": "assets/product-art/duet-night-abyss.webp"
+  },
+  {
+    "id": "honkai-impact",
+    "name": "Honkai Impact",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "hi",
+      "হংকাই ইমপ্যাক্ট"
+    ],
+    "image": "assets/product-art/honkai-impact.webp"
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "group": "subscriptions",
+    "method": "Plan & availability enquiries",
+    "method_bn": "প্ল্যান ও প্রাপ্যতা জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "stm",
+      "স্টিম"
+    ],
+    "image": "assets/product-art/steam.webp"
+  },
+  {
+    "id": "clash-of-clans",
+    "name": "Clash of Clans",
+    "group": "games",
+    "method": "Gold Pass",
+    "method_bn": "Gold Pass",
+    "tagline": "Season rewards with the Gold Pass.",
+    "tagline_bn": "সিজন রিওয়ার্ডের জন্য Gold Pass।",
+    "status": "available",
+    "aliases": [
+      "coc",
+      "ক্ল্যাশ অব ক্ল্যানস",
+      "clash",
+      "gold pass",
+      "গোল্ড পাস"
+    ],
+    "image": "assets/product-art/clash-of-clans.webp"
+  },
+  {
+    "id": "clash-royale",
+    "name": "Clash Royale",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "cr",
+      "ক্ল্যাশ রয়্যাল"
+    ],
+    "image": "assets/product-art/clash-royale.webp"
+  },
+  {
+    "id": "arknights",
+    "name": "Arknights",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "ak",
+      "আর্কনাইটস"
+    ],
+    "image": "assets/product-art/arknights.webp"
+  },
+  {
+    "id": "call-of-duty-mobile",
+    "name": "Call of Duty: Mobile",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "codm",
+      "কল অব ডিউটি মোবাইল"
+    ],
+    "image": "assets/product-art/call-of-duty-mobile.webp"
+  },
+  {
+    "id": "neverness-to-eterness",
+    "name": "Neverness to Everness",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "nte",
+      "নেভারনেস টু এভারনেস"
+    ],
+    "image": "assets/product-art/neverness-to-eterness.webp"
+  },
+  {
+    "id": "arknights-endfield",
+    "name": "Arknights: Endfield",
+    "group": "games",
+    "method": "Game purchase enquiries",
+    "method_bn": "গেম ক্রয় সম্পর্কে জানতে",
+    "tagline": "Our team confirms the details before payment.",
+    "tagline_bn": "পেমেন্টের আগে আমাদের টিম বিস্তারিত নিশ্চিত করবে।",
+    "status": "enquiry",
+    "aliases": [
+      "end",
+      "আর্কনাইটস এন্ডফিল্ড"
+    ],
+    "image": "assets/product-art/arknights-endfield.webp"
+  },
+  {
+    "id": "silver-palace",
+    "name": "Silver Palace",
+    "group": "games",
+    "method": "Victorian detective fantasy · Login purchase",
+    "method_bn": "ভিক্টোরিয়ান ডিটেকটিভ ফ্যান্টাসি · লগইন ক্রয়",
+    "tagline": "A new mystery begins in Silvernia. Ready, Detective?",
+    "tagline_bn": "Silvernia-তে নতুন রহস্য শুরু। প্রস্তুত, Detective?",
+    "status": "new",
+    "aliases": [
+      "sp",
+      "সিলভার প্যালেস",
+      "silver",
+      "detective",
+      "silvernia",
+      "ডিটেকটিভ",
+      "লগইন"
+    ],
+    "image": "assets/product-art/silver-palace.webp"
+  }
+]

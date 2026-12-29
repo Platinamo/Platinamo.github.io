@@ -1,8 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const source=fs.readFileSync(path.join(root,'assets/storefront-v2.js'),'utf8');
-const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog-v2.json'),'utf8'));
+const source=fs.readFileSync(path.join(root,'assets/storefront-v3.js'),'utf8');
+const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog-v3.json'),'utf8'));
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attrs={};this.listeners={};this._text='';this.hidden=false;this.value='';}
  set textContent(v){this._text=v;if(v==='')this.children=[];}
@@ -12,7 +12,7 @@ class El{
  remove(){this.removed=true;}click(){return this.listeners.click?.({currentTarget:this});}
 }
 async function boot(error=false){
- const ids=['search','lang','catalogError','gameCards','subscriptionCards','gameGroup','subscriptionGroup','empty','resultCount','loadfb','fbfeed'];
+ const ids=['search','lang','catalogError','gameCards','subscriptionCards','gameGroup','subscriptionGroup','empty','resultCount'];
  const els=Object.fromEntries(ids.map(i=>[i,new El('div')]));
  const filters=['all','games','subscriptions'].map(f=>{const b=new El('button');b.dataset.filter=f;return b;});
  const calls=[];
@@ -20,7 +20,7 @@ async function boot(error=false){
  const ctx={document:doc,URL,fetch:async u=>{calls.push(u);return {ok:!error,status:error?500:200,json:async()=>catalog};}};
  vm.createContext(ctx);vm.runInContext(source,ctx);
  await new Promise(resolve=>setImmediate(resolve));
- assert.deepEqual(calls,['catalog-v2.json']);
+ assert.deepEqual(calls,['catalog-v3.json']);
  return {els,filters,doc};
 }
 (async()=>{
@@ -40,7 +40,8 @@ async function boot(error=false){
  query('');x.filters[2].click();assert.equal(g.children.length,0);assert.equal(s.children.length,6);assert.equal(x.els.gameGroup.hidden,true);
  x.filters[1].click();assert.equal(g.children.length,17);assert.equal(s.children.length,0);assert.equal(x.els.subscriptionGroup.hidden,true);
  x.filters[0].click();query('গেনশিন');x.els.lang.click();assert.equal(x.doc.documentElement.lang,'bn');assert.deepEqual(names(),['Genshin Impact']);assert.match(new URL(direct(cards()[0])[0].href).searchParams.get('text'),/Genshin Impact/);
- assert.equal(x.els.fbfeed.children.length,0);x.els.loadfb.click();assert.equal(x.els.fbfeed.children.length,1);assert.match(x.els.fbfeed.children[0].src,/^https:\/\/www\.facebook\.com\/plugins\/page\.php/);
+
  x=await boot(true);assert.equal(x.els.catalogError.hidden,false);assert.equal(x.els.gameGroup.hidden,true);
- console.log('PASS: 23 images and direct two-channel cards, 17 games, 6 digital services, 15 availability flags, EN/BN search, category filters, unsent WhatsApp, plain Messenger, lazy Facebook, catalog failure.');
+ const plain={...x.doc,getElementById:id=>id==='lang'?new El('button'):null,querySelectorAll:()=>[]};const pctx={document:plain,URL,fetch:()=>{throw Error('unexpected catalog fetch')}};vm.createContext(pctx);vm.runInContext(source,pctx);
+ console.log('PASS: 23 images and direct two-channel cards, 17 games, 6 digital services, 15 availability flags, EN/BN search, category filters, unsent WhatsApp, plain Messenger, no Facebook embed, catalog failure.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

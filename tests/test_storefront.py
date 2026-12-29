@@ -2,9 +2,9 @@ import hashlib, json, pathlib, re, subprocess, sys
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 B = pathlib.Path(__file__).resolve().parents[1]
-html = (B/'index.html').read_text(); js = (B/'assets/storefront-v2.js').read_text()
-css = (B/'assets/storefront-v2.css').read_text()
-cat = json.loads((B/'catalog-v2.json').read_text())
+home = (B/'index.html').read_text(); html = (B/'catalog.html').read_text(); js = (B/'assets/storefront-v3.js').read_text()
+css = (B/'assets/storefront-v3.css').read_text()
+cat = json.loads((B/'catalog-v3.json').read_text())
 man = json.loads((B/'posts/manifest.json').read_text())
 
 # Catalog schema + approved art only
@@ -18,7 +18,7 @@ for c in cat:
     for k in ('id','name','method','tagline','method_bn','tagline_bn','status','group','image'):
         assert isinstance(c[k], str) and c[k], (c, k)
     assert c['status'] in ('available','new','enquiry')
-    assert c['image'] == 'assets/games/Platinamo_Genshin_Adventure.jpg' or re.fullmatch(r'assets/catalog/[a-z0-9-]+\.svg', c['image'])
+    assert re.fullmatch(r'assets/product-art/[a-z0-9-]+\.webp', c['image'])
     f = B/c['image']
     assert f.is_file() and f.stat().st_size < 200_000
     if f.suffix == '.svg':
@@ -37,8 +37,8 @@ for bad in ('enquiry only','bangladesh first','pay securely','fast, trusted','pl
 assert 'connect.facebook.net' not in html and 'connect.facebook.net' not in js
 assert 'customerchat' not in html.lower() and 'fb-root' not in html
 assert "default-src 'none'" in html and 'unsafe-inline' not in html and 'unsafe-eval' not in html
-assert 'plugins/page.php' in js and 'loadfb' in js  # only built in click handler
-assert js.index('plugins/page.php') > js.index("getElementById('loadfb')")
+assert 'plugins/page.php' not in js and 'loadfb' not in js
+assert 'Latest from Facebook' not in home and '<iframe' not in home
 
 # JS safety: validation, safe paths, storage guards, no injection sinks
 for s in ('r.ok','validCatalog','safeImage','textContent','new URL'):
@@ -48,8 +48,8 @@ assert 'navigator.clipboard' not in js and 'document.execCommand' not in js
 
 # Bilingual catalog, single welcome banner, direct contacts, no popup or missing images
 assert 'aria-pressed' in html and 'Switch language to Bangla' in html
-assert html.count('data-bn=') >= 20
-assert 'class="welcome-banner"' in html and 'id="welcomeOffer"' in html and 'NEWCOMER10' in html
+assert (html+home).count('data-bn=') >= 20
+assert 'class="welcome-banner"' in home and 'id="welcomeOffer"' in home and 'NEWCOMER10' in home
 assert 'id="promo"' not in html and 'Copy Messenger message' not in js
 assert 'id="gameCards"' in html and 'id="subscriptionCards"' in html
 assert 'data-filter="games"' in html and 'data-filter="subscriptions"' in html
@@ -60,13 +60,13 @@ assert all(x not in html for x in ['>X @platinamo</a>','></svg>+8801331222317</a
 assert 'https://m.me/platinamo' in js and 'waUrl(' in js
 
 # Links allowlist
-hrefs = re.findall(r'href="([^"]+)"', html)
+hrefs = re.findall(r'href="([^"]+)"', home+html)
 allowed = ('https://wa.me/8801331222317','https://m.me/platinamo','https://www.facebook.com/platinamo',
  'https://www.instagram.com/platinamo','https://www.linkedin.com/company/platinamo/','https://x.com/platinamo',
  'https://platinamo.tumblr.com','https://discord.gg/VQxDTjzVsk','https://platinamo.com','https://platinamo.com/','feed.xml','./',
- 'assets/storefront-v2.css','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
+ 'assets/storefront-v3.css','https://platinamo.com/catalog.html','/','/catalog.html','/help.html','/updates.html','https://wa.me/8801331222317?text=Hi%20Platinamo%2C%20I%20am%20a%20new%20customer.%20I%20want%20to%20order%20and%20use%20NEWCOMER10%20for%20BDT%2010%20discount.')
 for h in hrefs: assert h in allowed, h
-assert 'your trusted virtual companion' in html and 'NEWCOMER10' in html
+assert 'your trusted virtual companion' in html and 'NEWCOMER10' in home
 
 # RSS: generator check, real hash, dates, enclosures, held item excluded
 r = subprocess.run([sys.executable,'tools/generate_feed.py','--check','--now','2026-12-29T06:00:00Z'],
@@ -120,4 +120,19 @@ docs = (B/'STOREFRONT_V1.md').read_text()
 assert 'mhaephor' not in docs.lower()
 assert '23 canonical categories' in docs and 'no automated social ingestion' in docs.lower()
 assert 'Platinamo_Genshin_Adventure.jpg' in feed and 'assets/games/Genshin_Impact.jpg' not in feed
+sources=json.loads((B/'product-art-sources.json').read_text())
+assert len(sources)==23
+for c in cat:
+    src=sources[c['id']]; assert src['asset']==c['image'] and src['publisher'] and src['listing'].startswith('https://')
+    assert hashlib.sha256((B/c['image']).read_bytes()).hexdigest()==src['sha256']
+for path in ('index.html','catalog.html','help.html','updates.html'):
+    page=(B/path).read_text()
+    assert 'aria-current="page"' in page and 'Main navigation' in page and 'Latest from Facebook' not in page
+    assert all(('href="/'+x+'"') in page for x in ('','catalog.html','help.html','updates.html'))
+    assert 'assets/storefront-v3.js' in page and 'assets/storefront-v3.css' in page
+    assert "frame-src" not in page
+assert "NEWCOMER10" in (B/'help.html').read_text()
+assert len(ET.parse(B/'sitemap.xml').getroot())==4+len(items)
+assert (B/'updates.html').read_text().count('class="update-card"')==len(items)
+assert 'summary_large_image' in (B/'posts/genshin-adventure-awaits.html').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
