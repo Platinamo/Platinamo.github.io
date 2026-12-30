@@ -1,0 +1,23 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Celebrations",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "new-year-2027",
+      "title": "Happy New Year 2027 from Platinamo",
+      "description": "New year, new pulls, new luck. Thank you for trusting Platinamo since 2017.",
+      "publish_at": "2026-12-31T18:00:00Z",
+      "status": "held",
+      "url": "https://platinamo.com/posts/new-year-2027.html",
+      "image_path": "",
+      "image_sha256": "",
+      "category": "Celebrations",
+      "spoiler_level": "none",
+      "image_alt": "",
+      "related_product_ids": [],
+      "sections": [],
+      "references": []
+    }
+  ]
+}
