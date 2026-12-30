@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
     root = Path(tmp)/"repo"
     shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__", "blog-review-screenshots"))
     # Keep the legacy regression fixture isolated even after production migration.
-    original = guard.sources.load_posts(root)
+    original = guard.bs.load_posts(root)
     for path in (root/"posts").rglob("*.json"):
         path.unlink()
     write_rows(root, original)

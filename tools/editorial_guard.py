@@ -14,10 +14,10 @@ from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import generate_feed as g
-import blog_sources as sources
+import blog_sources as bs
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MANIFEST = sources.LEGACY
+MANIFEST = bs.LEGACY
 HERO = re.compile(r"(?:assets/games|image)/[A-Za-z0-9_-]+\.(?:jpg|png|webp)\Z")
 ART = re.compile(r"(?:assets/blog|assets/games|image)/[A-Za-z0-9_-]+\.(?:jpg|png|webp)\Z")
 GENERATED = re.compile(r"(?:feed\.xml|sitemap\.xml|journal-index\.json|updates\.html|(?:updates|posts)/[a-z0-9]+(?:-[a-z0-9]+)*\.html)\Z")
@@ -81,13 +81,13 @@ def verify(base, head, branch, output, now=None):
         return []
     errors = []
     for p in changed:
-        if not sources.source_path(p) and not ART.fullmatch(p) and not GENERATED.fullmatch(p):
+        if not bs.source_path(p) and not ART.fullmatch(p) and not GENERATED.fullmatch(p):
             errors.append(f"forbidden editorial change: {p}")
     candidate_paths = source_paths(head)
     previous_paths = source_paths(base)
     try:
-        rows, locations = sources.read_sources(candidate_paths, lambda p: blob(head, p))
-        old_rows, old_locations = sources.read_sources(previous_paths, lambda p: blob(base, p))
+        rows, locations = bs.read_sources(candidate_paths, lambda p: blob(head, p))
+        old_rows, old_locations = bs.read_sources(previous_paths, lambda p: blob(base, p))
         if old_locations and not locations:
             raise ValueError("cannot revert serialized volumes to legacy manifest")
         for path, ids in old_locations.items():
@@ -210,7 +210,7 @@ def verify(base, head, branch, output, now=None):
             feed, sitemap = g.render(live)
             expected = {"feed.xml": feed, "sitemap.xml": sitemap, "updates.html": g.render_updates(live)}
             if locations:
-                expected["journal-index.json"] = sources.archive_manifest(locations)
+                expected["journal-index.json"] = bs.archive_manifest(locations)
             expected.update({f"updates/{game}.html": g.render_updates(entries, game, live) for game, entries in g.game_archives(live).items()})
             expected.update({row["url"].removeprefix(g.BASE): g.render_post(row, when) for when, row, _ in live})
             for p in changed:
