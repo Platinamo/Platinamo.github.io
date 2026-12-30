@@ -9,7 +9,7 @@ output = root / 'blog-review-screenshots'; output.mkdir(exist_ok=True)
 # Render a local, labeled crowded-archive fixture; never commit or publish it.
 sys.path.insert(0,str(root/'tools')); import generate_feed as g
 now=datetime.now(timezone.utc)
-actual=g.validate(json.loads((root/'posts/manifest.json').read_text()),now)
+actual=g.validate(g.load_posts(root),now)
 fixture=list(actual)
 for i,(game,category,image) in enumerate([('honkai-star-rail','Character profiles','Honkai_Star_Rail.jpg'),('wuthering-waves','World & regions','Genshin_Impact.jpg'),('genshin-impact','Lore & stories','Genshin_Impact.jpg'),('valorant','Game guides','Valorant_Bangladesh.jpg'),('mobile-legends','Gameplay & mechanics','Mobile_Legends.jpg'),('genshin-impact','Game guides','Genshin_Impact.jpg')]):
     row=copy.deepcopy(actual[0][1]); row.update(content_id=f'qa-sample-{i}',url=f'https://platinamo.com/posts/qa-sample-{i}.html',title=f'QA SAMPLE {i+1} — layout test only',description='Synthetic layout fixture, not an actual published article.',related_product_ids=[game],category=category,image_path='assets/games/'+image,image_alt='QA fixture, not editorial artwork')

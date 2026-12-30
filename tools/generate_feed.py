@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate feed.xml + sitemap.xml from posts/manifest.json.
+"""Generate feed.xml + sitemap.xml from categorized editorial source volumes.
 Validates: schema, unique content_id + image hash, real SHA-256 of the
 approved local image bytes, canonical platinamo.com URLs, RFC-822 dates.
 Held/future items (publish_at after --now) are excluded from feed+sitemap.
@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 from urllib.parse import urlencode, urlsplit
+from blog_sources import load_posts, load_archive, archive_manifest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://platinamo.com/"
@@ -269,11 +270,13 @@ def main():
     ap.add_argument("--check", action="store_true", help="fail if outputs differ")
     a = ap.parse_args()
     now = parse_dt(a.now) if a.now else datetime.now(timezone.utc)
-    items = json.loads((ROOT / "posts/manifest.json").read_text())
+    items, locations = load_archive(ROOT)
     live = validate(items, now)
     feed, sitemap = render(live)
     updates = render_updates(live)
     outputs = [("feed.xml", feed), ("sitemap.xml", sitemap), ("updates.html", updates)]
+    if locations:
+        outputs.append(("journal-index.json", archive_manifest(locations)))
     for game, entries in game_archives(live).items():
         outputs.append(("updates/" + game + ".html", render_updates(entries, game, live)))
     expected_archives = {name for name, _ in outputs if name.startswith("updates/")}
