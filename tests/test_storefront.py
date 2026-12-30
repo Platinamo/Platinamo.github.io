@@ -80,7 +80,7 @@ items = ET.parse(B/'feed.xml').getroot().findall('./channel/item')
 from datetime import datetime, timezone
 import mimetypes
 now = datetime.now(timezone.utc)
-live = sorted([m for m in man if m.get('status') != 'held' and datetime.fromisoformat(m['publish_at'].replace('Z','+00:00')) <= now],key=lambda m:m['publish_at'],reverse=True)
+live = sorted([m for m in man if m.get('status') != 'held' and datetime.fromisoformat(m['publish_at'].replace('Z','+00:00')) <= now],key=lambda m:datetime.fromisoformat(m['publish_at'].replace('Z','+00:00')),reverse=True)
 assert len(items) == len(live) >= 1
 for item, m in zip(items, live):
     assert item.findtext('link') == m['url']
@@ -158,7 +158,7 @@ assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in
 
 # Editorial content-only contract: no arbitrary design fields or short blog bodies.
 from copy import deepcopy
-entry = live[0]
+entry = next(m for m in live if m['content_id']=='genshin-adventure-awaits')
 editorial_template=json.loads((B/'tools/blog-entry.template.json').read_text())
 assert set(editorial_template)==g.POST_FIELDS and editorial_template['status']=='held'
 assert g.validate([editorial_template],now)==[]

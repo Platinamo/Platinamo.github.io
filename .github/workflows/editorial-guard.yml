@@ -1,0 +1,41 @@
+name: Editorial source guard
+on:
+  pull_request_target:
+    branches: [master]
+    types: [opened, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  source-guard:
+    name: Editorial source guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted base (never execute PR code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read candidate commit as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -eu
+          case "$PR_NUMBER" in *[!0-9]*|'') exit 1;; esac
+          git fetch --no-tags --depth=1 origin "refs/pull/$PR_NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          python tools/editorial_guard.py --base "$BASE_SHA" --head "$HEAD_SHA" --branch "$HEAD_REF" --output "$RUNNER_TEMP/editorial-preview"
+      - name: Save trusted generated output for developer review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-generated-preview
+          path: ${{ runner.temp }}/editorial-preview/
+          if-no-files-found: ignore
