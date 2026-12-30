@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to posts/<category-slug>-<number>.json; use 1–100 same-category article objects, append only. Replace metadata to match filename. Never publish placeholders.",
+  "category": "Game guides",
+  "volume": 1,
+  "posts": []
+}

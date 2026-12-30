@@ -14,12 +14,13 @@ from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import generate_feed as g
+import blog_sources as sources
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MANIFEST = "posts/manifest.json"
+MANIFEST = sources.LEGACY
 HERO = re.compile(r"(?:assets/games|image)/[A-Za-z0-9_-]+\.(?:jpg|png|webp)\Z")
 ART = re.compile(r"(?:assets/blog|assets/games|image)/[A-Za-z0-9_-]+\.(?:jpg|png|webp)\Z")
-GENERATED = re.compile(r"(?:feed\.xml|sitemap\.xml|updates\.html|(?:updates|posts)/[a-z0-9]+(?:-[a-z0-9]+)*\.html)\Z")
+GENERATED = re.compile(r"(?:feed\.xml|sitemap\.xml|journal-index\.json|updates\.html|(?:updates|posts)/[a-z0-9]+(?:-[a-z0-9]+)*\.html)\Z")
 EDITORIAL_PREFIXES = ("editorial/", "feature/blog-", "content/")
 
 
@@ -47,6 +48,10 @@ def changed_paths(base, head):
     return [p.decode() for p in git("diff", "--name-only", "-z", "--no-renames", base, head).split(b"\0") if p]
 
 
+def source_paths(ref):
+    return [p.decode() for p in git("ls-tree", "-r", "--name-only", "-z", ref, "--", "posts").split(b"\0") if p.endswith(b".json")]
+
+
 def source_key(url):
     u = urlsplit(url)
     q = [(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True)
@@ -70,25 +75,26 @@ def check_raster(path, data):
 def verify(base, head, branch, output, now=None):
     now = now or datetime.now(timezone.utc)
     changed = changed_paths(base, head)
-    editorial = branch.startswith(EDITORIAL_PREFIXES) or MANIFEST in changed
+    editorial = branch.startswith(EDITORIAL_PREFIXES) or any(p.startswith("posts/") and p.endswith(".json") for p in changed)
     if not editorial:
         print("Not an editorial PR; regular developer review applies.")
         return []
     errors = []
     for p in changed:
-        if p != MANIFEST and not ART.fullmatch(p) and not GENERATED.fullmatch(p):
+        if not sources.source_path(p) and not ART.fullmatch(p) and not GENERATED.fullmatch(p):
             errors.append(f"forbidden editorial change: {p}")
-    candidate = blob(head, MANIFEST)
-    previous = blob(base, MANIFEST)
-    if candidate is None or previous is None:
-        return errors + ["manifest missing"]
+    candidate_paths = source_paths(head)
+    previous_paths = source_paths(base)
     try:
-        rows = json.loads(candidate)
-        old_rows = json.loads(previous)
-        if not isinstance(rows, list) or any(not isinstance(x, dict) for x in rows):
-            raise ValueError("expected a list of objects")
-    except (ValueError, UnicodeError) as e:
-        return errors + [f"invalid manifest: {e}"]
+        rows, locations = sources.read_sources(candidate_paths, lambda p: blob(head, p))
+        old_rows, old_locations = sources.read_sources(previous_paths, lambda p: blob(base, p))
+        if old_locations and not locations:
+            raise ValueError("cannot revert serialized volumes to legacy manifest")
+        for path, ids in old_locations.items():
+            if locations.get(path, [])[:len(ids)] != ids:
+                errors.append(f"{path}: existing article slots are append-only")
+    except (ValueError, UnicodeError, TypeError) as e:
+        return errors + [f"invalid journal sources: {e}"]
     old = {x["content_id"]: x for x in old_rows}
     if any(not isinstance(x.get("content_id"), str) for x in rows):
         return errors + ["each content_id must be a string"]
@@ -172,7 +178,12 @@ def verify(base, head, branch, output, now=None):
     with tempfile.TemporaryDirectory(prefix="journal-editorial-") as tmp:
         work = pathlib.Path(tmp)/"site"
         shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns(".git", "__pycache__", "blog-review-screenshots"))
-        (work/MANIFEST).write_bytes(candidate)
+        for p in (work/"posts").rglob("*.json"):
+            p.unlink()
+        for p in candidate_paths:
+            target = work/p
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(blob(head, p))
         for p in needed_art:
             try:
                 data = blob(head, p, 2_000_000)
@@ -198,6 +209,8 @@ def verify(base, head, branch, output, now=None):
             live = g.validate(rows, now)
             feed, sitemap = g.render(live)
             expected = {"feed.xml": feed, "sitemap.xml": sitemap, "updates.html": g.render_updates(live)}
+            if locations:
+                expected["journal-index.json"] = sources.archive_manifest(locations)
             expected.update({f"updates/{game}.html": g.render_updates(entries, game, live) for game, entries in g.game_archives(live).items()})
             expected.update({row["url"].removeprefix(g.BASE): g.render_post(row, when) for when, row, _ in live})
             for p in changed:

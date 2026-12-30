@@ -5,7 +5,8 @@ B = pathlib.Path(__file__).resolve().parents[1]
 home = (B/'index.html').read_text(); html = (B/'catalog.html').read_text(); js = (B/'assets/storefront-v4.js').read_text()
 css = (B/'assets/storefront-v5.css').read_text()
 cat = json.loads((B/'catalog-v3.json').read_text())
-man = json.loads((B/'posts/manifest.json').read_text())
+sys.path.insert(0, str(B/'tools')); from blog_sources import load_posts
+man = load_posts(B)
 
 # Catalog schema + approved art only
 expected = ["Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Solo Leveling","VALORANT","Love and Deepspace","Netflix","Spotify","YouTube","Crunchyroll","Discord","Duet Night Abyss","Honkai Impact","Steam","Clash of Clans","Clash Royale","Arknights","Call of Duty: Mobile","Neverness to Everness","Arknights: Endfield","Silver Palace"]

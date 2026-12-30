@@ -28,6 +28,7 @@ jobs:
         run: |
           python tools/generate_feed.py --check
           python tests/test_storefront.py
+          python tests/test_blog_sources.py
           python tests/test_editorial_guard.py
           node tests/runtime_test.js
       - name: Install browser testing dependency
