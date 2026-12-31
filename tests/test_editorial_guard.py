@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
 import editorial_guard as guard
-from generate_feed import POST_FIELDS
+from generate_feed import complete_post_fields
 
 FIXED = datetime(2026, 12, 30, tzinfo=timezone.utc)
 ENV = dict(os.environ, GIT_AUTHOR_NAME="QA", GIT_AUTHOR_EMAIL="qa@example.invalid", GIT_COMMITTER_NAME="QA", GIT_COMMITTER_EMAIL="qa@example.invalid")
@@ -56,7 +56,9 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
                    category="Character profiles", related_product_ids=["honkai-star-rail"],
                    references=[{"label":"Original Platinamo QA source","url":"https://example.org/qa-article"},
                                {"label":"Official QA fixture","url":"https://example.org/qa-reference"}])
-    assert set(fixture) == POST_FIELDS
+    fixture["video"]={"youtube_id":"QAfixture01","title":"Synthetic QA video only","caption":"Local test fixture; no external video."}
+    fixture["references"].append({"label":"Synthetic QA YouTube source","url":"https://www.youtube.com/watch?v=QAfixture01"})
+    assert complete_post_fields(fixture)
     write_rows(root, original+[fixture])
     source_head = commit(root, "source only")
     git(root, "checkout", "--detach", base)
@@ -64,6 +66,7 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
     errors = guard.verify(base, source_head, "editorial/qa", out, FIXED)
     assert errors and all("stale/missing generated output" in e for e in errors), errors
     assert (out/"posts/qa-only-new-article.html").exists()
+    assert 'data-youtube-id="QAfixture01"' in (out/"posts/qa-only-new-article.html").read_text()
     assert (out/"updates/honkai-star-rail.html").exists()
     git(root, "checkout", "--detach", source_head)
     for path in out.rglob("*"):

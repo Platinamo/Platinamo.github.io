@@ -13,7 +13,7 @@ def main():
     p.add_argument("--write", action="store_true", help="Write only the selected category volume; default dry-run")
     args = p.parse_args()
     entry = s.read_json(args.entry.read_bytes())
-    if not isinstance(entry, dict) or set(entry) != g.POST_FIELDS:
+    if not g.complete_post_fields(entry):
         raise ValueError("use the exact article template")
     now = datetime.now(timezone.utc)
     if entry.get("status") != "published" or g.parse_dt(entry["publish_at"]) > now:

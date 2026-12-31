@@ -17,6 +17,12 @@ BASE = "https://platinamo.com/"
 CATEGORIES = {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
 SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
 POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
+OPTIONAL_FIELDS = {"video"}
+VIDEO_FIELDS = {"youtube_id", "title", "caption"}
+YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
+
+def complete_post_fields(it):
+    return isinstance(it, dict) and POST_FIELDS <= set(it) <= POST_FIELDS | OPTIONAL_FIELDS
 
 def catalog():
     return {p["id"]: p for p in json.loads((ROOT / "catalog-v3.json").read_text())}
@@ -37,6 +43,24 @@ def reference_url(value):
             or not re.search(r"\.[a-zA-Z]{2,}$", u.hostname) or u.hostname.endswith((".local", ".internal"))):
         raise ValueError("unsafe reference URL")
     return value
+
+def validate_video(it):
+    """One optional approved public YouTube video, not arbitrary HTML or an embed URL."""
+    video = it.get("video")
+    if video is None:
+        return None
+    if not isinstance(video, dict) or set(video) != VIDEO_FIELDS:
+        raise ValueError("video accepts youtube_id, title and caption only")
+    video_id = video["youtube_id"]
+    if not isinstance(video_id, str) or not YOUTUBE_ID.fullmatch(video_id):
+        raise ValueError("invalid YouTube video ID; expected exactly 11 URL-safe characters")
+    checked_text(video["title"], 120, "video title")
+    checked_text(video["caption"], 240, "video caption")
+    watch_url = "https://www.youtube.com/watch?v=" + video_id
+    refs = it.get("references")
+    if not isinstance(refs, list) or not any(isinstance(ref, dict) and ref.get("url") == watch_url for ref in refs):
+        raise ValueError("video needs its exact canonical public YouTube watch URL in references")
+    return video
 
 def validate_article(it, products):
     checked_text(it.get("title"), 105, "title")
@@ -108,7 +132,7 @@ def validate(items, now):
     seen_id, seen_hash, seen_url, live = set(), set(), set(), []
     products = catalog()
     for it in items:
-        if not isinstance(it, dict) or set(it) - POST_FIELDS:
+        if not isinstance(it, dict) or set(it) - (POST_FIELDS | OPTIONAL_FIELDS):
             raise ValueError("unknown post keys; JSON is content only, not layout")
         if it.get("status") not in {"published", "held"}:
             raise ValueError("explicit publication status required")
@@ -129,10 +153,13 @@ def validate(items, now):
             raise ValueError("timestamp must include explicit timezone")
         when = parse_dt(it["publish_at"])
         if it.get("status") == "held" or when > now:
+            if it.get("video") is not None:
+                raise ValueError("video requires a verified published article; keep private or future video outside the public repository")
             if (ROOT / it["url"].removeprefix(BASE)).exists():
                 raise ValueError("held/future post has a deployable HTML file; remove it before publication")
             continue  # held/future: excluded, image not required yet
         validate_article(it, products)
+        validate_video(it)
         p = it.get("image_path", "")
         if not re.fullmatch(r"(assets/games|image)/[A-Za-z0-9_-]+\.(jpg|png|webp)", p or ""):
             raise ValueError(f"unsafe image_path {p}")
@@ -231,6 +258,30 @@ def render_updates(live, selected_game=None, all_live=None):
     values = {"ARCHIVE_TITLE": html.escape(title, quote=True), "ARCHIVE_TITLE_BN": html.escape(title if name else "সর্বশেষ আপডেট", quote=True), "ARCHIVE_DESCRIPTION": html.escape(description, quote=True), "ARCHIVE_DESCRIPTION_BN": html.escape(description if name else "গেমের খবর, গাইড ও নতুন অভিজ্ঞতা।", quote=True), "ARCHIVE_CANONICAL": html.escape(canonical, quote=True)}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template).replace("<!-- LIVE_POSTS -->", '<div class="journal-browse">'+game_nav+navigation+'</div>'+content)
 
+def render_video(it):
+    video = validate_video(it)
+    if video is None:
+        return "", "", ""
+    video_id = html.escape(video["youtube_id"], quote=True)
+    title = html.escape(video["title"], quote=True)
+    caption = html.escape(video["caption"])
+    watch_url = "https://www.youtube.com/watch?v=" + video_id
+    content = (
+        '<section class="blog-video" aria-label="Article video">'
+        '<h2>Watch the video</h2>'
+        f'<figure class="blog-video-figure" data-youtube-id="{video_id}" data-video-title="{title}">'
+        '<div class="blog-video-stage">'
+        f'<div class="blog-video-placeholder"><strong>{title}</strong>'
+        '<p>Load the video only when you choose. YouTube may receive your device and connection information.</p>'
+        '<button type="button" class="blog-video-load" hidden>Load YouTube player</button></div>'
+        '</div>'
+        f'<figcaption>{caption} <a href="{watch_url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Watch on YouTube ↗</a></figcaption>'
+        '</figure></section>'
+    )
+    csp = " script-src 'self'; frame-src https://www.youtube-nocookie.com;"
+    head = '<link rel="stylesheet" href="/assets/blog-video-v1.css"><script src="/assets/blog-video-v1.js" defer></script>'
+    return content, csp, head
+
 def render_post(it, when=None):
     template = (ROOT / "tools/post-template.html").read_text()
     title = html.escape(it["title"], quote=True)
@@ -261,7 +312,8 @@ def render_post(it, when=None):
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
     spoiler = SPOILER_LABELS[it["spoiler_level"]]
     warning = f'<aside class="blog-spoiler-warning" aria-label="Spoiler warning">{html.escape(spoiler)}: this article discusses story details. Continue only if you are caught up.</aside>' if spoiler else ""
-    values = {"SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
+    video, video_csp, video_head = render_video(it)
+    values = {"VIDEO": video, "VIDEO_CSP": video_csp, "VIDEO_HEAD": video_head, "SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():

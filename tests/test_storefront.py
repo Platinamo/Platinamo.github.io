@@ -161,7 +161,7 @@ assert '&lt;script&gt;' in g.render_post(evil[0],now) and '<script>alert' not in
 from copy import deepcopy
 entry = next(m for m in live if m['content_id']=='genshin-adventure-awaits')
 editorial_template=json.loads((B/'tools/blog-entry.template.json').read_text())
-assert set(editorial_template)==g.POST_FIELDS and editorial_template['status']=='held'
+assert g.complete_post_fields(editorial_template) and editorial_template['status']=='held' and editorial_template['video'] is None
 assert g.validate([editorial_template],now)==[]
 for patch in ({'css':'body{display:none}'}, {'status':'draft'}, {'spoiler_level':'unknown'}, {'description':'x'*201}, {'related_product_ids':['not-in-catalog']}, {'sections':[{'heading':'Thin','paragraphs':['Short.']}]}, {'references':[{'label':'Bad','url':'javascript:alert(1)'}]}, {'url':'https://platinamo.com/posts/other.html'}):
     fixture=deepcopy(entry);fixture.update(patch)
@@ -196,5 +196,34 @@ for bad in ({**fig,'image_path':'../image/secret.png'}, {**fig,'image_sha256':'0
     except ValueError: pass
 assert '<details>' in index and 'id="game-search"' in index and 'id="game-links"' in index
 assert 'Featured story' in index and 'blog-browse' not in home
+# Optional YouTube: canonical ID and reference only; no eager iframe or third-party thumbnail.
+video_fixture=deepcopy(entry)
+video_fixture['video']={'youtube_id':'QAfixture01','title':'Synthetic QA video title','caption':'Synthetic QA caption, not a published video.'}
+video_fixture['references'].append({'label':'Synthetic QA YouTube source','url':'https://www.youtube.com/watch?v=QAfixture01'})
+assert g.complete_post_fields(video_fixture) and g.validate([video_fixture],now)
+video_page=g.render_post(video_fixture,now)
+assert 'data-youtube-id="QAfixture01"' in video_page and 'Load YouTube player' in video_page
+assert 'frame-src https://www.youtube-nocookie.com;' in video_page and "script-src 'self';" in video_page
+assert '<iframe' not in video_page and 'assets/blog-video-v1.js' in video_page and 'assets/blog-video-v1.css' in video_page
+assert 'https://www.youtube.com/watch?v=QAfixture01' in video_page and 'https://www.youtube-nocookie.com/embed/' not in video_page
+assert 'blog-video' not in page and 'frame-src' not in page
+assert g.render_post({**entry,'video':None},now)==g.render_post(entry,now)
+for bad in ({'youtube_id':'bad'}, {**video_fixture['video'],'youtube_id':'https://evil.example/abc'}, {**video_fixture['video'],'youtube_id':'bad?id=0000'}, {**video_fixture['video'],'youtube_id':'QAfixture012'}, {**video_fixture['video'],'title':'<iframe src=x>'}, {**video_fixture['video'],'caption':'<script>alert(1)</script>'}, {**video_fixture['video'],'url':'https://evil.example/'}, ['QAfixture01']):
+    wrong=deepcopy(video_fixture);wrong['video']=bad
+    try:
+        g.validate([wrong],now);raise AssertionError(('invalid video accepted',bad))
+    except ValueError: pass
+wrong=deepcopy(video_fixture);wrong['references']=entry['references']
+try:
+    g.validate([wrong],now);raise AssertionError('unreferenced video accepted')
+except ValueError: pass
+wrong=deepcopy(editorial_template);wrong['video']=video_fixture['video']
+try:
+    g.validate([wrong],now);raise AssertionError('held video accepted')
+except ValueError: pass
+embed_js=(B/'assets/blog-video-v1.js').read_text()
+for forbidden in ('innerHTML','document.write','autoplay','fetch(','youtube.com/embed','i.ytimg.com'):
+    assert forbidden not in embed_js
+assert "document.createElement('iframe')" in embed_js and "youtube-nocookie.com/embed/" in embed_js
 assert 'innerHTML' not in (B/'assets/blog-v2.js').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)

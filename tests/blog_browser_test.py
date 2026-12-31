@@ -16,6 +16,12 @@ for i,(game,category,image) in enumerate([('honkai-star-rail','Character profile
     fixture.append((now,row,root/row['image_path']))
 fixture_html=root/'tests'/'__blog_layout_qa_only.html'
 fixture_html.write_text(g.render_updates(fixture))
+# Synthetic ID is deliberately not loaded from the real network; use a local Playwright route fixture.
+video_fixture=copy.deepcopy(actual[0][1])
+video_fixture['video']={'youtube_id':'QAfixture01','title':'Synthetic QA video title','caption':'Synthetic QA caption, not a published video.'}
+video_fixture['references'].append({'label':'Synthetic QA YouTube source','url':'https://www.youtube.com/watch?v=QAfixture01'})
+video_html=root/'tests'/'__blog_video_qa_only.html'
+video_html.write_text(g.render_post(video_fixture,actual[0][0]))
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server = http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
@@ -66,9 +72,51 @@ try:
             assert not game_nav.get_by_role('link',name='Genshin Impact').is_visible()
             search.fill('');game_nav.locator('summary').click()
             page.screenshot(path=str(output/f'QA-fixture-many-articles-{width}.png'),full_page=True)
+            # No network to any YouTube origin before explicit activation; intercept the synthetic player.
+            external=[]
+            target='https://www.youtube-nocookie.com/embed/QAfixture01'
+            page.on('request',lambda request:external.append(request.url) if not request.url.startswith(base+'/') else None)
+            def intercept(route):
+                if route.request.url.startswith(base+'/'):
+                    route.continue_()
+                elif route.request.url==target:
+                    route.fulfill(status=200,content_type='text/html',body='<html><head><link rel="icon" href="data:,"></head><body>QA player placeholder only</body></html>')
+                else:
+                    route.abort()
+            page.route('**/*',intercept)
+            page.goto(base+'/tests/__blog_video_qa_only.html',wait_until='networkidle')
+            assert page.locator('iframe').count()==0 and external==[]
+            assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
+            fallback=page.get_by_role('link',name='Watch on YouTube')
+            assert fallback.get_attribute('href')=='https://www.youtube.com/watch?v=QAfixture01'
+            button=page.get_by_role('button',name='Load YouTube player')
+            button.scroll_into_view_if_needed()
+            page.screenshot(path=str(output/f'QA-video-before-{width}.png'),full_page=True)
+            button.focus()
+            with page.expect_request(target,timeout=10000):
+                button.press('Enter')
+                player=page.locator('.blog-video-stage iframe')
+                player.wait_for(state='visible')
+                player.scroll_into_view_if_needed()
+            page.wait_for_load_state('networkidle')
+            assert player.get_attribute('src')==target
+            assert player.get_attribute('title')=='Synthetic QA video title'
+            assert external==[target], (width,external)
+            assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
+            assert player.bounding_box()['width']<=width
+            assert fallback.is_visible()
+            page.screenshot(path=str(output/f'QA-video-after-{width}.png'),full_page=True)
             page.close()
+        no_script=browser.new_page(java_script_enabled=False,viewport={'width':360,'height':800})
+        no_script.goto(base+'/tests/__blog_video_qa_only.html',wait_until='networkidle')
+        assert no_script.locator('iframe').count()==0
+        assert not no_script.locator('.blog-video-load').is_visible()
+        assert no_script.get_by_role('link',name='Watch on YouTube').get_attribute('href')=='https://www.youtube.com/watch?v=QAfixture01'
+        assert no_script.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
+        no_script.close()
         browser.close()
 finally:
     server.shutdown()
     fixture_html.unlink(missing_ok=True)
+    video_html.unlink(missing_ok=True)
 print('Blog browser checks passed at 360, 390 and 1440px')
