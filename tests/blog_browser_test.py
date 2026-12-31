@@ -74,8 +74,16 @@ try:
             page.screenshot(path=str(output/f'QA-fixture-many-articles-{width}.png'),full_page=True)
             # No network to any YouTube origin before explicit activation; intercept the synthetic player.
             external=[]
-            page.on('request',lambda request:external.append(request.url) if 'youtube' in request.url or 'ytimg' in request.url else None)
-            page.route('https://www.youtube-nocookie.com/**', lambda route: route.fulfill(status=200,content_type='text/html',body='<html><body>QA player placeholder only</body></html>'))
+            target='https://www.youtube-nocookie.com/embed/QAfixture01'
+            page.on('request',lambda request:external.append(request.url) if not request.url.startswith(base+'/') else None)
+            def intercept(route):
+                if route.request.url.startswith(base+'/'):
+                    route.continue_()
+                elif route.request.url==target:
+                    route.fulfill(status=200,content_type='text/html',body='<html><head><link rel="icon" href="data:,"></head><body>QA player placeholder only</body></html>')
+                else:
+                    route.abort()
+            page.route('**/*',intercept)
             page.goto(base+'/tests/__blog_video_qa_only.html',wait_until='networkidle')
             assert page.locator('iframe').count()==0 and external==[]
             assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
@@ -84,13 +92,16 @@ try:
             button=page.get_by_role('button',name='Load YouTube player')
             button.scroll_into_view_if_needed()
             page.screenshot(path=str(output/f'QA-video-before-{width}.png'),full_page=True)
-            button.focus();button.press('Enter')
-            player=page.locator('.blog-video-stage iframe')
-            player.wait_for(state='visible')
+            button.focus()
+            with page.expect_request(target,timeout=10000):
+                button.press('Enter')
+                player=page.locator('.blog-video-stage iframe')
+                player.wait_for(state='visible')
+                player.scroll_into_view_if_needed()
             page.wait_for_load_state('networkidle')
-            assert player.get_attribute('src')=='https://www.youtube-nocookie.com/embed/QAfixture01'
+            assert player.get_attribute('src')==target
             assert player.get_attribute('title')=='Synthetic QA video title'
-            assert external and all(url=='https://www.youtube-nocookie.com/embed/QAfixture01' for url in external)
+            assert external==[target], (width,external)
             assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
             assert player.bounding_box()['width']<=width
             assert fallback.is_visible()

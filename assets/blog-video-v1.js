@@ -12,7 +12,7 @@
       const player = document.createElement('iframe');
       player.title = title;
       player.src = 'https://www.youtube-nocookie.com/embed/' + id;
-      player.loading = 'lazy';
+      player.loading = 'eager';
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       player.allowFullscreen = true;
       player.setAttribute('allow', 'fullscreen; picture-in-picture');
