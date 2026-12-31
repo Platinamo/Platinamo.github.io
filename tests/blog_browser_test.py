@@ -96,6 +96,13 @@ try:
             assert fallback.is_visible()
             page.screenshot(path=str(output/f'QA-video-after-{width}.png'),full_page=True)
             page.close()
+        no_script=browser.new_page(java_script_enabled=False,viewport={'width':360,'height':800})
+        no_script.goto(base+'/tests/__blog_video_qa_only.html',wait_until='networkidle')
+        assert no_script.locator('iframe').count()==0
+        assert not no_script.locator('.blog-video-load').is_visible()
+        assert no_script.get_by_role('link',name='Watch on YouTube').get_attribute('href')=='https://www.youtube.com/watch?v=QAfixture01'
+        assert no_script.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
+        no_script.close()
         browser.close()
 finally:
     server.shutdown()
