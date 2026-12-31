@@ -113,7 +113,7 @@ def verify(base, head, branch, output, now=None):
         slug = row.get("content_id")
         status = row.get("status")
         unchanged = old.get(slug) == row
-        if not unchanged and set(row) != g.POST_FIELDS:
+        if not unchanged and not g.complete_post_fields(row):
             errors.append(f"{slug}: must use every canonical template field, no extras")
         if status == "held":
             if isinstance(slug, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) and blob(head, f"posts/{slug}.html") is not None:
