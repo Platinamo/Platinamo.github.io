@@ -1,0 +1,82 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Gameplay & mechanics",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "genshin-impact-cloud-coin-packages-2024",
+      "status": "published",
+      "publish_at": "2024-05-21T07:41:09Z",
+      "published_at": "2024-05-21T07:41:09Z",
+      "published_date": "2024-05-21",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02nsbkwu1gK6o8nouUmxyFscR9VKfoagwtnmJikFwHcgeT83sQpiM69DxmgQFD1qxPl/",
+          "published_at": "2024-05-21T07:41:09Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/genshin-impact-cloud-coin-packages-2024.html",
+      "category": "Gameplay & mechanics",
+      "spoiler_level": "none",
+      "title": "Genshin Impact Cloud Coins Explained: The May 2024 Packages",
+      "description": "A look back at the Cloud Coin packages Platinamo shared in May 2024, and how Cloud Coins convert into Genshin Impact cloud play time.",
+      "image_path": "assets/games/genshin-impact-cloud-coin-packages-2024.jpg",
+      "image_sha256": "274b7ceab878e7d54646d4c8d422795858ad10f9e92595749798ac5766810768",
+      "image_alt": "Platinamo Genshin Impact Cloud Coin artwork listing 180, 550, 930 and 1,400 minute packages beside a purple-haired character",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "What Cloud Coins are for",
+          "paragraphs": [
+            "Genshin Impact Cloud is the cloud version of Genshin Impact, built for playing without installing the full game package on your device. Instead of paying only for in-game items, cloud play is billed by time, and Cloud Coins are the currency used for that billing.",
+            "HoYoverse's official Cloud FAQ explains the standard rate as 10 Cloud Coins per minute of play. That simple conversion is why package sizes are usually shown in two ways at once: the number of coins, and the minutes of cloud play those coins represent."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The packages in our May 2024 post",
+          "paragraphs": [
+            "On 21 May 2024, Platinamo shared four Cloud Coin packages on Facebook: 1,800 Cloud Coins for 180 minutes, 5,500 Cloud Coins for 550 minutes, 9,300 Cloud Coins for 930 minutes, and 14,000 Cloud Coins for 1,400 minutes.",
+            "Read as play time, those options range from a three-hour session to well over twenty hours. The smaller package suits a short stretch of dailies, story or exploration, while the larger ones were aimed at players who expected to return to the cloud version regularly rather than topping up a little at a time."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Choosing a size that fits your routine",
+          "paragraphs": [
+            "The right size depends less on the biggest number and more on how you actually play. If you only need cloud access while travelling, waiting for an update, or using a device with limited storage, a smaller package can be enough. If cloud is your main way into Teyvat, counting your usual weekly hours first gives a clearer picture than guessing.",
+            "It also helps to check what trial time or pass benefits are already on your account before buying more coins, since the official billing order can use an active Cloud Pass or Free Trial time before Cloud Coins are spent."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A historical note, not a current offer",
+          "paragraphs": [
+            "This article preserves a May 2024 community post for the Platinamo journal. Package names, availability, prices and regional access can change, so this page does not claim that these exact packages are available today or at any particular price.",
+            "For the current rules, regions and billing details, check the official Genshin Impact Cloud pages linked below. If you want to ask Platinamo what is available now, message us with your game and region and we will confirm the current options before you decide."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02nsbkwu1gK6o8nouUmxyFscR9VKfoagwtnmJikFwHcgeT83sQpiM69DxmgQFD1qxPl/"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact Cloud FAQ",
+          "url": "https://cloudgenshin.hoyoverse.com/en-us/faq"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact Cloud open beta announcement",
+          "url": "https://cloudgenshin.hoyoverse.com/en-us/news/122943"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
