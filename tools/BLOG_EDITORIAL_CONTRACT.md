@@ -3,7 +3,7 @@
 **The JSON is not a design file.** The serialized sources are `posts/<category-slug>-<number>.json`; the generator owns `updates.html`, canonical post pages, `feed.xml`, and `sitemap.xml`. Shared templates and CSS are developer-owned. An editorial update must not modify CSS, HTML templates, JavaScript or the homepage/catalog. Generated HTML is committed for static GitHub Pages, never hand-edited.
 
 ## Maintained entry template
-Copy `tools/blog-entry.template.json`, fill the actual content, use approved artwork, and append to the latest matching category volume only when ready. It starts as held with a far-future placeholder date; replace that date with the independently verified actual public timestamp. Do not mark published until the editor confirms the public publication. The generator and template field-set test are maintained together; no editor may introduce layout fields or hand-edit generated files.
+Copy `tools/blog-entry.template.json`, fill the actual content, use approved artwork, and append to the latest matching category volume only when ready. It starts as held with a far-future placeholder date; replace that gate date with the authorized editorial release datetime when eligible. Enter the independently verified original public timestamp in `published_at`, or null if unknown. Do not mark published until the editor confirms the public publication. The generator and template field-set test are maintained together; no editor may introduce layout fields or hand-edit generated files.
 
 ## Published entries
 - `content_id`: unique lowercase hyphenated slug, never change after publication; `url` must equal `https://platinamo.com/posts/<content_id>.html`.
