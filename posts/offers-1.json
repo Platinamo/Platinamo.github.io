@@ -1,0 +1,77 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Offers",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "mlbb-weekly-pass-july-2024",
+      "status": "published",
+      "publish_at": "2024-07-04T10:11:40Z",
+      "published_at": "2024-07-04T10:11:40Z",
+      "published_date": null,
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0FxopJ8BZdYefDFKVTWqoFqGr843yXkwJiFLUoNatBLE5DjdwNQ29XVc48yUmHqaUl/",
+          "published_at": "2024-07-04T10:11:40Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/mlbb-weekly-pass-july-2024.html",
+      "category": "Offers",
+      "spoiler_level": "none",
+      "title": "MLBB Weekly Pass at Platinamo: 220 Diamonds Over 7 Days",
+      "description": "From July 2024: Platinamo announced the Mobile Legends Weekly Pass by UID and Zone ID, with 220 Diamonds over 7 days.",
+      "image_path": "assets/games/mlbb-weekly-pass-july-2024.jpg",
+      "image_sha256": "e3043865d5419db71ae116efdd2778e127a53403a724b963b55efcb01b2041e6",
+      "image_alt": "Platinamo Mobile Legends Weekly Diamond Pass artwork beside a blue-haired hero, listing exclusive rewards, bonuses and cost-effectiveness",
+      "related_product_ids": [
+        "mobile-legends"
+      ],
+      "sections": [
+        {
+          "heading": "The July 2024 announcement",
+          "paragraphs": [
+            "On 4 July 2024, Platinamo announced that the MLBB Weekly Pass was available to order with a UID and Zone ID. This article preserves that announcement for the journal; it is a historical record, not a current price or availability claim."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "What the pass offered then",
+          "paragraphs": [
+            "The original caption said the Weekly Pass would give 220 Diamonds over 7 days. The artwork also pointed to exclusive rewards and bonuses, an enhanced gaming experience and cost-effectiveness as reasons players chose the pass.",
+            "Pass contents, claim schedules and rewards can change over time. Always read the current Weekly Diamond Pass page inside Mobile Legends: Bang Bang before deciding, rather than assuming a past announcement still describes today’s offer."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Check your UID and Zone ID carefully",
+          "paragraphs": [
+            "For a UID-based order, copy both identifiers exactly as shown on your in-game profile: the User ID and the Zone ID are separate details, and both need to match the account you want credited. Confirm the pass, account details and total before payment, and keep the receipt until the pass is active on the correct account.",
+            "A UID and Zone ID identify where an item should be delivered; they are not a reason to hand over your password or one-time verification codes. Guard those secrets and pause if anyone asks for them."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before ordering today",
+          "paragraphs": [
+            "Because this post dates from July 2024, check current availability, contents and price directly before ordering. Prices and pass terms from an old announcement should not be treated as current.",
+            "Contact Platinamo with your game and the pass you are interested in, and confirm the present details first. For the game itself, use the official Mobile Legends: Bang Bang listing and in-game notices as your reference."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0FxopJ8BZdYefDFKVTWqoFqGr843yXkwJiFLUoNatBLE5DjdwNQ29XVc48yUmHqaUl/"
+        },
+        {
+          "label": "Mobile Legends: Bang Bang · official publisher listing",
+          "url": "https://apps.apple.com/ma/app/mobile-legends-bang-bang/id1160056295"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
