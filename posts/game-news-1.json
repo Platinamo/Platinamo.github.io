@@ -1,0 +1,77 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Game news",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "zenless-zone-zero-inter-knot-new-eridu-city-fund-2024",
+      "status": "published",
+      "publish_at": "2024-08-13T14:25:03Z",
+      "published_at": "2024-08-13T14:25:03Z",
+      "published_date": null,
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0m31eoKHoexP5jnYzyH8su4EEHV9ba4DRfitU5EULkwUXos51NJfHhbKpbcN7yvWCl/",
+          "published_at": "2024-08-13T14:25:03Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/zenless-zone-zero-inter-knot-new-eridu-city-fund-2024.html",
+      "category": "Game news",
+      "spoiler_level": "none",
+      "title": "Zenless Zone Zero — Inter-Knot Membership and New Eridu City Fund",
+      "description": "A look back at Platinamo's August 2024 Zenless Zone Zero post on Inter-Knot Membership and the New Eridu City Fund.",
+      "image_path": "assets/games/zenless-zone-zero-inter-knot-new-eridu-city-fund-2024.jpg",
+      "image_sha256": "71c2c34f6170647945366616b74b8f64131455baea8a61f775ce04e2aad7d787",
+      "image_alt": "Platinamo Zenless Zone Zero artwork for Inter-Knot Membership and New Eridu City Fund top-up",
+      "related_product_ids": [
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "Zenless Zone Zero passes at Platinamo",
+          "paragraphs": [
+            "On 13 August 2024, shortly after the global release of Zenless Zone Zero, Platinamo announced that Inter-Knot Membership and the New Eridu City Fund were available through the shop. For many Proxies, those first weeks in New Eridu were a time of learning the city, meeting its factions and working out which purchases, if any, were worth making.",
+            "This journal entry preserves that August 2024 announcement as part of Platinamo's history. It is a historical record, not a current price list or a guarantee that the same plans, rewards or methods are offered today. Always confirm the present details in game and through official Zenless Zone Zero channels before deciding anything."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Two different kinds of pass",
+          "paragraphs": [
+            "Inter-Knot Membership and the New Eridu City Fund serve different habits. A membership suits players who log in regularly and like steady value over time, while a city fund rewards progress as its level rises during its season. Reading the in-game descriptions carefully matters, because the exact rewards, duration and requirements can change from one period to the next.",
+            "Before buying either, ask how often you actually play. A pass only makes sense if you will be there to claim what it offers. If you play in short bursts around events, saving your budget for a specific banner may suit you better than a time-based plan you cannot fully use."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Buy safely and check the method",
+          "paragraphs": [
+            "The original artwork advertised a login method, as was common in top-up shops at the time. Account safety comes first: never share your password or one-time verification codes, and check the publisher's current rules on payment channels and account access before using any third-party service. If a method is not permitted, choose an approved alternative or skip the purchase.",
+            "When you enquire with Platinamo about Zenless Zone Zero, tell us the game, your region and the product you are interested in. We will confirm what is currently available and how it works before you decide, so there are no surprises about the method or the amount."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "New Eridu, then and now",
+          "paragraphs": [
+            "Zenless Zone Zero has grown a lot since August 2024, with new agents, districts and stories arriving in New Eridu. Looking back at this early announcement is a reminder of how quickly the city filled with life, and how many players started their Proxy journey at the same time. Thank you for being part of that first chapter with Platinamo."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0m31eoKHoexP5jnYzyH8su4EEHV9ba4DRfitU5EULkwUXos51NJfHhbKpbcN7yvWCl/"
+        },
+        {
+          "label": "HoYoverse · Zenless Zone Zero official release FAQ",
+          "url": "https://zenless.hoyoverse.com/en-us/news/124541"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
