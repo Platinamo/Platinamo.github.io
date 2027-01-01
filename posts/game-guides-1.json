@@ -49,7 +49,7 @@
     },
     {
       "content_id": "uid-vs-login-guide",
-      "status": "held",
+      "status": "published",
       "publish_at": "2026-12-24T09:20:26Z",
       "url": "https://platinamo.com/posts/uid-vs-login-guide.html",
       "category": "Game guides",
@@ -89,7 +89,7 @@
         {
           "heading": "Before you order",
           "paragraphs": [
-            "Contact Platinamo with the game, region and product you want to ask which payment methods are available. Confirm that the method is permitted by the relevant publisher before proceeding and check the product, amount and account details. Platinamo has served players since 2017; the first priority should always be keeping your account secure."
+            "Contact Platinamo with the game, region and product you want to ask which payment methods are available. Confirm that the method is permitted by the relevant publisher before proceeding and check the product, amount and account details. Keep account security your first priority."
           ],
           "illustration": null
         }
@@ -117,7 +117,8 @@
           "published_at": null
         }
       ],
-      "video": null
+      "video": null,
+      "published_date": "2026-12-27"
     }
   ]
 }

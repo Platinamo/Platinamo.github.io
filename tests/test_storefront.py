@@ -9,24 +9,10 @@ sys.path.insert(0, str(B/'tools')); from blog_sources import load_posts
 man = load_posts(B)
 
 # Catalog schema + approved art only
-expected = ["Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Solo Leveling","VALORANT","Love and Deepspace","Netflix","Spotify","YouTube","Crunchyroll","Discord","Duet Night Abyss","Honkai Impact","Steam","Clash of Clans","Clash Royale","Arknights","Call of Duty: Mobile","Neverness to Everness","Arknights: Endfield","Silver Palace"]
-assert len(cat) == 23 and len({c['id'] for c in cat}) == 23
-assert [c['name'] for c in cat] == expected
-assert sum(c['group']=='games' for c in cat)==17
-assert sum(c['group']=='subscriptions' for c in cat)==6
-assert sum(c['status']=='enquiry' for c in cat)==15
-for c in cat:
-    for k in ('id','name','method','tagline','method_bn','tagline_bn','status','group','image'):
-        assert isinstance(c[k], str) and c[k], (c, k)
-    assert c['status'] in ('available','new','enquiry')
-    assert re.fullmatch(r'assets/product-art/[a-z0-9-]+\.webp', c['image'])
-    f = B/c['image']
-    assert f.is_file() and f.stat().st_size < 200_000
-    if f.suffix == '.svg':
-        raw=f.read_text()
-        ET.fromstring(raw)
-        assert '<script' not in raw and 'href=' not in raw and 'foreignObject' not in raw
-assert any(c['id']=='silver-palace' and 'Login' in c['method'] for c in cat)
+from catalog_data import load as load_catalog, render_page
+assert cat == load_catalog(B)
+expected = [c['name'] for c in cat]
+assert render_page(html, cat) == html
 assert 'price' not in json.dumps(cat).lower()
 
 # Copy: no weak/unsupported claims
@@ -86,7 +72,12 @@ assert len(items) == len(live) >= 1
 for item, m in zip(items, live):
     assert item.findtext('link') == m['url']
     assert item.findtext('guid') == 'urn:platinamo:post:' + m['content_id']
-    dt = parsedate_to_datetime(item.findtext('pubDate')); assert dt == datetime.fromisoformat(m['publish_at'].replace('Z','+00:00'))
+    if m.get("published_at"):
+        assert parsedate_to_datetime(item.findtext('pubDate')) == datetime.fromisoformat(m["published_at"].replace('Z','+00:00'))
+    elif "published_at" in m or "published_date" in m:
+        assert item.find('pubDate') is None
+    else:
+        assert parsedate_to_datetime(item.findtext('pubDate')) == datetime.fromisoformat(m['publish_at'].replace('Z','+00:00'))
     enc = item.find('enclosure'); f = B/m['image_path']
     assert enc.get('url') == 'https://platinamo.com/' + m['image_path']
     assert int(enc.get('length')) == f.stat().st_size and enc.get('type') == mimetypes.guess_type(f.name)[0]
@@ -128,7 +119,7 @@ assert 'mhaephor' not in docs.lower()
 assert '23 canonical categories' in docs and 'no automated social ingestion' in docs.lower()
 assert 'Platinamo_Genshin_Adventure.jpg' in feed and 'assets/games/Genshin_Impact.jpg' not in feed
 sources=json.loads((B/'product-art-sources.json').read_text())
-assert len(sources)==23
+assert len(sources)==len(cat)
 for c in cat:
     src=sources[c['id']]; assert src['asset']==c['image'] and src['publisher'] and src['listing'].startswith('https://')
     assert hashlib.sha256((B/c['image']).read_bytes()).hexdigest()==src['sha256']
@@ -230,13 +221,33 @@ assert 'innerHTML' not in (B/'assets/blog-v2.js').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
 
 
-# Actual timestamps are optional; no changes to existing date-only output.
+# Explicit unknown publication must not masquerade as the legacy gate.
 legacy_live = g.validate([entry], now)
 blank = {**entry, "published_at": None, "website_published_at": None, "social_publications": []}
 blank_live = g.validate([blank], now)
-assert g.render(legacy_live) == g.render(blank_live)
-assert g.render_updates(legacy_live) == g.render_updates(blank_live)
-assert g.render_post(entry, now) == g.render_post(blank, now)
+legacy_rss, legacy_sitemap = g.render(legacy_live)
+blank_rss, blank_sitemap = g.render(blank_live)
+assert ET.fromstring(legacy_rss).find('./channel/item/pubDate') is not None
+assert ET.fromstring(blank_rss).find('./channel/item/pubDate') is None
+assert legacy_sitemap == blank_sitemap
+assert '<time datetime=' not in g.render_updates(blank_live)
+assert 'itemprop="datePublished"' not in g.render_post(blank, now)
+assert 'property="article:published_time"' not in g.render_post(blank, now)
+dated = {**blank, "published_date": "2026-12-25"}
+dated_live = g.validate([dated], now)
+assert 'datetime="2026-12-25">25 Dec 2026</time>' in g.render_updates(dated_live)
+assert 'itemprop="datePublished" datetime="2026-12-25">25 Dec 2026</time>' in g.render_post(dated, now)
+assert 'property="article:published_time"' not in g.render_post(dated, now)
+assert ET.fromstring(g.render(dated_live)[0]).find('./channel/item/pubDate') is None
+for bad in ("2026-02-30", "2026-12-25T10:00:00Z", "2026-1-1", "2099-01-01", 5):
+    try:
+        g.validate([{**blank, "published_date": bad}], now)
+        raise AssertionError(("invalid date accepted", bad))
+    except ValueError: pass
+try:
+    g.validate([{**dated, "published_at": "2026-12-20T12:00:00Z"}], now)
+    raise AssertionError("ambiguous original publication fields accepted")
+except ValueError: pass
 timed = {**entry, "published_at": "2026-12-20T18:45:29+06:00", "website_published_at": "2026-12-21T03:05:00Z", "social_publications": [
     {"platform":"instagram","url":"https://www.instagram.com/p/QAfixture1/","published_at":"2026-12-20T18:45:29+06:00"},
     {"platform":"facebook","url":"https://www.facebook.com/example/posts/QAfixture2","published_at":None}

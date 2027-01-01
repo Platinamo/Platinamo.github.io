@@ -1,0 +1,12 @@
+{
+  "id": "replace-with-unique-product-slug",
+  "name": "Verified product name",
+  "group": "games",
+  "method": "Game purchase enquiries",
+  "method_bn": "Replace with approved localized copy",
+  "tagline": "Our team confirms the details before payment.",
+  "tagline_bn": "Replace with approved localized copy",
+  "status": "enquiry",
+  "aliases": ["replace-with-search-terms", "add-approved-localized-search-alias"],
+  "image": "assets/product-art/replace-with-unique-product-slug.webp"
+}
