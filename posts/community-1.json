@@ -1,0 +1,174 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Community",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "first-impressions",
+      "status": "published",
+      "publish_at": "2026-12-17T13:40:10Z",
+      "published_at": "2026-12-17T13:40:10Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0T7ssQvzEDdcf2nT87qjQoQcAow9zq8CZZFSdXDjSxAqCh7gYTMGTzD8mDzzRrHWnl/",
+          "published_at": "2026-12-17T13:40:10Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/first-impressions.html",
+      "category": "Community",
+      "spoiler_level": "none",
+      "title": "First Impressions Matter: Starting Your Platinamo Journey",
+      "description": "A first top-up should feel simple, clear and a little exciting — not like a leap of faith.",
+      "image_path": "assets/games/first-impressions.jpg",
+      "image_sha256": "86348c8572634f6ad107785e9e0a5b95ed6e07ec5dffeb7bbccf901889ed0c3b",
+      "image_alt": "First Impressions Matter: Starting Your Platinamo Journey — Platinamo banner",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "Every gamer remembers a first impression. It might be the opening cutscene of a new world, the first character you really wanted, or the moment a banner finally turned gold. Those moments stick because they are personal. You were not just buying currency or a subscription; you were backing a team, a character, or a story you wanted to spend more time with.",
+            "That is also why a first order with any top-up service can feel tense. The game matters to you, the account holds months of progress, and nobody wants a small typing mistake to turn excitement into a support headache. A good first experience should slow that moment down just enough to make everything clear."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "One of the most useful things a new customer can learn is the difference between a UID top-up and an account-based purchase. Some products only need your player ID and, where the game asks for it, your server or region. Others are delivered through a login-based method. They are not interchangeable, and sharing the wrong thing helps nobody.",
+            "Our simple rule is easy to remember: share what the order needs, and guard everything else. If a product works by UID, your password should stay with you. If you are ever unsure which method applies to your game, ask before paying rather than guessing. A thirty-second question is always cheaper than fixing a wrong delivery."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "Before confirming, read your details back once, slowly. Check the spelling of the game, the server, the UID digits, and the exact package or subscription you selected. Gacha games love similar names and limited-time bundles, and it is surprisingly easy to tap the neighbouring option when a banner countdown is ticking in your head.",
+            "It also helps to screenshot your in-game profile page before ordering. That one image shows your nickname, UID and server together, which makes it much easier to spot a mismatch. Keep your payment confirmation until the delivery lands in your account, too. If something looks off, clear records help the team trace the order quickly and calmly."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Platinamo has always wanted to be more than a checkout button — a trusted virtual companion for the games you already love. That means honest guidance when a package is not right for you, clear answers about how delivery works, and no invented promises about prices, stock or pull results. Luck in a gacha banner is never something anyone can guarantee.",
+            "So if this is your first visit, welcome in. Take your time, ask the awkward questions, and double-check the details that matter. The best first impression is not a flashy claim. It is that quiet feeling after your first order lands correctly: that was easy, I understood every step, and I would come back again."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0T7ssQvzEDdcf2nT87qjQoQcAow9zq8CZZFSdXDjSxAqCh7gYTMGTzD8mDzzRrHWnl/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "join-platinamo-discord",
+      "status": "published",
+      "publish_at": "2026-12-26T23:34:41Z",
+      "published_at": "2026-12-26T23:34:41Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0BT95fJCTR9LkstFJEwB1Yu141D9kFnSTu7s1b2wnL1gVFhsndDAsUU2bnDvgQBXDl/",
+          "published_at": "2026-12-26T23:34:41Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/join-platinamo-discord.html",
+      "category": "Community",
+      "spoiler_level": "none",
+      "title": "Join the Platinamo Discord — Your Squad Is Already There",
+      "description": "Pulls are better with witnesses, and bad luck hurts less when someone else is awake at 2 a.m. to laugh with you. Come say hi in the Platinamo Discord.",
+      "image_path": "assets/games/join-platinamo-discord.png",
+      "image_sha256": "b033fae44b26e6eb204cd0727f5135f8280853f90d88dab8021ef7b3f7c2f934",
+      "image_alt": "Join the Platinamo Discord — Your Squad Is Already There — Platinamo banner",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "A store page can tell you what is available. A community tells you what is actually worth your time. In our Discord, players share banner plans, argue kindly about team builds, post their best and worst pulls, and warn each other before someone spends on a character they will regret by Friday.",
+            "That everyday conversation is the point. New versions land, events open, codes drop, and somebody in the server has usually tried it first. You get the honest version early, from people who play the same games you do, not a polished paragraph written to sell you something."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "Expect game updates, event reminders, and a place to ask the small questions that never feel worth a support ticket. Which banner should you save for? Is this character good without their signature weapon? Did that login reward actually arrive? Someone will answer, and usually someone else will add the detail the first person forgot.",
+            "We also share Platinamo news there first when we can, including giveaways, seasonal events and changes to how ordering works. If something is delayed or a service needs attention, Discord is where we say so plainly, so you are not left refreshing a page and wondering."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "If you have a question about an order, bring your order details to the team through the proper support channel in the server and we will look into it with you. Please never post your password or private account details in public chat. We will never ask for them there, and anyone who does is not us.",
+            "That safety habit matters in every gaming community. Keep your login to yourself, double-check who you are talking to, and let the team guide you to the right place. A few seconds of care saves a lot of heartache later, and we would rather remind you than watch you lose an account."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "You do not need a stacked account, perfect builds, or years of gacha experience to belong here. New players ask beginner questions every week. Veterans still ask beginner questions about games they just started. Nobody is keeping score, and the best conversations usually start with someone admitting they have no idea what they are doing.",
+            "Join us at discord.gg/VQxDTjzVsk, introduce yourself, and tell us what you are playing right now. Bring your favourite character, your current saving goal, or your most painful lost 50/50. We will take it from there, together."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0BT95fJCTR9LkstFJEwB1Yu141D9kFnSTu7s1b2wnL1gVFhsndDAsUU2bnDvgQBXDl/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "zzz-your-memories",
+      "status": "held",
+      "publish_at": "2027-01-06T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/zzz-your-memories.html",
+      "category": "Community",
+      "spoiler_level": "none",
+      "title": "Your Zenless Zone Zero Memories",
+      "description": "A community post for Proxies: share your favourite Zenless Zone Zero memory with Platinamo.",
+      "image_path": "assets/games/zzz-your-memories.png",
+      "image_sha256": "c5015ca3e179a8ff595f0757f524ad9c760697815644df378412361d7befbd49",
+      "image_alt": "Platinamo Your ZZZ Memories community banner artwork",
+      "related_product_ids": [
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Some gaming moments stay with you: a clutch clear, a surprise pull, or a story scene that hit harder than expected. This Platinamo community post invites Proxies to share their favourite Zenless Zone Zero memory.",
+            "Keep it spoiler-light so newer players can join in. A short story about when you started, your first main, or the pull you will never forget is perfect for the comments."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Share your memory and read a few from fellow Proxies — the community is the best part of the game.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    }
+  ]
+}

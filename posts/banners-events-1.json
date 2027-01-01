@@ -1,0 +1,359 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Banners & events",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "anastasya-vs-danica-poll",
+      "status": "published",
+      "publish_at": "2026-12-17T12:05:45Z",
+      "published_at": "2026-12-17T12:05:45Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid028nH9Nh5sZHDrvw2XydhDyyYDnM4yYbcMiXYuXhsH6FUXprVLKAbSfPoxrVquTuTMl/",
+          "published_at": "2026-12-17T12:05:45Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/anastasya-vs-danica-poll.html",
+      "category": "Banners & events",
+      "spoiler_level": "light",
+      "title": "Anastasya vs Danica — Who Are You Pulling For?",
+      "description": "The Cryo bow or the Electro claymore? The ruler's presence or the head maid's loyalty? Our community poll needs your vote.",
+      "image_path": "assets/games/anastasya-vs-danica-poll.jpg",
+      "image_sha256": "2b1521a0a689a412c29bd761469dc321d6e763d63c2cf83e2a346bea163eb5a3",
+      "image_alt": "Anastasya vs Danica — Who Are You Pulling For? — Platinamo banner",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "Every so often, Genshin Impact gives us two characters who feel designed to start arguments in the group chat. Anastasya and Danica are exactly that kind of pair. One carries the weight and mystery of Snezhnaya's ruler, the Tsaritsa. The other serves that court as its head maid, claymore in hand. Majesty on one side, devoted service on the other — and both look ready for a fight.",
+            "So we are putting it to you. Not just who looks better in the splash art — although that counts — but who fits your account and how you play."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "Anastasya is presented as a five-star Cryo bow user, and her previewed kit has an interesting flexibility to it. Depending on how you use her Elemental Skill, she can take a more active role on the field or step back and support the party from off-field, with a CRIT DMG bonus for the team in the mix. That kind of dual identity is attractive if you like a character who can adapt as your roster grows.",
+            "There is also the lore pull, and we should not pretend it is small. Players have wondered about the Tsaritsa for a long time, so seeing Anastasya step into the playable spotlight carries a different weight from an ordinary debut. If you collect characters for story significance as much as strength, she is hard to ignore."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "Danica, a five-star Electro claymore user, brings a more grounded kind of appeal. Her previewed kit revolves around her anchor, lowering enemy resistance — particularly around Cryo and Electro — and then choosing between protecting the team with a shield or leaning into Electro damage herself. Her Burst can support the party's attack or strengthen her own contribution, depending on the form and situation.",
+            "That makes her feel like the dependable one, which fits the head maid idea perfectly. She is there to keep the household standing while everyone else makes a scene. If your favourite carry is already built and what you really need is someone to make that carry safer and stronger, Danica may quietly be the smarter pull."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Here is our honest way to decide. If you need a flexible Cryo centrepiece, or the Tsaritsa's story moment matters to you, lean Anastasya. If you already have a Cryo or Electro damage dealer you love and want resistance shred, shielding and support around them, lean Danica. And if you simply fell for a design at first sight, that is a valid reason too — this is a game, not an exam.",
+            "Now it is your turn: Anastasya or Danica, and what decided it for you? Drop your vote in the comments and defend your pick. If you are planning wishes and want a top-up arranged calmly, message Platinamo first and we will confirm the pack and amount with you before payment."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid028nH9Nh5sZHDrvw2XydhDyyYDnM4yYbcMiXYuXhsH6FUXprVLKAbSfPoxrVquTuTMl/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "free-5-star-last-chance",
+      "status": "published",
+      "publish_at": "2026-12-17T13:22:23Z",
+      "published_at": "2026-12-17T13:22:23Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HvvxRTLnWALqvdD6FcBVL8WZ48T9XA1KF43EB2JXvHmdAPa613WE33VHZSv8w5kal/",
+          "published_at": "2026-12-17T13:22:23Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/free-5-star-last-chance.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Free 5-Star — Last Chance",
+      "description": "A free five-star is easy to miss behind a claim button — check before the window closes.",
+      "image_path": "assets/games/free-5-star-last-chance.jpg",
+      "image_sha256": "46f2d131605df0ad7e9ef8692ff66e18ef79878ed92d57a06de4879bdea389d0",
+      "image_alt": "Free 5-Star — Last Chance — Platinamo banner",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "There is a special kind of pain in gacha games, and it is not losing a fifty-fifty. It is logging in one day too late and realising a free five-star character was sitting there, waiting to be claimed, and now the window has closed. No amount of saved currency makes that feeling better. So consider this your friendly tap on the shoulder.",
+            "Offers can appear as a selector, claim screen, mailbox reward or event choice. Open the game, check the official reward screens, and confirm what is offered and what you must do."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "Start with the in-game mail, then the events page, then any banner or announcement screen that mentions a reward. Sometimes a character is delivered directly; sometimes you must choose from a list; sometimes there is a small task attached, like logging in or clearing a stage. Read the screen slowly. Two careful minutes now are worth far more than a rushed tap on the wrong option.",
+            "If it is a selector, do not choose in a panic. Think about your account first. Which role are you missing? Which element or team is thin? Is there a favourite you have wanted for ages, even if they are not the so-called optimal pick? A free five-star you actually enjoy using will serve you better than a meta choice gathering dust."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "A useful way to decide is to look at what your roster cannot do today. Maybe you have damage dealers but no reliable support. Maybe one team carries you through everything while the second team struggles. Maybe a character you already own would become much stronger with another copy, while a brand-new character would need weeks of building. There is no single right answer, only the right answer for your account.",
+            "Also check what happens after you claim. Some rewards arrive ready to use, while others still need levels, gear or materials before they shine. That is normal, and it does not make the gift any less valuable. Just plan a little farming time so your new five-star does not sit at level one while you wonder why they feel weak."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "If you have not checked yet, please do it today rather than trusting your memory. Screenshots from friends and social posts can help you notice an offer, but the game's own screens are the source of truth for eligibility and timing. And if a message outside the game asks for your password in exchange for a free character, ignore it — a real claim never needs that.",
+            "Once you have claimed yours, tell us who you picked and why. We love hearing whether people chose with their head, their heart, or a dramatic coin flip. And if your next banner needs a top-up to go with your new arrival, message Platinamo with the game and pack you want, and we will confirm everything with you before payment."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HvvxRTLnWALqvdD6FcBVL8WZ48T9XA1KF43EB2JXvHmdAPa613WE33VHZSv8w5kal/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "astra-yao-free-claim",
+      "status": "published",
+      "publish_at": "2026-12-24T08:58:12Z",
+      "published_at": "2026-12-24T08:58:12Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0MtvqWjMQvNVzibWSoQG8QAYqReP9xKr9R3xGy5qYzUZzRwusz4AzqVNTgwQTEzkel/",
+          "published_at": "2026-12-24T08:58:12Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/astra-yao-free-claim.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Astra Yao and the 'Free Claim' Question: What to Check First",
+      "description": "New Eridu's brightest singer inspires a lot of excitement — and a lot of confusing posts. Here is how to read them safely.",
+      "image_path": "assets/games/astra-yao-free-claim.jpg",
+      "image_sha256": "25885846833e7e6aa9ec70445bbb29f3715ad09e1e36a10a3bc01c1b41a31b00",
+      "image_alt": "Astra Yao and the 'Free Claim' Question: What to Check First — Platinamo banner",
+      "related_product_ids": [
+        "honkai-star-rail"
+      ],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "In Zenless Zone Zero, Astra Yao is one of New Eridu's most recognisable faces: a celebrated singer and actress associated with the Stars of Lyra, performing under the entertainment company Odeum HAE. On stage she is glamour and confidence. Off stage, her story carries the weight of surviving the Hollow Zero disaster as a child, and of finding strength in music when the world gave her every reason to give up.",
+            "That contrast is why players connect with her: her performances mean something to the city around her. With Evelyn Chevalier as manager and bodyguard, Astra's world mixes show business, danger and a determination to keep singing on her own terms."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "As a playable Agent, Astra Yao is an S-Rank Ether Support, and her kit is built around performance. Her Special Attack lets her enter the Idyllic Cadenza state, where she keeps singing while you switch to another Agent. While she performs, the squad gains damage and critical damage bonuses, and her Energy becomes Chords that trigger follow-up attacks and extra Quick Assists as teammates swap in.",
+            "Her Ultimate, Fantasian Sonata, restores squad health and can turn upcoming Quick Assists into Chain Attacks. She needs little field time to change a fight: more damage, faster rotations, healing in a pinch, and a fit in many teams."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "This is where we ask you to slow down. Astra Yao is a limited S-Rank Agent, normally obtained through her banner when it is available, not a standard free character handed to every account. So if you see a post promising a free Astra Yao claim, read exactly what it is actually offering, who is running it, and what conditions apply before you do anything.",
+            "Sometimes a 'free claim' post means a giveaway or promotion with its own rules. Sometimes it is bait. A real offer states its terms, names its organiser, and never needs your password."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Never hand your login details to a stranger, a random page, or anyone promising to add a character directly to your account. That is how accounts are lost, and no single Agent — not even Astra Yao — is worth the roster and progress you have built. Official rewards arrive through the game itself or through clearly announced channels.",
+            "If a Platinamo post mentions Astra Yao, check the caption for the exact terms, dates and entry steps, and message us if anything is unclear. We would rather answer ten careful questions than see one player lose an account to a fake claim. Enjoy the music, plan your pulls, and keep your account yours."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0MtvqWjMQvNVzibWSoQG8QAYqReP9xKr9R3xGy5qYzUZzRwusz4AzqVNTgwQTEzkel/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "zzz-kafka-final-act-nocturne",
+      "status": "held",
+      "publish_at": "2027-01-01T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/zzz-kafka-final-act-nocturne.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Kafka Is Here: Final Act’s Nocturne",
+      "description": "Zenless Zone Zero Kafka spotlight from Platinamo — plan your Polychromes before you pull.",
+      "image_path": "assets/games/zzz-kafka-final-act-nocturne.png",
+      "image_sha256": "a18b7de68d2138b02d1cf13e8e16764ec44c603005f87cdd5179fe2d06337077",
+      "image_alt": "Platinamo Zenless Zone Zero Kafka banner artwork",
+      "related_product_ids": [
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Kafka returns to the spotlight in Zenless Zone Zero, and this Platinamo post marks the moment for Proxies who have been waiting. Before spending Polychromes, check your current balance, your pity situation in game, and which agents your teams actually need right now.",
+            "A calm plan beats an impulse pull. Decide your budget first, confirm the banner details in the official in-game notices, and only then top up if you still want to. That way the pull stays fun instead of stressful."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Share your Kafka plans with the community and tell us who you are saving for next.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    },
+    {
+      "content_id": "hsr-astra-yao-free-claim-jan",
+      "status": "held",
+      "publish_at": "2027-01-03T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/hsr-astra-yao-free-claim-jan.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Astra Yao Free Claim: Honkai: Star Rail",
+      "description": "A reminder to check the Astra Yao free claim in Honkai: Star Rail before it passes.",
+      "image_path": "assets/games/hsr-astra-yao-free-claim-jan.png",
+      "image_sha256": "a1e294b358d160cf549b0f65fa6f62394eb1f61e5c6c4f97699703e6c93e3476",
+      "image_alt": "Platinamo Honkai Star Rail Astra Yao banner artwork",
+      "related_product_ids": [
+        "honkai-star-rail"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Free rewards are easy to miss when you log in quickly. This Platinamo reminder points Trailblazers to check the Astra Yao claim in Honkai: Star Rail and confirm the exact eligibility and deadline inside the game itself.",
+            "Open the event page in game, read the requirements carefully, and claim through the official route only. Never share your password or one-time codes with anyone promising to claim rewards for you."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Tell us once you have claimed yours, and share the reminder with a friend who might miss it.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    },
+    {
+      "content_id": "genshin-anastasya-danica-last-chance",
+      "status": "held",
+      "publish_at": "2027-01-04T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/genshin-anastasya-danica-last-chance.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Anastasya and Danica: Last Chance",
+      "description": "A last-chance reminder for Genshin Impact players still deciding on Anastasya and Danica.",
+      "image_path": "assets/games/genshin-anastasya-danica-last-chance.png",
+      "image_sha256": "2808812e7e016cff42502aa8a218564d1458d5f7c64caaa1895247709d990360",
+      "image_alt": "Platinamo Genshin Impact Anastasya and Danica banner artwork",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Banner deadlines have a way of arriving faster than expected. This Platinamo post is a spoiler-free last-chance reminder for Genshin Impact players who are still deciding between Anastasya and Danica.",
+            "Check the remaining time and your Primogem balance in game, think about which character your teams need, and set a firm budget before pulling. Confirm all banner details in the official in-game notices rather than relying on screenshots."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Who did you choose in the end? Share your result with the Platinamo community.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    },
+    {
+      "content_id": "genshin-varka-nicole-return",
+      "status": "held",
+      "publish_at": "2027-01-05T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/genshin-varka-nicole-return.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Varka and Nicole Return",
+      "description": "Varka and Nicole return to Genshin Impact — plan your pulls with Platinamo.",
+      "image_path": "assets/games/genshin-varka-nicole-return.png",
+      "image_sha256": "7c8bece9ecb7139f4b9bf87c1a47b4300262ee5a6dde153840d7bf3970e5deab",
+      "image_alt": "Platinamo Genshin Impact Varka and Nicole banner artwork",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Varka and Nicole return in this Genshin Impact spotlight from Platinamo, kept spoiler-free for players still catching up. Returning characters reward planning: check your roster gaps, your saved Primogems, and the teams you want to build.",
+            "Confirm the live banner details and dates in the official in-game notices before spending. A set budget and a clear target character keep every pull decision calm and deliberate."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Tell us who you are pulling for and who you are saving for next.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    }
+  ]
+}

@@ -46,6 +46,109 @@
         }
       ],
       "spoiler_level": "none"
+    },
+    {
+      "content_id": "wuthering-waves",
+      "status": "published",
+      "publish_at": "2026-12-24T09:12:22Z",
+      "published_at": "2026-12-24T09:12:22Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02UBubwb8xG7smD1wFbFYrtuDjcsASQuNTxPezQaviBzww6Zm71kPdq5JRV8JXpHr3l/",
+          "published_at": "2026-12-24T09:12:22Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/wuthering-waves.html",
+      "category": "Game guides",
+      "spoiler_level": "none",
+      "title": "Wuthering Waves: A Beginner's Guide to Solaris-3",
+      "description": "You wake up with no memories on a scarred planet — and the combat immediately asks you to dance.",
+      "image_path": "assets/games/wuthering-waves.jpg",
+      "image_sha256": "889db6ee26fd150dac3744c998dec8e7a2a0270417d81b6cb626f44de627f60e",
+      "image_alt": "Wuthering Waves: A Beginner's Guide to Solaris-3 — Platinamo banner",
+      "related_product_ids": [
+        "wuthering-waves"
+      ],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "paragraphs": [
+            "Wuthering Waves, developed by Kuro Games, is a free-to-play open-world action RPG set on Solaris-3, a planet repeatedly devastated by a catastrophe known as the Lament. The Lament shattered the old civilisation and left behind Tacet Discords — strange, hostile beings that still roam the ruins. Humanity survived, rebuilt in scattered nations, and learned to live with a sky that cannot quite be trusted.",
+            "You play as the Rover, a wanderer who awakens from a long slumber with no memory of who they were. Strangers seem to know your name, old organisations seem to expect great things from you, and your small floating companion Abby is as confused as you are. That gap between who you were and who you are now drives the story forward."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "A closer look",
+          "paragraphs": [
+            "If there is one reason players stay, it is the fighting. Combat is fast and expressive: dodge at the last instant to slow time and open a counter window, parry an enemy's glowing attack to break its posture, and swap between your three Resonators so their Intro and Outro skills chain into one another. Switching is not a pause in the action — it is the action.",
+            "A typical team blends a main damage dealer, a sub-DPS who supports from the sidelines, and a healer or buffer who keeps everyone standing. But the game is forgiving about experimentation. Because so much power comes from timing rather than raw numbers, a team you enjoy playing will usually carry you further than a meta team you find boring."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and details",
+          "paragraphs": [
+            "The Echo system is Wuthering Waves' signature idea. Defeat enemies in the open world, clear Tacet Fields, or finish events, and you can absorb Echoes — equippable remnants of the creatures you fought. An Echo gives your Resonator stats, and its active skill might summon that creature or briefly transform your character into it for a powerful strike.",
+            "Each Resonator equips five Echoes within a cost limit, and matching sets grant Sonata effects that strengthen a particular element or playstyle. Early on, do not obsess over perfect substats. Get the right main stat and a sensible set bonus first; the fine-tuning can wait until your account and your roster have grown into themselves."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Exploration is built for momentum. Sprinting across open ground does not drain stamina, and a grappling hook, wall-running and gliding make cliffs feel like invitations rather than obstacles. New Resonators and weapons arrive through Convenes, the game's gacha banners, so it pays to save your Astrite for characters you genuinely want rather than spending on every new face.",
+            "Our advice: follow the main story, learn dodge timing early, build one team properly, and let yourself wander. Solaris-3 rewards curiosity. When you top up for a Resonator you love, check your UID and server carefully."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02UBubwb8xG7smD1wFbFYrtuDjcsASQuNTxPezQaviBzww6Zm71kPdq5JRV8JXpHr3l/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "top-up-or-monthly-guide",
+      "status": "held",
+      "publish_at": "2027-01-07T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/top-up-or-monthly-guide.html",
+      "category": "Game guides",
+      "spoiler_level": "none",
+      "title": "Top-Up or Monthly: Which Fits You?",
+      "description": "A simple Platinamo guide to choosing between a one-time top-up and a monthly subscription.",
+      "image_path": "assets/games/top-up-or-monthly-guide.png",
+      "image_sha256": "f9b975b3ffbc86333accd28c48188375dbc899e89ee07ad380a1ad1e77a394e5",
+      "image_alt": "Platinamo top-up versus monthly guide banner artwork",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "A one-time top-up suits a specific goal: a banner deadline, a pack, or a character you have already decided on. A monthly subscription suits steady players who log in daily and prefer smaller, regular value spread across the month.",
+            "Compare what each option actually includes for your game and region, check how often you really play, and set a budget you are comfortable with. The right choice is the one that matches your habits, not the loudest offer."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Message Platinamo with your game and goal, and the team will confirm the available options before you decide.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
     }
   ]
 }

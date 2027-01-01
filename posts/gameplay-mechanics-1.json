@@ -1,0 +1,46 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Gameplay & mechanics",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "valorant-know-your-role",
+      "status": "held",
+      "publish_at": "2027-01-01T11:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/valorant-know-your-role.html",
+      "category": "Gameplay & mechanics",
+      "spoiler_level": "none",
+      "title": "VALORANT: Know Your Role",
+      "description": "Duelist, Initiator, Controller or Sentinel — what each VALORANT role actually does for the team.",
+      "image_path": "assets/games/valorant-know-your-role.png",
+      "image_sha256": "45232d877d89ff36c453e579cae8ab5974666a62b9107dd9018943027dc80123",
+      "image_alt": "Platinamo VALORANT artwork: Know Your Role, Duelist Initiator Controller Sentinel",
+      "related_product_ids": [
+        "valorant"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Every VALORANT team needs balance. Duelists create space and take first contact, Initiators gather information and set up site hits, Controllers shape the map with smokes, and Sentinels lock down flanks and anchor sites. Picking a role that fits how you naturally play usually helps more than copying a highlight reel.",
+            "A good composition mixes these jobs instead of stacking one. If your team has no smokes or no flank watch, filling that gap often wins more rounds than adding another fragger. Communication matters in every role: call what you see, trade your teammates, and play the objective together."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Tell us in the comments which role you main and which agent you reach for first.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    }
+  ]
+}
