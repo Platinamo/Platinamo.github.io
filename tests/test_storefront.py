@@ -251,7 +251,7 @@ assert "Time not verified" in timed_page and "Instagram" in timed_page
 timed_rss = g.render(timed_live)[0]
 assert "Sun, 20 Dec 2026 12:45:29 +0000" in timed_rss
 assert 'urn:platinamo:post:'+entry["content_id"] in timed_rss
-for bad in ("2026-12-20", "2026-12-20T12:45:29", "2026-02-30T12:45:29Z", "2026-12-20T12:45:29+01:60", "2026-12-20T12:45:29+14:30", "2099-01-01T00:00:00Z", 5):
+for bad in ("2026-12-20", "2026-12-20T12:45:29.123Z", "2026-12-20T12:45:29", "2026-02-30T12:45:29Z", "2026-12-20T12:45:29+01:60", "2026-12-20T12:45:29+14:30", "2099-01-01T00:00:00Z", 5):
     try:
         g.validate([{**entry, "published_at":bad}], now)
         raise AssertionError(("invalid actual timestamp accepted", bad))
