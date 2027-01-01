@@ -6,7 +6,7 @@ Held/future items (publish_at after --now) are excluded from feed+sitemap.
 Usage: python3 tools/generate_feed.py [--now 2026-12-29T00:00:00Z] [--check]
 """
 import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 from urllib.parse import urlencode, urlsplit, parse_qsl
@@ -17,7 +17,7 @@ BASE = "https://platinamo.com/"
 CATEGORIES = {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
 SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
 POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
-OPTIONAL_FIELDS = {"video", "published_at", "website_published_at", "social_publications"}
+OPTIONAL_FIELDS = {"video", "published_at", "published_date", "website_published_at", "social_publications"}
 VIDEO_FIELDS = {"youtube_id", "title", "caption"}
 YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 
@@ -206,6 +206,14 @@ def public_social_key(platform, value):
     return platform, p.removeprefix("/s/") if platform == "telegram" else p
 
 def validate_publications(it, now):
+    original_date = it.get("published_date")
+    if original_date is not None:
+        if not isinstance(original_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", original_date):
+            raise ValueError("published_date requires an independently verified calendar date")
+        if date.fromisoformat(original_date) > now.date():
+            raise ValueError("published_date cannot be in the future")
+        if it.get("published_at") is not None:
+            raise ValueError("use either published_at or published_date, not both")
     for field in ("published_at", "website_published_at"):
         stamp = actual_time(it.get(field))
         if stamp is not None and stamp > now:
@@ -227,6 +235,24 @@ def validate_publications(it, now):
 
 def display_time(stamp):
     return stamp.strftime("%d %b %Y, %H:%M UTC")
+
+def publication_display(it, when):
+    """Return ISO and display date; preserve the legacy fallback only for legacy records."""
+    actual = actual_time(it.get("published_at"))
+    if actual:
+        return actual.isoformat(), display_time(actual)
+    if "published_at" in it or "published_date" in it:
+        original_date = it.get("published_date")
+        if original_date:
+            return original_date, date.fromisoformat(original_date).strftime("%d %b %Y")
+        return "", ""
+    return (when.isoformat(), when.strftime("%d %b %Y")) if when else ("", "")
+
+def rss_publication(it, when):
+    actual = actual_time(it.get("published_at"))
+    if not actual and "published_at" not in it and "published_date" not in it:
+        actual = when
+    return f"<pubDate>{format_datetime(actual)}</pubDate>" if actual else ""
 
 def render_publications(it):
     lines = []
@@ -302,7 +328,7 @@ def render(live):
             f"<link>{escape(it['url'])}</link>"
             f"<guid isPermaLink=\"false\">urn:platinamo:post:{escape(it['content_id'])}</guid>"
             f"<description>{escape(it['description'])}</description>"
-            f"<pubDate>{format_datetime(actual_time(it.get('published_at')) or when)}</pubDate>"
+            f"{rss_publication(it, when)}"
             f"<enclosure url=\"{escape(img_url)}\" length=\"{f.stat().st_size}\" type=\"{mime}\"/>"
             f"<media:content url=\"{escape(img_url)}\" medium=\"image\" type=\"{mime}\"/>"
             "</item>")
@@ -347,12 +373,11 @@ def render_updates(live, selected_game=None, all_live=None):
         img = html.escape("/" + it["image_path"], quote=True)
         alt = html.escape(it["image_alt"], quote=True)
         tag = html.escape(it["category"])
-        actual = actual_time(it.get("published_at"))
-        shown = actual or when
-        day = display_time(actual) if actual else when.strftime("%d %b %Y")
+        iso_date, day = publication_display(it, when)
+        date_markup = f'<time datetime="{iso_date}">{day}</time>' if iso_date else ""
         spoiler = SPOILER_LABELS[it["spoiler_level"]]
         badge = f'<span class="blog-spoiler">{html.escape(spoiler)}</span>' if spoiler else ""
-        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{shown.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
+        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}{date_markup}<h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
         groups.setdefault(it["category"], []).append(card)
     links = "".join(f'<a href="#journal-{category_slug(cat)}">{html.escape(cat)}</a>' for cat in groups)
     navigation = f'<nav class="blog-selector" aria-label="Blog categories"><details><summary><span><small>Explore by category</small> <strong>All topics</strong></span><span class="selector-chevron" aria-hidden="true">⌄</span></summary><div class="selector-panel"><div class="selector-links">{links}</div></div></details></nav>' if groups else ""
@@ -426,15 +451,15 @@ def render_post(it, when=None):
             product = products[product_id]
             links.append(f'<a href="/catalog.html?{urlencode({"q": product_id})}"><img src="/{html.escape(product["image"], quote=True)}" width="56" height="56" alt=""><span><strong>{html.escape(product["name"])}</strong><small>Explore product and confirm available options</small></span><span class="blog-arrow" aria-hidden="true">↗</span></a>')
         related = '<section class="blog-related" aria-label="Related products"><h2>Related products</h2>' + "".join(links) + '</section>' 
-    actual = actual_time(it.get("published_at"))
-    shown = actual or when
-    day = display_time(actual) if actual else when.strftime("%d %b %Y") if when else ""
-    date = f'<time itemprop="datePublished" datetime="{shown.isoformat()}">{day}</time>' if shown else ""
+    iso_date, day = publication_display(it, when)
+    date = f'<time itemprop="datePublished" datetime="{iso_date}">{day}</time>' if iso_date else ""
+    # Open Graph article:published_time requires an actual datetime, not a date-only value.
+    publication_meta = f'<meta property="article:published_time" content="{iso_date}">' if "T" in iso_date else ""
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
     spoiler = SPOILER_LABELS[it["spoiler_level"]]
     warning = f'<aside class="blog-spoiler-warning" aria-label="Spoiler warning">{html.escape(spoiler)}: this article discusses story details. Continue only if you are caught up.</aside>' if spoiler else ""
     video, video_csp, video_head = render_video(it)
-    values = {"VIDEO": video, "VIDEO_CSP": video_csp, "VIDEO_HEAD": video_head, "SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": shown.isoformat() if shown else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
+    values = {"VIDEO": video, "VIDEO_CSP": video_csp, "VIDEO_HEAD": video_head, "SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "PUBLICATION_META": publication_meta, "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():

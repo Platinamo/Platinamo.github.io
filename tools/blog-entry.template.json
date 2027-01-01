@@ -3,6 +3,7 @@
   "status": "held",
   "publish_at": "2099-01-01T00:00:00Z",
   "published_at": null,
+  "published_date": null,
   "website_published_at": null,
   "social_publications": [],
   "url": "https://platinamo.com/posts/replace-with-unique-slug.html",
