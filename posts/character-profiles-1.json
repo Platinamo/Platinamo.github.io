@@ -1,0 +1,285 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Character profiles",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "ellen-astra-yao",
+      "status": "published",
+      "publish_at": "2026-12-17T13:34:20Z",
+      "published_at": "2026-12-17T13:34:20Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02PD3hrmWAZhL3aRihvKt9SCMXqfFDs4T8VWEK39Yd6SDNohGr5Nu7KxRHuJ6kdvR3l/",
+          "published_at": "2026-12-17T13:34:20Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/ellen-astra-yao.html",
+      "category": "Character profiles",
+      "spoiler_level": "none",
+      "title": "Ellen & Astra Yao Spotlight",
+      "description": "A shark maid who would rather finish early, and a singer who turns a fight into a performance — which one has your heart?",
+      "image_path": "assets/games/ellen-astra-yao.jpg",
+      "image_sha256": "d658ef7f006cea8e6ad386d29e43a437b578be2a35ac35c4179fe8fc86dcf89f",
+      "image_alt": "Ellen & Astra Yao Spotlight — Platinamo banner",
+      "related_product_ids": [
+        "honkai-star-rail",
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "The collab moment",
+          "paragraphs": [
+            "Some characters win you over with spectacle. Others do it with one tired expression that says, quite clearly, that they would rather be anywhere else. Ellen and Astra Yao sit at opposite ends of that scale, which makes putting them side by side so much fun. One is all sharp edges and reluctant duty; the other walks in like the lights were already waiting for her.",
+            "That contrast is why the choice is rarely just about numbers: the agent who takes over the field, or the one who makes everybody around her better?"
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Why players care",
+          "paragraphs": [
+            "Ellen Joe is an Ice Attack agent from Victoria Housekeeping Co., and yes, the shark tail and maid outfit are doing a lot of the first-impression work. Stay with her a little longer, though, and the appeal becomes her attitude. She is efficient, blunt and famously not interested in overtime. Work gets done, properly and quickly, so she can stop working. Honestly, many of us respect the principle.",
+            "In combat she is built around movement and those oversized scissors. Her Roaming state lets her glide around enemies, charge up, and build Flash Freeze charges. Spend those charges and her basic attacks turn into heavy Ice slashes, with the later hits carrying much of the payoff. It feels less like standing still and trading blows, and more like circling prey until the exact moment to bite."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and team notes",
+          "paragraphs": [
+            "Astra Yao comes from the opposite world. A celebrated singer in New Eridu, associated with Stars of Lyra, she brings stage presence into a Hollow without ever seeming out of place. Where Ellen wants the job finished, Astra seems to enjoy the moment itself — the song, the attention, and the small drama of making an entrance.",
+            "Her gameplay matches that personality beautifully. As an Ether Support, she can enter her singing state, Idyllic Cadenza, and stay present while you switch to other agents. From there she strengthens the squad, helps open up Quick Assist opportunities, and can contribute healing and extra Chain Attack moments. She does not need to hog the field to change a fight; she changes the rhythm of the whole team."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Pick Ellen if you love being in control of the damage yourself: dashing, charging, freezing the moment, then cutting through it. Pick Astra if you enjoy building a team around a favourite damage dealer and watching that character suddenly perform at a higher level. Neither answer is wrong, and plenty of players will quietly want both for very different reasons.",
+            "Tell us where you stand. Are you team Ellen, team Astra, or are you saving and hoping the gacha gods are kind? If you are preparing a pull and want help topping up, message Platinamo with the game and pack you have in mind, and our team will confirm the details with you before anything is paid."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The broader picture",
+          "paragraphs": [
+            "Collaboration banners are also a good moment to audit your account: which teams are finished, which are one piece away, and where your saved currency does the most work. That broader planning, not only the headline character, is what this journal article is for.",
+            "This journal version is intentionally broader than the original social caption: it adds context, planning checks and community notes so the article stays useful after the post leaves the feed. Confirm current in-game details in official notices, then message Platinamo on WhatsApp or Messenger if you want help choosing a top-up or subscription for your account."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02PD3hrmWAZhL3aRihvKt9SCMXqfFDs4T8VWEK39Yd6SDNohGr5Nu7KxRHuJ6kdvR3l/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "ellen-spotlight",
+      "status": "published",
+      "publish_at": "2026-12-17T13:15:04Z",
+      "published_at": "2026-12-17T13:15:04Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02nfazqbzUC5ShQ2rcvGo4EKNesjAkCD12aZDFTjM7tYCNSSfrjz4C3JvfJ6ePJQAbl/",
+          "published_at": "2026-12-17T13:15:04Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/ellen-spotlight.html",
+      "category": "Character profiles",
+      "spoiler_level": "none",
+      "title": "Ellen Spotlight",
+      "description": "Shark maid energy, giant scissors, no interest in overtime — Ellen deserves a closer look.",
+      "image_path": "assets/games/ellen-spotlight.jpg",
+      "image_sha256": "de8385d1967cd2e310791562d34705c69af844864c804489b3108435a32d90aa",
+      "image_alt": "Ellen Spotlight — Platinamo banner",
+      "related_product_ids": [
+        "honkai-star-rail"
+      ],
+      "sections": [
+        {
+          "heading": "Meet Ellen",
+          "paragraphs": [
+            "Let us be honest about how most of us met Ellen. We saw the maid outfit, the shark tail, the enormous scissors, and the expression of someone who has already decided this conversation is taking too long. It is an unforgettable design, and Zenless Zone Zero knew exactly what it was doing. Ellen looks cute, dangerous and mildly annoyed all at once.",
+            "But a design alone does not keep a character loved. Ellen stays memorable because everything about her points in the same direction. She works for Victoria Housekeeping Co., an agency whose staff handle far more than ordinary housework, and she approaches every job with the same philosophy: do it efficiently, do it properly, and finish on time."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "What makes her stand out",
+          "paragraphs": [
+            "Ellen is not the cheerful, eager hero type. She can seem lazy at first glance, but that is not quite right. She values her time and protects it. If a task can be done well without unnecessary drama, that is how she will do it. In a cast full of big personalities, her dry, tired honesty feels refreshingly human.",
+            "There is also a nice contrast between her everyday life and her work. She is a student as well as a Victoria Housekeeping agent, balancing classes, friends and assignments that can turn dangerous. That double life makes her feel grounded. She is not only a fighter; she is a young person trying to keep her schedule from eating her alive. Relatable, honestly."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and team notes",
+          "paragraphs": [
+            "On the field, Ellen is an S-Rank Ice Attack agent, and her kit rewards players who like to keep moving. Her dash can put her into a Roaming state, letting her circle enemies rather than standing in front of them. A charged scissors strike from that movement builds Flash Freeze charges, which then power up her basic attacks into stronger Ice slashes.",
+            "The rhythm is satisfying once it clicks: glide in, charge up, spend the charges on a sequence of cuts, and use her tail-based Special Attacks when the opening is right. Her EX Special Attack, Tail Swipe, can flow into Sharknami, a flurry that feels exactly as dramatic as the name promises. She is not a character you park in one spot; she hunts."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Ellen suits players who enjoy an active main damage dealer and do not mind learning a rotation. If you like dodging through danger, repositioning constantly and being rewarded for timing, she will feel great. If you prefer a character who does most of the work from off-field while you relax, she may ask for more attention than you want to give.",
+            "And of course, there is the simplest reason of all: you like her. Favourite characters keep us playing long after a tier list has moved on. If Ellen is the one you keep coming back to, tell us what won you over — the design, the gameplay, or that no-overtime attitude. If you need a top-up for your pull, message Platinamo and we will confirm the details with you first."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The broader picture",
+          "paragraphs": [
+            "Spotlights work best when they go beyond rarity and element: how a character feels to play, which teams welcome her, and what investment she needs before she shines. Use the in-game trial and official notices to confirm current details for your account.",
+            "This journal version is intentionally broader than the original social caption: it adds context, planning checks and community notes so the article stays useful after the post leaves the feed. Confirm current in-game details in official notices, then message Platinamo on WhatsApp or Messenger if you want help choosing a top-up or subscription for your account."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02nfazqbzUC5ShQ2rcvGo4EKNesjAkCD12aZDFTjM7tYCNSSfrjz4C3JvfJ6ePJQAbl/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "anastasya-arrives",
+      "status": "published",
+      "publish_at": "2026-12-24T09:50:18Z",
+      "published_at": "2026-12-24T09:50:18Z",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid032i5Mo6odyHUzr1PcrmBQnN7Zq2Pi2oQ6Bovs8Xz7pknEJpZEw4EodVGo7aWUQxtSl/",
+          "published_at": "2026-12-24T09:50:18Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/anastasya-arrives.html",
+      "category": "Character profiles",
+      "spoiler_level": "none",
+      "title": "Anastasya Arrives: A New Presence Steps Into the Light",
+      "description": "Some arrivals are announced with trumpets. Anastasya's feels like a door opening in a quiet house. Here is why players are paying attention.",
+      "image_path": "assets/games/anastasya-arrives.jpg",
+      "image_sha256": "4a80a00b16281915df0872b7c6bc59ae8bbb27547105e733ba835b83c13e1741",
+      "image_alt": "Anastasya Arrives: A New Presence Steps Into the Light — Platinamo banner",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "A new presence",
+          "paragraphs": [
+            "Every roster has characters who demand attention and characters who simply hold it. Anastasya belongs to the second kind. There is a composure to her design, the sense of someone who has already decided how this conversation ends and is politely letting everyone else catch up. She does not need to raise her voice, and somehow that makes her harder to ignore.",
+            "That restraint is exactly what makes a character preview exciting. The details you notice second, a glance held a moment too long, a smile that does not quite reach the eyes, are usually the ones the story is built on. Anastasya looks like she is carrying a history, and the game knows we want to know what it is."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Why players are watching",
+          "paragraphs": [
+            "New characters are never just new units. They are new questions. Where has Anastasya been while the rest of the cast was fighting their battles? Who does she answer to, and what does she want badly enough to step into the open now? The best arrivals rearrange what you thought you knew, and hers has that energy.",
+            "Watch how other characters react to her. In good ensemble writing, a newcomer's true introduction is written on everyone else's faces: who relaxes, who stiffens, who suddenly finds somewhere else to be. Those small reactions will tell you more about Anastasya than any trailer voiceover."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Gameplay and team notes",
+          "paragraphs": [
+            "Before you pull, think about the job you need done. Every strong team balances damage, support and survival, and a new character earns her place by making the whole group better, not just by posting big numbers alone. Check her kit in-game, read what her skills actually do, and picture her beside the characters you already love using.",
+            "If she fills a gap in your roster, she is an easy decision. If she overlaps with someone you have already built, the decision is about joy instead of logic, and that is fine too. Gacha is a hobby, not an exam. Pulling for a character whose animations make you smile is a perfectly good reason."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Platinamo notes",
+          "paragraphs": [
+            "Set your budget before the banner opens, not while the summoning animation is playing. Decide how far you are willing to go, keep enough aside for the characters you know are coming, and remember that banners return. The fear of missing out is loudest on day one and quietest a week later.",
+            "When you are ready, Platinamo is here to help with your top-up, and our community will happily share pull results, build ideas and team suggestions. Anastasya has arrived. Whether she joins your roster today or on her next appearance, she has already made an entrance."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The broader picture",
+          "paragraphs": [
+            "Arrival posts are kept spoiler-free at Platinamo so players at different story points can read safely. Character appeal, team fit and pull planning can all be discussed without revealing plot.",
+            "This journal version is intentionally broader than the original social caption: it adds context, planning checks and community notes so the article stays useful after the post leaves the feed. Confirm current in-game details in official notices, then message Platinamo on WhatsApp or Messenger if you want help choosing a top-up or subscription for your account."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid032i5Mo6odyHUzr1PcrmBQnN7Zq2Pi2oQ6Bovs8Xz7pknEJpZEw4EodVGo7aWUQxtSl/"
+        }
+      ],
+      "video": null
+    },
+    {
+      "content_id": "wuthering-waves-anna",
+      "status": "held",
+      "publish_at": "2027-01-02T14:00:00Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [],
+      "url": "https://platinamo.com/posts/wuthering-waves-anna.html",
+      "category": "Character profiles",
+      "spoiler_level": "none",
+      "title": "Anna Arrives in Wuthering Waves",
+      "description": "Wuthering Waves Anna spotlight from Platinamo — check your Astrite plan before you pull.",
+      "image_path": "assets/games/wuthering-waves-anna.png",
+      "image_sha256": "259b550424c2c8d81673d86abfb0a2990a22dee0e7de8c02c2ad3cf8e005883d",
+      "image_alt": "Platinamo Wuthering Waves Anna banner artwork with Platinamo logo",
+      "related_product_ids": [
+        "wuthering-waves"
+      ],
+      "sections": [
+        {
+          "heading": "What this post covers",
+          "paragraphs": [
+            "Anna takes the spotlight in this Wuthering Waves post from Platinamo. New Resonators always tempt an instant pull, so first look at your current roster, the teams you actually play, and how much Astrite you have saved.",
+            "Confirm the live banner details in the official in-game notices before spending. If Anna fits your teams and your budget, a planned top-up keeps the decision in your control; if not, saving for a later banner is also a valid strategy."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Roster and resource check",
+          "paragraphs": [
+            "Before pulling, list your main teams, your saved Astrite, and the Resonators you already use every day. A new character is most valuable when she fills a real gap or enables a team you genuinely want to play, not only when the banner looks exciting.",
+            "Check weapon options you already own as well. A character plus a suitable weapon you have is often better value than chasing everything at once."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Playing the long game",
+          "paragraphs": [
+            "Wuthering Waves rewards steady players: daily activities, events and exploration add up. If Anna is not essential today, saving keeps your options open for a future banner that fits your account better. If she is essential, plan the pull and enjoy it without second-guessing.",
+            "Tell the community how your pulls went and which teams you are building."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you decide",
+          "paragraphs": [
+            "Tell us whether Anna joins your roster or whether you are holding your Astrite.",
+            "Check the current in-game notices and your own account first, then message Platinamo on WhatsApp or Messenger with the game and product you have in mind. The team confirms the available method, region and amount before you pay, so there are no surprises. Platinamo has served players since 2017 as your trusted virtual companion."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [],
+      "video": null
+    }
+  ]
+}
