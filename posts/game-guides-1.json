@@ -46,6 +46,79 @@
         }
       ],
       "spoiler_level": "none"
+    },
+    {
+      "content_id": "uid-vs-login-guide",
+      "status": "published",
+      "publish_at": "2026-12-24T09:20:26Z",
+      "url": "https://platinamo.com/posts/uid-vs-login-guide.html",
+      "category": "Game guides",
+      "spoiler_level": "none",
+      "title": "UID or Login Top-Up? Share One, Guard the Other",
+      "description": "A practical guide to choosing a permitted UID-based top-up, checking your player ID and protecting your login details.",
+      "image_path": "assets/games/uid-vs-login-guide.jpg",
+      "image_sha256": "64db3b2baf2e35f9170ae0f6caed8db2de914bafe730b48283b661d355e413cd",
+      "image_alt": "Platinamo guide artwork explaining UID top-ups versus login purchases",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "The short answer",
+          "paragraphs": [
+            "If a game supports a publisher-approved UID payment route, the provider uses your player ID and, where required, the server or region to identify the account. You do not need to hand anyone your password or one-time verification codes.",
+            "A login-based purchase involves access to the account itself. That carries a very different level of risk. If a game or publisher does not authorize that kind of access, choose a permitted alternative or skip the purchase."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you provide a player ID",
+          "paragraphs": [
+            "Copy your player ID from the game, confirm the correct server or region and check the selected product before paying. The details required vary by game. Keep your receipt until the currency or item has arrived; contact support if anything differs from the confirmation instead of placing a duplicate order."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Protect your account",
+          "paragraphs": [
+            "Check the publisher's payment and account-sharing rules first. For Genshin Impact, HoYoverse explicitly warns against giving account credentials, verification codes or account access to third parties, and its terms restrict unapproved payment channels. Use an approved route and never share these credentials.",
+            "If you think your account has been exposed, use official account-security and recovery controls immediately. Review linked devices or sessions where supported, update the password and contact official game support."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you order",
+          "paragraphs": [
+            "Contact Platinamo with the game, region and product you want to ask which payment methods are available. Confirm that the method is permitted by the relevant publisher before proceeding and check the product, amount and account details. Keep account security your first priority."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook guide",
+          "url": "https://facebook.com/100051533292927/posts/pfbid024y25p5zUgNR8tkw34sNrUDzg7ZA9aPhx9LQ68ZKwcfgCvygSXvaB6oRhC5wMRgb8l/"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact account security information",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/28606"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact terms",
+          "url": "https://genshin.hoyoverse.com/en/company/terms"
+        }
+      ],
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid024y25p5zUgNR8tkw34sNrUDzg7ZA9aPhx9LQ68ZKwcfgCvygSXvaB6oRhC5wMRgb8l/",
+          "published_at": null
+        }
+      ],
+      "video": null,
+      "published_date": "2026-12-27"
     }
   ]
 }
