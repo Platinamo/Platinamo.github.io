@@ -74,7 +74,7 @@ try:
             page.screenshot(path=str(output/f'QA-fixture-many-articles-{width}.png'),full_page=True)
             # No network to any YouTube origin before explicit activation; intercept the synthetic player.
             external=[]
-            target='https://www.youtube-nocookie.com/embed/QAfixture01'
+            target='https://www.youtube-nocookie.com/embed/QAfixture01?autoplay=1&playsinline=1'
             page.on('request',lambda request:external.append(request.url) if not request.url.startswith(base+'/') else None)
             def intercept(route):
                 if route.request.url.startswith(base+'/'):
@@ -89,7 +89,7 @@ try:
             assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
             fallback=page.get_by_role('link',name='Watch on YouTube')
             assert fallback.get_attribute('href')=='https://www.youtube.com/watch?v=QAfixture01'
-            button=page.get_by_role('button',name='Load YouTube player')
+            button=page.get_by_role('button',name='Play video on YouTube')
             button.scroll_into_view_if_needed()
             page.screenshot(path=str(output/f'QA-video-before-{width}.png'),full_page=True)
             button.focus()
@@ -100,6 +100,7 @@ try:
                 player.scroll_into_view_if_needed()
             page.wait_for_load_state('networkidle')
             assert player.get_attribute('src')==target
+            assert 'autoplay' in player.get_attribute('allow').split('; ')
             assert player.get_attribute('title')=='Synthetic QA video title'
             assert external==[target], (width,external)
             assert page.locator('body').evaluate('(el)=>el.scrollWidth <= innerWidth+1')
