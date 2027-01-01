@@ -128,7 +128,7 @@ def parse_dt(s):
 
 
 # Actual publication metadata is distinct from the legacy release gate.
-ACTUAL_TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)\Z")
+ACTUAL_TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)\Z")
 SOCIAL_PLATFORMS = {
     "facebook": ("Facebook", {"facebook.com", "www.facebook.com", "m.facebook.com", "fb.com"}),
     "instagram": ("Instagram", {"instagram.com", "www.instagram.com"}),
