@@ -8,7 +8,7 @@ const STR={err:{en:'Catalog could not be loaded. Please contact us on WhatsApp o
 function tr(value){return bn?value.bn:value.en;}
 function safeImage(p){return typeof p==='string'&&(/^assets\/product-art\/[a-z0-9-]+\.webp$/.test(p))?p:'';}
 function validCatalog(data){
-  if(!Array.isArray(data)||data.length<1||data.length>50)throw new Error('catalog');
+  if(!Array.isArray(data)||data.length<1||data.length>200)throw new Error('catalog');
   const seen=new Set();
   return data.map(c=>{
     if(!c||typeof c!=='object')throw new Error('catalog');

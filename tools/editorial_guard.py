@@ -15,6 +15,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import generate_feed as g
 import blog_sources as bs
+import catalog_guard as cg
+from catalog_data import CATALOG, SOURCES, ART as CATALOG_ART
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST = bs.LEGACY
@@ -76,6 +78,11 @@ def verify(base, head, branch, output, now=None):
     now = now or datetime.now(timezone.utc)
     changed = changed_paths(base, head)
     editorial = branch.startswith(EDITORIAL_PREFIXES) or any(p.startswith("posts/") and p.endswith(".json") for p in changed)
+    catalog_change = branch.startswith("catalog/") or any(p in {CATALOG, SOURCES} or CATALOG_ART.fullmatch(p) for p in changed)
+    if catalog_change:
+        if editorial:
+            return ["catalog and blog changes must use separate PRs"]
+        return cg.verify(base, head, changed, blob)
     if not editorial:
         print("Not an editorial PR; regular developer review applies.")
         return []

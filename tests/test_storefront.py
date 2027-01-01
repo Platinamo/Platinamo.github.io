@@ -9,24 +9,10 @@ sys.path.insert(0, str(B/'tools')); from blog_sources import load_posts
 man = load_posts(B)
 
 # Catalog schema + approved art only
-expected = ["Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Solo Leveling","VALORANT","Love and Deepspace","Netflix","Spotify","YouTube","Crunchyroll","Discord","Duet Night Abyss","Honkai Impact","Steam","Clash of Clans","Clash Royale","Arknights","Call of Duty: Mobile","Neverness to Everness","Arknights: Endfield","Silver Palace"]
-assert len(cat) == 23 and len({c['id'] for c in cat}) == 23
-assert [c['name'] for c in cat] == expected
-assert sum(c['group']=='games' for c in cat)==17
-assert sum(c['group']=='subscriptions' for c in cat)==6
-assert sum(c['status']=='enquiry' for c in cat)==15
-for c in cat:
-    for k in ('id','name','method','tagline','method_bn','tagline_bn','status','group','image'):
-        assert isinstance(c[k], str) and c[k], (c, k)
-    assert c['status'] in ('available','new','enquiry')
-    assert re.fullmatch(r'assets/product-art/[a-z0-9-]+\.webp', c['image'])
-    f = B/c['image']
-    assert f.is_file() and f.stat().st_size < 200_000
-    if f.suffix == '.svg':
-        raw=f.read_text()
-        ET.fromstring(raw)
-        assert '<script' not in raw and 'href=' not in raw and 'foreignObject' not in raw
-assert any(c['id']=='silver-palace' and 'Login' in c['method'] for c in cat)
+from catalog_data import load as load_catalog, render_page
+assert cat == load_catalog(B)
+expected = [c['name'] for c in cat]
+assert render_page(html, cat) == html
 assert 'price' not in json.dumps(cat).lower()
 
 # Copy: no weak/unsupported claims
@@ -133,7 +119,7 @@ assert 'mhaephor' not in docs.lower()
 assert '23 canonical categories' in docs and 'no automated social ingestion' in docs.lower()
 assert 'Platinamo_Genshin_Adventure.jpg' in feed and 'assets/games/Genshin_Impact.jpg' not in feed
 sources=json.loads((B/'product-art-sources.json').read_text())
-assert len(sources)==23
+assert len(sources)==len(cat)
 for c in cat:
     src=sources[c['id']]; assert src['asset']==c['image'] and src['publisher'] and src['listing'].startswith('https://')
     assert hashlib.sha256((B/c['image']).read_bytes()).hexdigest()==src['sha256']

@@ -2,6 +2,11 @@ name: Blog review checks
 on:
   pull_request:
     paths:
+      - 'catalog-v3.json'
+      - 'product-art-sources.json'
+      - 'assets/product-art/**'
+      - 'catalog.html'
+      - 'assets/storefront-v4.js'
       - 'posts/**'
       - 'tools/**'
       - 'assets/blog-*.css'
@@ -26,6 +31,8 @@ jobs:
           python-version: '3.12'
       - name: Validate generated content, security and catalog
         run: |
+          python tools/catalog_data.py
+          python tests/test_catalog_data.py
           python tools/generate_feed.py --check
           python tests/test_storefront.py
           python tests/test_blog_sources.py
@@ -36,7 +43,9 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium --only-shell
       - name: Check mobile and desktop layout
-        run: python tests/blog_browser_test.py
+        run: |
+          python tests/blog_browser_test.py
+          python tests/catalog_browser_test.py
       - name: Save review screenshots
         if: always()
         uses: actions/upload-artifact@v4
