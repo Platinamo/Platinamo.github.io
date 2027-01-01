@@ -202,7 +202,7 @@ video_fixture['video']={'youtube_id':'QAfixture01','title':'Synthetic QA video t
 video_fixture['references'].append({'label':'Synthetic QA YouTube source','url':'https://www.youtube.com/watch?v=QAfixture01'})
 assert g.complete_post_fields(video_fixture) and g.validate([video_fixture],now)
 video_page=g.render_post(video_fixture,now)
-assert 'data-youtube-id="QAfixture01"' in video_page and 'Load YouTube player' in video_page
+assert 'data-youtube-id="QAfixture01"' in video_page and 'Play video on YouTube' in video_page
 assert 'frame-src https://www.youtube-nocookie.com;' in video_page and "script-src 'self';" in video_page
 assert '<iframe' not in video_page and 'assets/blog-video-v1.js' in video_page and 'assets/blog-video-v1.css' in video_page
 assert 'https://www.youtube.com/watch?v=QAfixture01' in video_page and 'https://www.youtube-nocookie.com/embed/' not in video_page
@@ -222,8 +222,9 @@ try:
     g.validate([wrong],now);raise AssertionError('held video accepted')
 except ValueError: pass
 embed_js=(B/'assets/blog-video-v1.js').read_text()
-for forbidden in ('innerHTML','document.write','autoplay','fetch(','youtube.com/embed','i.ytimg.com'):
+for forbidden in ('innerHTML','document.write','fetch(','youtube.com/embed','i.ytimg.com'):
     assert forbidden not in embed_js
 assert "document.createElement('iframe')" in embed_js and "youtube-nocookie.com/embed/" in embed_js
+assert "?autoplay=1&playsinline=1" in embed_js and "'autoplay; fullscreen; picture-in-picture'" in embed_js
 assert 'innerHTML' not in (B/'assets/blog-v2.js').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
