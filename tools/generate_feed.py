@@ -273,7 +273,7 @@ def render_video(it):
         '<div class="blog-video-stage">'
         f'<div class="blog-video-placeholder"><strong>{title}</strong>'
         '<p>Load the video only when you choose. YouTube may receive your device and connection information.</p>'
-        '<button type="button" class="blog-video-load" hidden>Load YouTube player</button></div>'
+        '<button type="button" class="blog-video-load" hidden>Play video on YouTube</button></div>'
         '</div>'
         f'<figcaption>{caption} <a href="{watch_url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Watch on YouTube ↗</a></figcaption>'
         '</figure></section>'
