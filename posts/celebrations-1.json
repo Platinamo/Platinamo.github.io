@@ -18,6 +18,67 @@
       "related_product_ids": [],
       "sections": [],
       "references": []
+    },
+    {
+      "content_id": "christmas-platinamo",
+      "status": "published",
+      "publish_at": "2026-12-25T04:01:45Z",
+      "published_at": null,
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02JmrhMV6vFkg1aDVe31hwUZ8hEc3raokb7YJcUVqhmhnaggLNh5jNw3ttEHJpHgiNl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/christmas-platinamo.html",
+      "category": "Celebrations",
+      "spoiler_level": "none",
+      "title": "Christmas at Platinamo: A Festive Season for Gamers",
+      "description": "A Christmas greeting from our gaming community: shared adventures, thoughtful gifts, and a little gratitude at the end of the year.",
+      "image_path": "assets/games/christmas-platinamo.jpg",
+      "image_sha256": "03c5a1dcd534e2038d376a108ebbf2c6db860626e0ea23eb431291ba882df121",
+      "image_alt": "Platinamo Christmas greeting with festive lights, snow, and a character in a winter outfit",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "A festive greeting",
+          "paragraphs": [
+            "Christmas is a chance to take a breath, enjoy the company of friends and family, and revisit the games that made the year memorable. From the Platinamo team, thank you for sharing another year of adventures, favourite characters and unexpected victories with us."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Enjoy the season at your own pace",
+          "paragraphs": [
+            "Festive game events can be fun, but a countdown is not a reason to spend beyond your plans. Check the current event details in the game itself, decide what you want to save for and enjoy the season without feeling that you need to collect every limited item."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Share a thoughtful gift",
+          "paragraphs": [
+            "If you are considering a gaming gift for a friend, choose something they actually want and use the game's approved gifting or payment options. Never ask for their password or verification code. Check account and region requirements before purchasing anything."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Thank you for being here",
+          "paragraphs": [
+            "Whether the holidays mean a lively gathering or a quiet evening in your favourite game world, we hope you find warmth and good company. Thank you for being part of the Platinamo community. Merry Christmas and happy gaming."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02JmrhMV6vFkg1aDVe31hwUZ8hEc3raokb7YJcUVqhmhnaggLNh5jNw3ttEHJpHgiNl/"
+        }
+      ],
+      "video": null,
+      "published_date": "2026-12-25"
     }
   ]
 }
