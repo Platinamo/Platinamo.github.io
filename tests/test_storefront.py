@@ -202,7 +202,7 @@ video_fixture['video']={'youtube_id':'QAfixture01','title':'Synthetic QA video t
 video_fixture['references'].append({'label':'Synthetic QA YouTube source','url':'https://www.youtube.com/watch?v=QAfixture01'})
 assert g.complete_post_fields(video_fixture) and g.validate([video_fixture],now)
 video_page=g.render_post(video_fixture,now)
-assert 'data-youtube-id="QAfixture01"' in video_page and 'Load YouTube player' in video_page
+assert 'data-youtube-id="QAfixture01"' in video_page and 'Play video on YouTube' in video_page
 assert 'frame-src https://www.youtube-nocookie.com;' in video_page and "script-src 'self';" in video_page
 assert '<iframe' not in video_page and 'assets/blog-video-v1.js' in video_page and 'assets/blog-video-v1.css' in video_page
 assert 'https://www.youtube.com/watch?v=QAfixture01' in video_page and 'https://www.youtube-nocookie.com/embed/' not in video_page
@@ -222,8 +222,50 @@ try:
     g.validate([wrong],now);raise AssertionError('held video accepted')
 except ValueError: pass
 embed_js=(B/'assets/blog-video-v1.js').read_text()
-for forbidden in ('innerHTML','document.write','autoplay','fetch(','youtube.com/embed','i.ytimg.com'):
+for forbidden in ('innerHTML','document.write','fetch(','youtube.com/embed','i.ytimg.com'):
     assert forbidden not in embed_js
 assert "document.createElement('iframe')" in embed_js and "youtube-nocookie.com/embed/" in embed_js
+assert "?autoplay=1&playsinline=1" in embed_js and "'autoplay; fullscreen; picture-in-picture'" in embed_js
 assert 'innerHTML' not in (B/'assets/blog-v2.js').read_text()
 print('OK', len(cat), 'categories,', len(items), 'feed item(s), held:', held['content_id'], 'logo', logo.stat().st_size)
+
+
+# Actual timestamps are optional; no changes to existing date-only output.
+legacy_live = g.validate([entry], now)
+blank = {**entry, "published_at": None, "website_published_at": None, "social_publications": []}
+blank_live = g.validate([blank], now)
+assert g.render(legacy_live) == g.render(blank_live)
+assert g.render_updates(legacy_live) == g.render_updates(blank_live)
+assert g.render_post(entry, now) == g.render_post(blank, now)
+timed = {**entry, "published_at": "2026-12-20T18:45:29+06:00", "website_published_at": "2026-12-21T03:05:00Z", "social_publications": [
+    {"platform":"instagram","url":"https://www.instagram.com/p/QAfixture1/","published_at":"2026-12-20T18:45:29+06:00"},
+    {"platform":"facebook","url":"https://www.facebook.com/example/posts/QAfixture2","published_at":None}
+]}
+timed_live = g.validate([timed], now)
+assert timed_live[0][0] == legacy_live[0][0]
+assert "20 Dec 2026, 12:45 UTC" in g.render_updates(timed_live)
+timed_page = g.render_post(timed, timed_live[0][0])
+assert 'datetime="2026-12-20T12:45:29+00:00"' in timed_page
+assert "Publication history" in timed_page and "21 Dec 2026, 03:05 UTC" in timed_page
+assert "Time not verified" in timed_page and "Instagram" in timed_page
+timed_rss = g.render(timed_live)[0]
+assert "Sun, 20 Dec 2026 12:45:29 +0000" in timed_rss
+assert 'urn:platinamo:post:'+entry["content_id"] in timed_rss
+for bad in ("2026-12-20", "2026-12-20T12:45:29.123Z", "2026-12-20T12:45:29", "2026-02-30T12:45:29Z", "2026-12-20T12:45:29+01:60", "2026-12-20T12:45:29+14:30", "2099-01-01T00:00:00Z", 5):
+    try:
+        g.validate([{**entry, "published_at":bad}], now)
+        raise AssertionError(("invalid actual timestamp accepted", bad))
+    except ValueError: pass
+for rows in (
+    [timed["social_publications"][0], {**timed["social_publications"][0], "url":"https://instagram.com/p/QAfixture1"}],
+    [{"platform":"facebook","url":"https://www.instagram.com/p/QAfixture1","published_at":None}],
+    [{"platform":"instagram","url":"https://www.instagram.com/p/QAfixture1?token=secret","published_at":None}],
+    [{"platform":"instagram","url":"https://user:pass@www.instagram.com/p/QAfixture1","published_at":None}],
+    [{"platform":"instagram","url":"https://www.instagram.com/example","published_at":None}],
+    [{"platform":"x","url":"https://x.com/example/status/123","published_at":"2099-01-01T00:00:00Z"}],
+):
+    try:
+        g.validate([{**entry, "social_publications":rows}], now)
+        raise AssertionError(("invalid social publication accepted", rows))
+    except ValueError: pass
+print("OK verified publication timestamp, timezone, RSS and social-permalink regression checks")
