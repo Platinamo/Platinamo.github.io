@@ -73,7 +73,7 @@
       ],
       "sections": [
         {
-          "heading": "Introduction",
+          "heading": "Welcome to Solaris-3",
           "paragraphs": [
             "Wuthering Waves, developed by Kuro Games, is a free-to-play open-world action RPG set on Solaris-3, a planet repeatedly devastated by a catastrophe known as the Lament. The Lament shattered the old civilisation and left behind Tacet Discords — strange, hostile beings that still roam the ruins. Humanity survived, rebuilt in scattered nations, and learned to live with a sky that cannot quite be trusted.",
             "You play as the Rover, a wanderer who awakens from a long slumber with no memory of who they were. Strangers seem to know your name, old organisations seem to expect great things from you, and your small floating companion Abby is as confused as you are. That gap between who you were and who you are now drives the story forward."
@@ -81,7 +81,7 @@
           "illustration": null
         },
         {
-          "heading": "A closer look",
+          "heading": "Getting started",
           "paragraphs": [
             "If there is one reason players stay, it is the fighting. Combat is fast and expressive: dodge at the last instant to slow time and open a counter window, parry an enemy's glowing attack to break its posture, and swap between your three Resonators so their Intro and Outro skills chain into one another. Switching is not a pause in the action — it is the action.",
             "A typical team blends a main damage dealer, a sub-DPS who supports from the sidelines, and a healer or buffer who keeps everyone standing. But the game is forgiving about experimentation. Because so much power comes from timing rather than raw numbers, a team you enjoy playing will usually carry you further than a meta team you find boring."
@@ -89,7 +89,7 @@
           "illustration": null
         },
         {
-          "heading": "Gameplay and details",
+          "heading": "Gameplay and exploration",
           "paragraphs": [
             "The Echo system is Wuthering Waves' signature idea. Defeat enemies in the open world, clear Tacet Fields, or finish events, and you can absorb Echoes — equippable remnants of the creatures you fought. An Echo gives your Resonator stats, and its active skill might summon that creature or briefly transform your character into it for a powerful strike.",
             "Each Resonator equips five Echoes within a cost limit, and matching sets grant Sonata effects that strengthen a particular element or playstyle. Early on, do not obsess over perfect substats. Get the right main stat and a sensible set bonus first; the fine-tuning can wait until your account and your roster have grown into themselves."
@@ -101,6 +101,14 @@
           "paragraphs": [
             "Exploration is built for momentum. Sprinting across open ground does not drain stamina, and a grappling hook, wall-running and gliding make cliffs feel like invitations rather than obstacles. New Resonators and weapons arrive through Convenes, the game's gacha banners, so it pays to save your Astrite for characters you genuinely want rather than spending on every new face.",
             "Our advice: follow the main story, learn dodge timing early, build one team properly, and let yourself wander. Solaris-3 rewards curiosity. When you top up for a Resonator you love, check your UID and server carefully."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The broader picture",
+          "paragraphs": [
+            "Beginner guides should leave a new player with a route, not a lecture: what to do first, what to save, and which systems can wait until the basics feel comfortable.",
+            "This journal version is intentionally broader than the original social caption: it adds context, planning checks and community notes so the article stays useful after the post leaves the feed. Confirm current in-game details in official notices, then message Platinamo on WhatsApp or Messenger if you want help choosing a top-up or subscription for your account."
           ],
           "illustration": null
         }
@@ -135,6 +143,22 @@
           "paragraphs": [
             "A one-time top-up suits a specific goal: a banner deadline, a pack, or a character you have already decided on. A monthly subscription suits steady players who log in daily and prefer smaller, regular value spread across the month.",
             "Compare what each option actually includes for your game and region, check how often you really play, and set a budget you are comfortable with. The right choice is the one that matches your habits, not the loudest offer."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Worked examples",
+          "paragraphs": [
+            "If a banner ends in three days and you are short a set amount, a one-time top-up matches the deadline. If you play daily and want steady currency for future banners, a monthly subscription spreads value across logins and rewards consistency. If you play only on weekends, check whether daily-login value would actually be collected.",
+            "Also compare region and account rules for your game, because the same product name can include different terms in different places. Ask before paying, not after."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Safety and confirmation",
+          "paragraphs": [
+            "Whatever you choose, confirm the game, product, region, method and amount before payment, and keep your order confirmation until the item arrives in game. UID delivery needs only your Player ID and server; never share passwords or OTPs in public comments.",
+            "Message Platinamo on WhatsApp or Messenger with your goal and the team will confirm the available options for your account."
           ],
           "illustration": null
         },
