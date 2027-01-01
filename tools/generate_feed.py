@@ -9,7 +9,7 @@ import argparse, hashlib, html, json, mimetypes, pathlib, re, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, parse_qsl
 from blog_sources import load_posts, load_archive, archive_manifest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ BASE = "https://platinamo.com/"
 CATEGORIES = {"Game news", "Game guides", "Gameplay & mechanics", "Banners & events", "Character profiles", "Lore & stories", "World & regions", "Product updates", "Community", "Offers", "Celebrations"}
 SPOILER_LABELS = {"none": "", "light": "Light spoilers", "story": "Story spoilers"}
 POST_FIELDS = {"content_id", "title", "description", "publish_at", "status", "url", "image_path", "image_sha256", "image_alt", "category", "related_product_ids", "sections", "references", "spoiler_level"}
-OPTIONAL_FIELDS = {"video"}
+OPTIONAL_FIELDS = {"video", "published_at", "website_published_at", "social_publications"}
 VIDEO_FIELDS = {"youtube_id", "title", "caption"}
 YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 
@@ -126,6 +126,120 @@ def validate_article(it, products):
 def parse_dt(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
 
+
+# Actual publication metadata is distinct from the legacy release gate.
+ACTUAL_TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)\Z")
+SOCIAL_PLATFORMS = {
+    "facebook": ("Facebook", {"facebook.com", "www.facebook.com", "m.facebook.com", "fb.com"}),
+    "instagram": ("Instagram", {"instagram.com", "www.instagram.com"}),
+    "linkedin": ("LinkedIn", {"linkedin.com", "www.linkedin.com"}),
+    "youtube": ("YouTube", {"youtube.com", "www.youtube.com", "youtu.be"}),
+    "tiktok": ("TikTok", {"tiktok.com", "www.tiktok.com"}),
+    "x": ("X", {"x.com", "www.x.com", "twitter.com", "www.twitter.com"}),
+    "threads": ("Threads", {"threads.net", "www.threads.net", "threads.com", "www.threads.com"}),
+    "reddit": ("Reddit", {"reddit.com", "www.reddit.com", "old.reddit.com"}),
+    "pinterest": ("Pinterest", {"pinterest.com", "www.pinterest.com"}),
+    "tumblr": ("Tumblr", {"tumblr.com", "www.tumblr.com"}),
+    "bluesky": ("Bluesky", {"bsky.app"}),
+    "telegram": ("Telegram", {"t.me"}),
+    "substack": ("Substack", {"substack.com", "www.substack.com"}),
+}
+
+def actual_time(value):
+    if value is None:
+        return None
+    if (not isinstance(value, str) or not ACTUAL_TIMESTAMP.fullmatch(value)
+            or value.endswith("-00:00") or re.search(r"[+-]14:(?!00)\d{2}$", value)):
+        raise ValueError("actual timestamp requires an exact calendar datetime and explicit timezone")
+    try:
+        return parse_dt(value)
+    except (ValueError, OverflowError) as e:
+        raise ValueError("invalid actual publication timestamp") from e
+
+def public_social_key(platform, value):
+    if not isinstance(platform, str) or platform not in SOCIAL_PLATFORMS:
+        raise ValueError("unknown social platform")
+    reference_url(value)
+    u = urlsplit(value)
+    host = u.hostname
+    allowed = SOCIAL_PLATFORMS[platform][1]
+    if host not in allowed and not (platform in {"tumblr", "substack"} and re.fullmatch(r"[a-z0-9-]+\."+platform+r"\.com", host)):
+        raise ValueError("social URL must match its named public platform")
+    # Canonical public-post paths only, without tracking, invite or secret parameters.
+    p = u.path.rstrip("/")
+    patterns = {
+        "facebook": r"/(?:[A-Za-z0-9._-]+/(?:posts|videos|reel)/[A-Za-z0-9_-]+|reel/[0-9]+|permalink\.php|story\.php)",
+        "instagram": r"/(?:p|reel|tv)/[A-Za-z0-9_-]+",
+        "linkedin": r"/(?:posts/[A-Za-z0-9_-]+|feed/update/urn:li:(?:activity|share|ugcPost):[0-9]+|pulse/[A-Za-z0-9_-]+)",
+        "youtube": r"/(?:watch|shorts/[A-Za-z0-9_-]{11}|live/[A-Za-z0-9_-]{11}|[A-Za-z0-9_-]{11})",
+        "tiktok": r"/@[A-Za-z0-9._-]+/video/[0-9]+",
+        "x": r"/[A-Za-z0-9_]+/status/[0-9]+",
+        "threads": r"/@[A-Za-z0-9._-]+/post/[A-Za-z0-9_-]+",
+        "reddit": r"/r/[A-Za-z0-9_]+/comments/[A-Za-z0-9]+(?:/[A-Za-z0-9_-]+)?",
+        "pinterest": r"/pin/[0-9]+",
+        "tumblr": r"/(?:[A-Za-z0-9_-]+/)?post/[0-9]+(?:/[A-Za-z0-9_-]+)?|/[A-Za-z0-9_-]+/[0-9]+(?:/[A-Za-z0-9_-]+)?",
+        "bluesky": r"/profile/[A-Za-z0-9.:-]+/post/[A-Za-z0-9]+",
+        "telegram": r"/(?:s/)?[A-Za-z0-9_]+/[0-9]+",
+        "substack": r"/p/[A-Za-z0-9_-]+",
+    }
+    if not re.fullmatch(patterns[platform], p):
+        raise ValueError("social URL must be a canonical public post permalink")
+    query = parse_qsl(u.query, keep_blank_values=True)
+    if platform == "youtube" and p == "/watch" and host != "youtu.be":
+        if len(query) != 1 or query[0][0] != "v" or not YOUTUBE_ID.fullmatch(query[0][1]):
+            raise ValueError("YouTube watch URL requires only its public video ID")
+        return platform, query[0][1]
+    if platform == "youtube":
+        if (host == "youtu.be" and not re.fullmatch(r"/[A-Za-z0-9_-]{11}", p)) or (host != "youtu.be" and not re.fullmatch(r"/(?:shorts|live)/[A-Za-z0-9_-]{11}", p)):
+            raise ValueError("invalid YouTube public video permalink")
+        if query:
+            raise ValueError("social URL must not contain tracking or secret parameters")
+        return platform, p.rsplit("/", 1)[-1]
+    if platform == "facebook" and p in {"/permalink.php", "/story.php"}:
+        if len(query) != 2 or {k for k, _ in query} != {"id", "story_fbid"} or not all(re.fullmatch(r"[A-Za-z0-9_-]+", v) for _, v in query):
+            raise ValueError("Facebook public permalink requires only id and story_fbid")
+        return platform, tuple(sorted(query))
+    if query:
+        raise ValueError("social URL must not contain tracking or secret parameters")
+    if platform in {"tumblr", "substack"}:
+        return platform, host.removeprefix("www."), p
+    return platform, p.removeprefix("/s/") if platform == "telegram" else p
+
+def validate_publications(it, now):
+    for field in ("published_at", "website_published_at"):
+        stamp = actual_time(it.get(field))
+        if stamp is not None and stamp > now:
+            raise ValueError(f"{field}: actual publication cannot be in the future")
+    rows = it.get("social_publications", [])
+    if not isinstance(rows, list) or len(rows) > 20:
+        raise ValueError("social_publications must be an array of at most 20 public permalinks")
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"platform", "url", "published_at"}:
+            raise ValueError("social publication requires platform, url and published_at")
+        key = public_social_key(row["platform"], row["url"])
+        if key in seen:
+            raise ValueError("duplicate social publication URL")
+        seen.add(key)
+        stamp = actual_time(row["published_at"])
+        if stamp is not None and stamp > now:
+            raise ValueError("social publication cannot be in the future")
+
+def display_time(stamp):
+    return stamp.strftime("%d %b %Y, %H:%M UTC")
+
+def render_publications(it):
+    lines = []
+    website = actual_time(it.get("website_published_at"))
+    if website is not None:
+        lines.append(f'<p>Website publication: <time datetime="{website.isoformat()}">{display_time(website)}</time></p>')
+    for row in it.get("social_publications", []):
+        label = SOCIAL_PLATFORMS[row["platform"]][0]
+        stamp = actual_time(row["published_at"])
+        when = f'<time datetime="{stamp.isoformat()}">{display_time(stamp)}</time>' if stamp else "Time not verified"
+        lines.append(f'<p><a href="{html.escape(row["url"], quote=True)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{label} ↗</a> · {when}</p>')
+    return '<section aria-label="Publication history"><h2>Publication history</h2>' + "".join(lines) + '</section>' if lines else ""
+
 def validate(items, now):
     if not isinstance(items, list) or not items:
         raise ValueError("manifest must be a non-empty list")
@@ -152,6 +266,7 @@ def validate(items, now):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})", it["publish_at"]):
             raise ValueError("timestamp must include explicit timezone")
         when = parse_dt(it["publish_at"])
+        validate_publications(it, now)
         if it.get("status") == "held" or when > now:
             if it.get("video") is not None:
                 raise ValueError("video requires a verified published article; keep private or future video outside the public repository")
@@ -187,7 +302,7 @@ def render(live):
             f"<link>{escape(it['url'])}</link>"
             f"<guid isPermaLink=\"false\">urn:platinamo:post:{escape(it['content_id'])}</guid>"
             f"<description>{escape(it['description'])}</description>"
-            f"<pubDate>{format_datetime(when)}</pubDate>"
+            f"<pubDate>{format_datetime(actual_time(it.get('published_at')) or when)}</pubDate>"
             f"<enclosure url=\"{escape(img_url)}\" length=\"{f.stat().st_size}\" type=\"{mime}\"/>"
             f"<media:content url=\"{escape(img_url)}\" medium=\"image\" type=\"{mime}\"/>"
             "</item>")
@@ -232,10 +347,12 @@ def render_updates(live, selected_game=None, all_live=None):
         img = html.escape("/" + it["image_path"], quote=True)
         alt = html.escape(it["image_alt"], quote=True)
         tag = html.escape(it["category"])
-        day = when.strftime("%d %b %Y")
+        actual = actual_time(it.get("published_at"))
+        shown = actual or when
+        day = display_time(actual) if actual else when.strftime("%d %b %Y")
         spoiler = SPOILER_LABELS[it["spoiler_level"]]
         badge = f'<span class="blog-spoiler">{html.escape(spoiler)}</span>' if spoiler else ""
-        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{when.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
+        card = f'<article class="update-card"><a class="blog-card-art" href="{url}"><img src="{img}" loading="lazy" alt="{alt}"></a><div class="blog-card-copy"><p class="blog-tag">{tag}</p>{badge}<time datetime="{shown.isoformat()}">{day}</time><h2><a href="{url}">{title}</a></h2><p class="blog-excerpt">{desc}</p><a class="btn btn-primary" href="{url}" aria-label="Read {title}">Read full article ↗</a></div></article>'
         groups.setdefault(it["category"], []).append(card)
     links = "".join(f'<a href="#journal-{category_slug(cat)}">{html.escape(cat)}</a>' for cat in groups)
     navigation = f'<nav class="blog-selector" aria-label="Blog categories"><details><summary><span><small>Explore by category</small> <strong>All topics</strong></span><span class="selector-chevron" aria-hidden="true">⌄</span></summary><div class="selector-panel"><div class="selector-links">{links}</div></div></details></nav>' if groups else ""
@@ -301,6 +418,7 @@ def render_post(it, when=None):
     references = ""
     if it["references"]:
         references = '<section aria-label="Official references"><h2>Official references</h2><ul>' + "".join('<li><a href="' + html.escape(ref["url"], quote=True) + '" target="_blank" rel="noopener noreferrer">' + html.escape(ref["label"]) + '</a></li>' for ref in it["references"]) + '</ul></section>'
+    references += render_publications(it)
     products = catalog(); related = ""
     if it["related_product_ids"]:
         links = []
@@ -308,12 +426,15 @@ def render_post(it, when=None):
             product = products[product_id]
             links.append(f'<a href="/catalog.html?{urlencode({"q": product_id})}"><img src="/{html.escape(product["image"], quote=True)}" width="56" height="56" alt=""><span><strong>{html.escape(product["name"])}</strong><small>Explore product and confirm available options</small></span><span class="blog-arrow" aria-hidden="true">↗</span></a>')
         related = '<section class="blog-related" aria-label="Related products"><h2>Related products</h2>' + "".join(links) + '</section>' 
-    date = f'<time itemprop="datePublished" datetime="{when.isoformat()}">{when.strftime("%d %b %Y")}</time>' if when else ""
+    actual = actual_time(it.get("published_at"))
+    shown = actual or when
+    day = display_time(actual) if actual else when.strftime("%d %b %Y") if when else ""
+    date = f'<time itemprop="datePublished" datetime="{shown.isoformat()}">{day}</time>' if shown else ""
     wa = html.escape("https://wa.me/8801331222317?" + urlencode({"text": "Hi Platinamo, I am interested in " + it["title"] + ". Please confirm availability and details."}), quote=True)
     spoiler = SPOILER_LABELS[it["spoiler_level"]]
     warning = f'<aside class="blog-spoiler-warning" aria-label="Spoiler warning">{html.escape(spoiler)}: this article discusses story details. Continue only if you are caught up.</aside>' if spoiler else ""
     video, video_csp, video_head = render_video(it)
-    values = {"VIDEO": video, "VIDEO_CSP": video_csp, "VIDEO_HEAD": video_head, "SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": when.isoformat() if when else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
+    values = {"VIDEO": video, "VIDEO_CSP": video_csp, "VIDEO_HEAD": video_head, "SPOILER": warning, "TITLE": title, "DESCRIPTION": description, "URL": url, "IMAGE_URL": image_url, "IMAGE_ALT": image_alt, "DATE": date, "ISO_DATE": shown.isoformat() if shown else "", "ART": artwork, "BODY": body, "REFERENCES": references, "RELATED": related, "CATEGORY": html.escape(it["category"]), "WA": wa}
     return re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], template)
 
 def main():
