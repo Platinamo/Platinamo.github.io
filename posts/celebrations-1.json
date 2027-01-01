@@ -79,6 +79,71 @@
       ],
       "video": null,
       "published_date": "2026-12-25"
+    },
+    {
+      "content_id": "ramadan-2024-calendar-dhaka",
+      "status": "published",
+      "publish_at": "2024-03-13T04:48:01Z",
+      "published_at": "2024-03-13T04:48:01Z",
+      "published_date": null,
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HacpezbofapvuYFgRZbmfxdbDdC8fnVcTGzQHQrUQ8Ht5ujLsm7g9hq4VRRBnJ5Dl/",
+          "published_at": "2024-03-13T04:48:01Z"
+        }
+      ],
+      "url": "https://platinamo.com/posts/ramadan-2024-calendar-dhaka.html",
+      "category": "Celebrations",
+      "spoiler_level": "none",
+      "title": "Ramadan 2024 Calendar: Sehri and Iftar Times for Dhaka",
+      "description": "Platinamo's Ramadan 2024 calendar shared Dhaka district Sehri and Iftar times from 12 March to 10 April for our community.",
+      "image_path": "assets/games/ramadan-2024-calendar-dhaka.jpg",
+      "image_sha256": "5b89b53616d527c013eeec303ba79b9098c2b2f731ad98863f130f6154b5bd03",
+      "image_alt": "Platinamo Ramadan 2024 calendar table listing Dhaka Sehri and Iftar times from 12 March to 10 April with lanterns and mosque silhouettes",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "A Ramadan calendar for the Platinamo community",
+          "paragraphs": [
+            "On 13 March 2024, Platinamo shared a Ramadan 2024 calendar for everyone in our community. The original post explained that the Sehri and Iftar schedule was fixed according to Dhaka district time, and the artwork listed each day from 12 March through 10 April with its Sehri and Iftar time side by side. We are preserving the calendar in the journal as part of Platinamo's history with the Bangladeshi gaming community that has supported us since 2017.",
+            "Ramadan changes the rhythm of the day for many of our players, friends and families. A simple calendar like this one helped people plan meals, rest, work, study and time with loved ones without searching for the times again every morning and evening."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "How to read the 2024 schedule",
+          "paragraphs": [
+            "The table begins on 12 March with Sehri at 04:51 and Iftar at 06:10, and the times move gradually across the month. By 31 March, the calendar shows Sehri at 04:30 and Iftar at 06:18, and the final listed day, 10 April, shows Sehri at 04:20 and Iftar at 06:22. Reading across one row gives the full day at a glance, which is why the artwork kept the date, Sehri and Iftar columns together.",
+            "These are the historical 2024 times printed in the original artwork for Dhaka district. They should not be used as a schedule for any later year, and readers outside Dhaka should always follow the calendar published for their own district or local mosque, since times differ by location."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Planning gaming and rest around the month",
+          "paragraphs": [
+            "Many gamers adjust their routines during Ramadan: shorter sessions, breaks around Iftar, and time set aside for family and prayer. If you play with friends, agreeing session times in advance is a small kindness that helps everyone keep their commitments. Guild events, co-op runs and banner deadlines can usually wait an hour; the people at your table cannot be rescheduled so easily.",
+            "Rest matters too. Late-night gaming followed by an early Sehri can leave the next day feeling very long, so pacing yourself, drinking enough water between Iftar and Sehri, and keeping sessions relaxed will serve you better than grinding through exhaustion for a limited-time event."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Thank you, and Ramadan Mubarak",
+          "paragraphs": [
+            "To everyone who observed Ramadan in 2024, and to the families and friends who supported them, thank you for being part of this community. Platinamo began as a small service for Bangladeshi gamers, and posts like this calendar are a reminder that the community is made of people first and players second.",
+            "You can see the original calendar exactly as it was shared through the Facebook post linked below. Wherever you are reading from, we wish you and your loved ones health, peace and time together during the holy month."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HacpezbofapvuYFgRZbmfxdbDdC8fnVcTGzQHQrUQ8Ht5ujLsm7g9hq4VRRBnJ5Dl/"
+        }
+      ],
+      "video": null
     }
   ]
 }
