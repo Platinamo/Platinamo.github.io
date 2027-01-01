@@ -46,6 +46,60 @@
         }
       ],
       "spoiler_level": "none"
+    },
+    {
+      "content_id": "uid-vs-login-guide",
+      "status": "published",
+      "publish_at": "2026-12-27T14:00:09Z",
+      "url": "https://platinamo.com/posts/uid-vs-login-guide.html",
+      "category": "Game guides",
+      "spoiler_level": "none",
+      "title": "UID or Login Top-Up? Share One, Guard the Other",
+      "description": "UID top-ups need only your Player ID and server. Login purchases ask for more trust. Here is the honest difference, so you can choose safely.",
+      "image_path": "assets/games/uid-vs-login-guide.jpg",
+      "image_sha256": "64db3b2baf2e35f9170ae0f6caed8db2de914bafe730b48283b661d355e413cd",
+      "image_alt": "Platinamo guide artwork explaining UID top-ups versus login purchases",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "The short answer",
+          "paragraphs": [
+            "If the product you want supports UID delivery, choose UID. You share only your Player ID and server or region, the purchase is sent to that account, and nobody needs to sign in as you. Your password and one-time codes stay with you, exactly where they belong.",
+            "Login purchase is different: the seller signs into the account to complete a purchase from inside the game. Some packs, passes or store offers may only be available that way. It can be legitimate, but it asks for more trust, so it deserves slower, more careful handling."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Before you send a UID",
+          "paragraphs": [
+            "Copy the Player ID from inside the game instead of typing it from memory, then check the server or region against the account you actually play on. One wrong digit, or the right ID on the wrong server, can send a purchase to the wrong place.",
+            "Keep your order confirmation until the currency or item appears in your account. If anything looks different from what was confirmed before payment, message the team with the order details rather than placing a second order."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "When login is the only route",
+          "paragraphs": [
+            "First confirm why UID delivery is not available for that specific product, what exactly will be bought, and when the work will happen. Stay reachable while it is completed, and never share a password or code in a public comment or group chat.",
+            "Use a unique password for the game account, turn on every account-protection option the game offers, and change the password after a login purchase is finished. Review linked devices and sessions as part of that same clean-up."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "How Platinamo handles your order",
+          "paragraphs": [
+            "Message Platinamo on WhatsApp or Messenger with the game and the product you have in mind. The team confirms the available method, region and amount before you pay, so you know whether UID delivery is possible or whether the product needs a different route.",
+            "Platinamo has served players since 2017 as your trusted virtual companion. Whatever method fits your purchase, the rule stays simple: share the Player ID when that is enough, and guard your password and codes always."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Platinamo on Facebook · original guide post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0259B67EGDVyDYKA5Bd1d7TuYPUfxSdScmhdLwsQG9wzyZQpf2mqzVvrjGHgwNcmCXl/"
+        }
+      ]
     }
   ]
 }
