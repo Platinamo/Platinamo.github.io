@@ -1,0 +1,68 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Game news",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "zenless-zone-zero-inter-knot-new-eridu-city-fund-2024",
+      "status": "published",
+      "publish_at": "2024-08-13T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-08-13",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0m31eoKHoexP5jnYzyH8su4EEHV9ba4DRfitU5EULkwUXos51NJfHhbKpbcN7yvWCl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/zenless-zone-zero-inter-knot-new-eridu-city-fund-2024.html",
+      "category": "Game news",
+      "spoiler_level": "none",
+      "title": "Zenless Zone Zero — Inter-Knot Membership and New Eridu City Fund",
+      "description": "A look back at Platinamo's August 2024 Zenless Zone Zero post on Inter-Knot Membership and the New Eridu City Fund.",
+      "image_path": "assets/games/zenless-zone-zero-inter-knot-new-eridu-city-fund-2024.jpg",
+      "image_sha256": "71c2c34f6170647945366616b74b8f64131455baea8a61f775ce04e2aad7d787",
+      "image_alt": "Platinamo Zenless Zone Zero artwork for Inter-Knot Membership and New Eridu City Fund top-up",
+      "related_product_ids": [
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "Two ways to plan your time in New Eridu",
+          "paragraphs": [
+            "On 13 August 2024, Platinamo featured Inter-Knot Membership and the New Eridu City Fund for Zenless Zone Zero. Both appeared in our artwork during the game's early months, but they serve different playing habits.",
+            "Membership suits players who return regularly to claim benefits; the City Fund links rewards to progress over a season. The official Version 1.2 update later adjusted the City Fund's level cap and rewards, illustrating why old offers cannot be assumed to match the current version."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Check terms before you buy",
+          "paragraphs": [
+            "Look at the current in-game reward list, duration, eligibility and actual cost. If you play only occasionally, compare the value of a time-limited pass with the rewards you realistically expect to claim. Do not spend simply because a pass is approaching its expiry."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Account safety comes first",
+          "paragraphs": [
+            "The historical artwork advertised a login method. Never share passwords or one-time codes. If considering a purchase today, ask Platinamo about current region and product availability, and use only payment and account-access methods permitted by the publisher. This archived announcement does not guarantee present-day availability or prices."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0m31eoKHoexP5jnYzyH8su4EEHV9ba4DRfitU5EULkwUXos51NJfHhbKpbcN7yvWCl/"
+        },
+        {
+          "label": "HoYoverse · Version 1.2 update details",
+          "url": "https://zenless.hoyoverse.com/m/en-us/news/126054"
+        }
+      ],
+      "video": null
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "_comment": "Append approved articles only; maximum 100 per volume.",
   "category": "Lore & stories",
+  "volume": 1,
   "posts": [
     {
       "category": "Lore & stories",
@@ -67,6 +68,5 @@
       "video": null,
       "website_published_at": null
     }
-  ],
-  "volume": 1
+  ]
 }

@@ -119,6 +119,83 @@
       ],
       "video": null,
       "published_date": "2026-12-27"
+    },
+    {
+      "content_id": "secure-adventure-genshin-honkai-wuthering-waves",
+      "status": "published",
+      "publish_at": "2024-05-30T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-05-30",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid021fnwxT6CwgTpHFdTmbmTy9YH4Nm43bqQ6xDsnuaWYz2cnic9gKfQejTnt7Lm27K2l/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/secure-adventure-genshin-honkai-wuthering-waves.html",
+      "category": "Game guides",
+      "spoiler_level": "none",
+      "title": "Level Up Your Adventure Securely: Genshin, Star Rail and Wuthering Waves",
+      "description": "Our May 2024 multi-game post, revisited with practical account safety guidance for Genshin Impact, Honkai: Star Rail and Wuthering Waves.",
+      "image_path": "assets/games/secure-adventure-guide-2024.jpg",
+      "image_sha256": "e2bc9764e07f14534966e1e4f87b1d55d5de107f45de46395b1f83aca5ffbbbc",
+      "image_alt": "2024 Platinamo artwork showcasing passes for Genshin Impact, Honkai: Star Rail and Wuthering Waves",
+      "related_product_ids": [
+        "genshin-impact",
+        "honkai-star-rail",
+        "wuthering-waves"
+      ],
+      "sections": [
+        {
+          "heading": "What the May 2024 post covered",
+          "paragraphs": [
+            "On 30 May 2024, Platinamo invited players to level up their adventures securely across Genshin Impact, Honkai: Star Rail and Wuthering Waves. The artwork highlighted familiar monthly-style options for each game: Welkin Moon and Gnostic Hymn, Express Supply Pass and Nameless Glory, and Lunite Subscription and Pioneer Podcast.",
+            "The original 2024 artwork advertised login-based ordering. This historical record is not a current offer or an endorsement of sharing account credentials. Check the publisher’s current rules and ask about permitted options first."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Guard your password and one-time codes",
+          "paragraphs": [
+            "Do not share your password, email or SMS verification code, or any one-time passcode (OTP) with a seller or anyone else. Those details can give another person control well beyond a single purchase, including password resets and changes to linked account information.",
+            "HoYoverse specifically warns players not to provide account passwords or SMS and email verification codes to others and not to share their accounts. Treat any request for those secrets as a stop sign, even if the price looks attractive or the seller sounds urgent."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Choose the safer route available",
+          "paragraphs": [
+            "Where a publisher-approved UID-based route is available, it identifies the account with a player ID and, when required, server or region details instead of account access. Check the exact ID and server in the game before ordering, and confirm the game, product and account details in writing before payment.",
+            "Publisher rules differ by game and can change. Check the official rules and in-game notices first, use only permitted payment routes, and keep your receipt until the item or currency is visible on the correct account."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Pause if anything feels wrong",
+          "paragraphs": [
+            "Stop and verify independently if a seller asks for login secrets, pressures you to decide immediately, sends an unfamiliar sign-in page, or cannot clearly explain the permitted delivery method. Signing in through unofficial pages is a common way accounts are exposed.",
+            "If you think your credentials may have been exposed, change the password through official channels, secure the linked email account, review linked devices or sessions where supported, and contact official game support. When enquiring with Platinamo, ask which permitted method applies to your game and region before you proceed."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid021fnwxT6CwgTpHFdTmbmTy9YH4Nm43bqQ6xDsnuaWYz2cnic9gKfQejTnt7Lm27K2l/"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact account security information",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/28606"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact terms",
+          "url": "https://genshin.hoyoverse.com/en/company/terms"
+        }
+      ],
+      "video": null
     }
   ]
 }
