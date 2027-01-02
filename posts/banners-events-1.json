@@ -1,0 +1,70 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Banners & events",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "kafka-final-act-nocturne",
+      "status": "published",
+      "publish_at": "2027-01-01T00:00:00Z",
+      "published_at": null,
+      "published_date": "2027-01-01",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid08mxE8YMp3QpVJmfrZiwszkwCzp4WBViTH51VQLBdNwjE5b3QeiFBZHhYUxG4nkb5l/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/kafka-final-act-nocturne.html",
+      "category": "Banners & events",
+      "spoiler_level": "none",
+      "title": "Kafka Is Here: Final Act's Nocturne in Zenless Zone Zero",
+      "description": "Version 3.4 Phase II features Kafka, a limited S-Rank Electric Anomaly Agent, from 1–21 January 2027 (server time).",
+      "image_path": "assets/games/kafka-final-act-nocturne.jpg",
+      "image_sha256": "a18b7de68d2138b02d1cf13e8e16764ec44c603005f87cdd5179fe2d06337077",
+      "image_alt": "Platinamo banner: Kafka, Final Act's Nocturne, S-Rank Electric Anomaly, 1-21 January 2027",
+      "related_product_ids": [
+        "zenless-zone-zero"
+      ],
+      "sections": [
+        {
+          "heading": "Kafka takes the stage",
+          "paragraphs": [
+            "Version 3.4 Phase II introduced Kafka as a limited S-Rank Electric Anomaly Agent in Zenless Zone Zero. The Final Act’s Nocturne channel runs from 1 January at 12:00 to 21 January at 14:59, according to the official server-time announcement.",
+            "Check the countdown in your own game before making any decision: local time in Bangladesh or elsewhere may differ from the server clock."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Try the Agent before deciding",
+          "paragraphs": [
+            "The official The Final Callback trial lets Proxies experience Kafka’s playstyle during the event. Try the stage before deciding whether her role fits the squads and Agents you already enjoy.",
+            "Use the official channel details to review the rules, your available resources and any guarantee progress. Set a comfortable budget in advance, and remember that saving your Polychromes is always an option."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Planning your next adventure",
+          "paragraphs": [
+            "If you are considering a purchase, confirm the available product, region, delivery method and total with Platinamo first. Use publisher-permitted payment routes and never share passwords or verification codes.",
+            "Whether you are trying the new Agent or saving for a later channel, share your plans with the community. For current event terms and exact availability, refer to the official notice below."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid08mxE8YMp3QpVJmfrZiwszkwCzp4WBViTH51VQLBdNwjE5b3QeiFBZHhYUxG4nkb5l/"
+        },
+        {
+          "label": "HoYoverse · V3.4 limited-time channels (Phase II)",
+          "url": "https://zenless.hoyoverse.com/m/en-us/news/168538"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
