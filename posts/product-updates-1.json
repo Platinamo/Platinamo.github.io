@@ -1,0 +1,69 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Product updates",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "honkai-star-rail-uid-top-up-2024",
+      "status": "published",
+      "publish_at": "2024-01-04T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-01-04",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid034i4GLLLHuHFwEpF2QaddPwy3bRX89sYopMqfHnpTtUz7LveTZhj1TTiXqhUzru7kl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/honkai-star-rail-uid-top-up-2024.html",
+      "category": "Product updates",
+      "spoiler_level": "none",
+      "title": "Honkai: Star Rail UID Top-Up: January 2024",
+      "description": "A look back at Platinamo's January 2024 Oneiric Shard and pass options, with a guide to checking your UID and server before ordering.",
+      "image_path": "assets/games/honkai-star-rail-uid-top-up-2024.jpg",
+      "image_sha256": "ed0b3899d601c4a9aca7b36eab60afa4008334785c27299e7a5462c65457ac0f",
+      "image_alt": "Platinamo artwork showing Honkai: Star Rail Oneiric Shard packages, Express Supply Pass, Nameless Glory and Nameless Medal",
+      "related_product_ids": [
+        "honkai-star-rail"
+      ],
+      "sections": [
+        {
+          "heading": "The January 2024 announcement",
+          "paragraphs": [
+            "On 4 January 2024, Platinamo announced UID top-up for Honkai: Star Rail. The original artwork showed Oneiric Shard quantities of 60, 300, 980, 1,980, 3,280 and 6,480, plus the Express Supply Pass, Nameless Glory and Nameless Medal.",
+            "These are historical products shown in the post, not a current price or availability list."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Check your UID and server",
+          "paragraphs": [
+            "The original caption asked for the player's UID and server, not an account password. Copy the UID from the game and confirm the server associated with that account. Check each digit before sending the order details.",
+            "Never share your password, verification codes or email access. Choose an account-safe payment route permitted by the publisher."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Choose the option that fits your plans",
+          "paragraphs": [
+            "Oneiric Shards, the Express Supply Pass and the Nameless pass options serve different needs. Review the current in-game details and your available resources before deciding what to buy. If you need assistance, contact Platinamo to confirm the eligible method, region, current price and availability before payment."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid034i4GLLLHuHFwEpF2QaddPwy3bRX89sYopMqfHnpTtUz7LveTZhj1TTiXqhUzru7kl/"
+        },
+        {
+          "label": "HoYoverse · Honkai: Star Rail official website",
+          "url": "https://hsr.hoyoverse.com/en-us/home"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
