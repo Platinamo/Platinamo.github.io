@@ -1,12 +1,18 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 4,
+  "total_posts": 5,
   "volumes": [
     {
       "file": "posts/celebrations-1.json",
       "category": "Celebrations",
       "volume": 1,
       "count": 2
+    },
+    {
+      "file": "posts/community-1.json",
+      "category": "Community",
+      "volume": 1,
+      "count": 1
     },
     {
       "file": "posts/game-guides-1.json",
