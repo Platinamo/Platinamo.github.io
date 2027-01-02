@@ -1,6 +1,6 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 10,
+  "total_posts": 11,
   "volumes": [
     {
       "file": "posts/banners-events-1.json",
@@ -17,6 +17,12 @@
     {
       "file": "posts/character-profiles-1.json",
       "category": "Character profiles",
+      "volume": 1,
+      "count": 1
+    },
+    {
+      "file": "posts/community-1.json",
+      "category": "Community",
       "volume": 1,
       "count": 1
     },
