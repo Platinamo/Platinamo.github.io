@@ -7,22 +7,22 @@
       "content_id": "kafka-final-act-nocturne",
       "status": "published",
       "publish_at": "2027-01-01T14:00:07Z",
-      "published_at": "2027-01-01T14:00:07Z",
-      "published_date": null,
+      "published_at": null,
+      "published_date": "2027-01-01",
       "website_published_at": null,
       "social_publications": [
         {
           "platform": "facebook",
           "url": "https://facebook.com/100051533292927/posts/pfbid08mxE8YMp3QpVJmfrZiwszkwCzp4WBViTH51VQLBdNwjE5b3QeiFBZHhYUxG4nkb5l/",
-          "published_at": "2027-01-01T14:00:07Z"
+          "published_at": null
         }
       ],
       "url": "https://platinamo.com/posts/kafka-final-act-nocturne.html",
       "category": "Banners & events",
       "spoiler_level": "none",
       "title": "Kafka Is Here: Final Act's Nocturne in Zenless Zone Zero",
-      "description": "Kafka, S-Rank Electric Anomaly, arrives 1-21 January 2027. Plan your Polychromes and pull with Platinamo, trusted since 2017.",
-      "image_path": "assets/games/kafka-final-act-nocturne.png",
+      "description": "Version 3.4 Phase II features Kafka, a limited S-Rank Electric Anomaly Agent, from 1–21 January 2027 (server time).",
+      "image_path": "assets/games/kafka-final-act-nocturne.jpg",
       "image_sha256": "a18b7de68d2138b02d1cf13e8e16764ec44c603005f87cdd5179fe2d06337077",
       "image_alt": "Platinamo banner: Kafka, Final Act's Nocturne, S-Rank Electric Anomaly, 1-21 January 2027",
       "related_product_ids": [
@@ -30,34 +30,26 @@
       ],
       "sections": [
         {
-          "heading": "The curtain rises on Kafka",
+          "heading": "Kafka takes the stage",
           "paragraphs": [
-            "Kafka steps into Zenless Zone Zero as an S-Rank Electric Anomaly Agent in the limited-time channel Final Act's Nocturne, running 1 to 21 January 2027 in server time. For players who know her from Honkai: Star Rail, this crossover arrival is the headline moment of the New Year window, and Platinamo marked it as the first regular post of 2027.",
-            "Before you pull, check the channel clock inside your own server. Banner windows are printed in server time, so the closing moment in Bangladesh or Dubai may differ from the date on the banner. Confirming the in-game timer first avoids a last-minute surprise."
+            "Version 3.4 Phase II introduced Kafka as a limited S-Rank Electric Anomaly Agent in Zenless Zone Zero. The Final Act’s Nocturne channel runs from 1 January at 12:00 to 21 January at 14:59, according to the official server-time announcement.",
+            "Check the countdown in your own game before making any decision: local time in Bangladesh or elsewhere may differ from the server clock."
           ],
           "illustration": null
         },
         {
-          "heading": "Plan your Polychromes",
+          "heading": "Try the Agent before deciding",
           "paragraphs": [
-            "Decide your budget before the first ten-pull. Count your current Polychromes, Encrypted Master Tapes and pity, then set a stopping point you are comfortable with whether Kafka arrives early or not. A clear plan keeps a celebration banner fun instead of stressful.",
-            "If you need a top-up, message Platinamo on WhatsApp or Messenger with your server and the amount you have in mind. The team confirms the available method and price before you pay, so there are no surprises about region or delivery."
+            "The official The Final Callback trial lets Proxies experience Kafka’s playstyle during the event. Try the stage before deciding whether her role fits the squads and Agents you already enjoy.",
+            "Use the official channel details to review the rules, your available resources and any guarantee progress. Set a comfortable budget in advance, and remember that saving your Polychromes is always an option."
           ],
           "illustration": null
         },
         {
-          "heading": "Try before you commit",
+          "heading": "Planning your next adventure",
           "paragraphs": [
-            "Use any in-game trial or audition stage available during the window to feel Kafka's Electric Anomaly playstyle with your own squad. Anomaly teams reward timing and reactions, so a few minutes of testing tells you more than any tier list.",
-            "Think about who she will fight beside. Support and Anomaly teammates who help maintain Shock and trigger Disorder make her kit shine, while a squad you already enjoy is worth more than a theoretically perfect one you never play."
-          ],
-          "illustration": null
-        },
-        {
-          "heading": "Pulling or saving?",
-          "paragraphs": [
-            "Are you pulling for Kafka, saving for the next banner, or waiting to see how she performs? Share your plan with the Platinamo community and compare notes with other Proxies starting the year in New Eridu.",
-            "Platinamo has served gamers since 2017 as your trusted virtual companion. Whatever you decide, good luck on your pulls, and may the violet moon be kind."
+            "If you are considering a purchase, confirm the available product, region, delivery method and total with Platinamo first. Use publisher-permitted payment routes and never share passwords or verification codes.",
+            "Whether you are trying the new Agent or saving for a later channel, share your plans with the community. For current event terms and exact availability, refer to the official notice below."
           ],
           "illustration": null
         }
@@ -66,6 +58,10 @@
         {
           "label": "Original Platinamo Facebook post",
           "url": "https://facebook.com/100051533292927/posts/pfbid08mxE8YMp3QpVJmfrZiwszkwCzp4WBViTH51VQLBdNwjE5b3QeiFBZHhYUxG4nkb5l/"
+        },
+        {
+          "label": "HoYoverse · V3.4 limited-time channels (Phase II)",
+          "url": "https://zenless.hoyoverse.com/m/en-us/news/168538"
         }
       ],
       "video": null
