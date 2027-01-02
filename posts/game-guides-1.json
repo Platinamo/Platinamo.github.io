@@ -124,24 +124,24 @@
       "content_id": "secure-adventure-genshin-honkai-wuthering-waves",
       "status": "published",
       "publish_at": "2024-05-30T06:28:48Z",
-      "published_at": "2024-05-30T06:28:48Z",
-      "published_date": null,
+      "published_at": null,
+      "published_date": "2024-05-30",
       "website_published_at": null,
       "social_publications": [
         {
           "platform": "facebook",
           "url": "https://facebook.com/100051533292927/posts/pfbid021fnwxT6CwgTpHFdTmbmTy9YH4Nm43bqQ6xDsnuaWYz2cnic9gKfQejTnt7Lm27K2l/",
-          "published_at": "2024-05-30T06:28:48Z"
+          "published_at": null
         }
       ],
       "url": "https://platinamo.com/posts/secure-adventure-genshin-honkai-wuthering-waves.html",
       "category": "Game guides",
       "spoiler_level": "none",
       "title": "Level Up Your Adventure Securely: Genshin, Star Rail and Wuthering Waves",
-      "description": "From Platinamo in May 2024: a broad account-safety guide for Genshin Impact, Honkai: Star Rail and Wuthering Waves purchases.",
-      "image_path": "assets/games/secure-adventure-genshin-honkai-wuthering-waves.jpg",
+      "description": "Our May 2024 multi-game post, revisited with practical account safety guidance for Genshin Impact, Honkai: Star Rail and Wuthering Waves.",
+      "image_path": "assets/games/secure-adventure-guide-2024.jpg",
       "image_sha256": "e2bc9764e07f14534966e1e4f87b1d55d5de107f45de46395b1f83aca5ffbbbc",
-      "image_alt": "Platinamo artwork listing Genshin Impact Welkin Moon and Gnostic Hymn, Honkai: Star Rail Express Supply Pass and Nameless Glory, and Wuthering Waves Lunite Subscription and Pioneer Podcast",
+      "image_alt": "2024 Platinamo artwork showcasing passes for Genshin Impact, Honkai: Star Rail and Wuthering Waves",
       "related_product_ids": [
         "genshin-impact",
         "honkai-star-rail",
@@ -152,7 +152,7 @@
           "heading": "What the May 2024 post covered",
           "paragraphs": [
             "On 30 May 2024, Platinamo invited players to level up their adventures securely across Genshin Impact, Honkai: Star Rail and Wuthering Waves. The artwork highlighted familiar monthly-style options for each game: Welkin Moon and Gnostic Hymn, Express Supply Pass and Nameless Glory, and Lunite Subscription and Pioneer Podcast.",
-            "This journal version keeps that announcement as history, but puts account safety first. A subscription or top-up is never worth losing the account it was meant to improve."
+            "The original 2024 artwork advertised login-based ordering. This historical record is not a current offer or an endorsement of sharing account credentials. Check the publisher’s current rules and ask about permitted options first."
           ],
           "illustration": null
         },
@@ -188,7 +188,7 @@
         },
         {
           "label": "HoYoverse · Genshin Impact account security information",
-          "url": "https://www.hoyolab.com/article/14915620/"
+          "url": "https://genshin.hoyoverse.com/en/news/detail/28606"
         },
         {
           "label": "HoYoverse · Genshin Impact terms",
