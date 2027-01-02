@@ -1,6 +1,6 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 4,
+  "total_posts": 5,
   "volumes": [
     {
       "file": "posts/celebrations-1.json",
@@ -13,6 +13,12 @@
       "category": "Game guides",
       "volume": 1,
       "count": 2
+    },
+    {
+      "file": "posts/world-regions-1.json",
+      "category": "World & regions",
+      "volume": 1,
+      "count": 1
     }
   ]
 }
