@@ -8,14 +8,36 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
 import editorial_guard as guard
 from generate_feed import complete_post_fields
 
-FIXED = datetime(2026, 12, 30, tzinfo=timezone.utc)
+BASE_FIXTURE_TIME = datetime(2026, 12, 30, tzinfo=timezone.utc)
+
+
+def fixture_clock(rows):
+    """Deterministic QA time after all published production records in the fixture.
+
+    A fixed historical clock fails when a legitimate later article enters the
+    copied base. Held entries must not advance the clock. Production validation
+    still runs with the real clock before this isolated synthetic test.
+    """
+    times = [BASE_FIXTURE_TIME]
+    for row in rows:
+        if row.get("status") != "published":
+            continue
+        values = [row.get("publish_at"), row.get("published_at"),
+                  row.get("website_published_at")]
+        values.extend(social.get("published_at") for social in row.get("social_publications", []))
+        times.extend(guard.g.parse_dt(value) for value in values if value)
+        if row.get("published_date"):
+            times.append(datetime.fromisoformat(row["published_date"]).replace(tzinfo=timezone.utc))
+    return max(times)
+
+
 ENV = dict(os.environ, GIT_AUTHOR_NAME="QA", GIT_AUTHOR_EMAIL="qa@example.invalid", GIT_COMMITTER_NAME="QA", GIT_COMMITTER_EMAIL="qa@example.invalid")
 
 
@@ -45,6 +67,15 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
     base = commit(root, "trusted site fixture")
     guard.ROOT = root
     original = json.loads((root/guard.MANIFEST).read_text())
+    fixed = fixture_clock(original)
+    future = (fixed + timedelta(days=1)).isoformat()
+    assert fixture_clock(original + [{"status": "held", "publish_at": future}]) == fixed
+    try:
+        guard.g.validate_publications({"published_date": (fixed + timedelta(days=1)).date().isoformat()}, fixed)
+    except ValueError as exc:
+        assert "cannot be in the future" in str(exc)
+    else:
+        raise AssertionError("future public date was accepted")
     # A valid new article in a temporary repo, with intentionally synthetic QA source.
     original_article = next(x for x in original if x["content_id"] == "genshin-adventure-awaits")
     fixture = copy.deepcopy(original_article)
@@ -63,7 +94,7 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
     source_head = commit(root, "source only")
     git(root, "checkout", "--detach", base)
     out = Path(tmp)/"generated"
-    errors = guard.verify(base, source_head, "editorial/qa", out, FIXED)
+    errors = guard.verify(base, source_head, "editorial/qa", out, fixed)
     assert errors and all("stale/missing generated output" in e for e in errors), errors
     assert (out/"posts/qa-only-new-article.html").exists()
     assert 'data-youtube-id="QAfixture01"' in (out/"posts/qa-only-new-article.html").read_text()
@@ -76,7 +107,7 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
             shutil.copyfile(path,dest)
     ready=commit(root,"trusted generated outputs")
     git(root,"checkout","--detach",base)
-    assert guard.verify(base, ready, "editorial/qa", Path(tmp)/"verified", FIXED)==[]
+    assert guard.verify(base, ready, "editorial/qa", Path(tmp)/"verified", fixed)==[]
     # Run original regression tests on a multi-article generated tree.
     git(root, "checkout", "--detach", ready)
     subprocess.run([sys.executable, "tests/test_storefront.py"],cwd=root,check=True)
@@ -91,7 +122,7 @@ with tempfile.TemporaryDirectory(prefix="platinamo-editorial-test-") as tmp:
     (root/"assets/blog-v2.css").write_text("/* unauthorized QA change */")
     invalid=commit(root,"invalid editorial fixture")
     git(root,"checkout","--detach",base)
-    errors=guard.verify(base,invalid,"editorial/qa",Path(tmp)/"invalid",FIXED)
+    errors=guard.verify(base,invalid,"editorial/qa",Path(tmp)/"invalid",fixed)
     for phrase in ("forbidden editorial change","duplicate artwork hash","duplicate source URL","invalid category","held article has public HTML"):
         assert any(phrase in e for e in errors), (phrase,errors)
     assert not (Path(tmp)/"invalid").exists()

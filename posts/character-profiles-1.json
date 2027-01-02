@@ -1,0 +1,71 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Character profiles",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "honkai-star-rail-latest-characters-light-cone-2024",
+      "status": "published",
+      "publish_at": "2024-02-29T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-02-29",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0aiyd8Gir4gdy6ABKP6AHAUXbKNdVt4iM8mCuRKSqpkJSi2UBHGQqhVpEcYWhWwA3l/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/honkai-star-rail-latest-characters-light-cone-2024.html",
+      "category": "Character profiles",
+      "spoiler_level": "none",
+      "title": "Honkai: Star Rail — Sparkle, Jing Yuan and Their Light Cone Event",
+      "description": "A historical look at February 2024's Character Event Warp Part 2, featuring Sparkle, Jing Yuan, Earthly Escapade and Before Dawn.",
+      "image_path": "assets/games/honkai-star-rail-latest-characters-light-cone-2024.jpg",
+      "image_sha256": "d449865b60c29fd0693d02667d948854ffc132ef6f9164ade08d78efe5bb0597",
+      "image_alt": "Platinamo Character Event Warp Part 2 artwork featuring Jing Yuan and Sparkle with their banner names",
+      "related_product_ids": [
+        "honkai-star-rail"
+      ],
+      "sections": [
+        {
+          "heading": "Two familiar faces on the Astral Express",
+          "paragraphs": [
+            "Platinamo's 29 February 2024 announcement showcased the second phase of the Honkai: Star Rail character event. The artwork featured Jing Yuan and Sparkle. HoYoverse listed Sparkle as a Quantum Harmony character and Jing Yuan as a Lightning Erudition character. Their respective Character Event Warps ran from 29 February to 26 March 2024 (server time)."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "The companion Light Cone event",
+          "paragraphs": [
+            "The same phase offered Earthly Escapade (Harmony) and Before Dawn (Erudition) through separate Light Cone Event Warps. The original Facebook post included the companion campaign artwork; the official notices below identify the corresponding characters and Light Cones."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Plan around your account",
+          "paragraphs": [
+            "Review your current roster and available Light Cones before spending resources. A character's role and compatible equipment matter more than the excitement of a new banner alone. Set a spending limit and check the current in-game notice before any purchase. This historical event has ended; it is not a current availability announcement."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0aiyd8Gir4gdy6ABKP6AHAUXbKNdVt4iM8mCuRKSqpkJSi2UBHGQqhVpEcYWhWwA3l/"
+        },
+        {
+          "label": "HoYoverse · February 2024 Character Event Warps",
+          "url": "https://www.hoyolab.com/article/25550561"
+        },
+        {
+          "label": "HoYoverse · February 2024 Light Cone Event Warps",
+          "url": "https://www.hoyolab.com/article/25550638"
+        }
+      ],
+      "video": null
+    }
+  ]
+}

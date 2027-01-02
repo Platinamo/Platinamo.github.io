@@ -1,12 +1,24 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 5,
+  "total_posts": 11,
   "volumes": [
+    {
+      "file": "posts/banners-events-1.json",
+      "category": "Banners & events",
+      "volume": 1,
+      "count": 1
+    },
     {
       "file": "posts/celebrations-1.json",
       "category": "Celebrations",
       "volume": 1,
-      "count": 2
+      "count": 3
+    },
+    {
+      "file": "posts/character-profiles-1.json",
+      "category": "Character profiles",
+      "volume": 1,
+      "count": 1
     },
     {
       "file": "posts/community-1.json",
@@ -18,7 +30,19 @@
       "file": "posts/game-guides-1.json",
       "category": "Game guides",
       "volume": 1,
-      "count": 2
+      "count": 3
+    },
+    {
+      "file": "posts/gameplay-mechanics-1.json",
+      "category": "Gameplay & mechanics",
+      "volume": 1,
+      "count": 1
+    },
+    {
+      "file": "posts/product-updates-1.json",
+      "category": "Product updates",
+      "volume": 1,
+      "count": 1
     }
   ]
 }
