@@ -6,57 +6,47 @@
     {
       "content_id": "honkai-star-rail-latest-characters-light-cone-2024",
       "status": "published",
-      "publish_at": "2024-02-29T08:41:17Z",
-      "published_at": "2024-02-29T08:41:17Z",
-      "published_date": null,
+      "publish_at": "2024-02-29T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-02-29",
       "website_published_at": null,
       "social_publications": [
         {
           "platform": "facebook",
           "url": "https://facebook.com/100051533292927/posts/pfbid0aiyd8Gir4gdy6ABKP6AHAUXbKNdVt4iM8mCuRKSqpkJSi2UBHGQqhVpEcYWhWwA3l/",
-          "published_at": "2024-02-29T08:41:17Z"
+          "published_at": null
         }
       ],
       "url": "https://platinamo.com/posts/honkai-star-rail-latest-characters-light-cone-2024.html",
       "category": "Character profiles",
       "spoiler_level": "none",
-      "title": "Honkai: Star Rail — Latest Characters and Light Cone Event",
-      "description": "A look back at Platinamo's February 2024 Honkai: Star Rail post on the latest characters, the character event and its Light Cone.",
+      "title": "Honkai: Star Rail — Sparkle, Jing Yuan and Their Light Cone Event",
+      "description": "A historical look at February 2024's Character Event Warp Part 2, featuring Sparkle, Jing Yuan, Earthly Escapade and Before Dawn.",
       "image_path": "assets/games/honkai-star-rail-latest-characters-light-cone-2024.jpg",
       "image_sha256": "d449865b60c29fd0693d02667d948854ffc132ef6f9164ade08d78efe5bb0597",
-      "image_alt": "Platinamo Honkai: Star Rail Character Event Warp Part 2 campaign artwork",
+      "image_alt": "Platinamo Character Event Warp Part 2 artwork featuring Jing Yuan and Sparkle with their banner names",
       "related_product_ids": [
         "honkai-star-rail"
       ],
       "sections": [
         {
-          "heading": "A new character event arrives",
+          "heading": "Two familiar faces on the Astral Express",
           "paragraphs": [
-            "On 29 February 2024, Platinamo shared a post unveiling the latest characters in the Honkai: Star Rail universe and inviting Trailblazers into a new character event. Character events are often the moments when a journey changes direction: a new face joins the roster, familiar team ideas are tested again, and players start thinking about which combinations they want to build next.",
-            "This archive entry keeps that moment in the Platinamo journal. It is a historical record of the February 2024 post, not a promise that the same event, banner or offer is available today. For anything current, always check the in-game notices and the official Honkai: Star Rail channels first."
+            "Platinamo's 29 February 2024 announcement showcased the second phase of the Honkai: Star Rail character event. The artwork featured Jing Yuan and Sparkle. HoYoverse listed Sparkle as a Quantum Harmony character and Jing Yuan as a Lightning Erudition character. Their respective Character Event Warps ran from 29 February to 26 March 2024 (server time)."
           ],
           "illustration": null
         },
         {
-          "heading": "Why characters and Light Cones belong together",
+          "heading": "The companion Light Cone event",
           "paragraphs": [
-            "A character is only part of the picture in Honkai: Star Rail. Light Cones shape how a character performs, and the pairing between a character and a suitable Light Cone can matter as much as the character alone. That is why character event announcements and Light Cone details are usually read side by side before players decide where to spend their resources.",
-            "When a new event appears, it helps to slow down and ask a few simple questions. Does the character fit the teams you already enjoy? Do you have, or can you realistically obtain, a Light Cone that supports the role? Are you pulling because the character genuinely improves your account, or only because the banner is new? A clear answer saves resources for the characters you will still be using months later."
+            "The same phase offered Earthly Escapade (Harmony) and Before Dawn (Erudition) through separate Light Cone Event Warps. The original Facebook post included the companion campaign artwork; the official notices below identify the corresponding characters and Light Cones."
           ],
           "illustration": null
         },
         {
-          "heading": "Planning before you pull",
+          "heading": "Plan around your account",
           "paragraphs": [
-            "Every Trailblazer has a different budget and a different roster, so there is no single right way to approach an event warp. Some players save for one favourite character, others spread their resources across a wider team. Either way, deciding your limit before the event starts is the healthiest habit, and checking the official event details in game is the safest way to confirm timing and contents.",
-            "If you are considering a top-up or subscription for Honkai: Star Rail, confirm the current options, region and method with Platinamo before you proceed, and use only a payment route permitted by the publisher. Never share your password or one-time verification codes with anyone."
-          ],
-          "illustration": null
-        },
-        {
-          "heading": "Looking back",
-          "paragraphs": [
-            "Posts like this February 2024 announcement are part of Platinamo's history with the Honkai: Star Rail community in Bangladesh and beyond. The characters and events keep changing, but the excitement of a new arrival on the Astral Express remains the same. Thank you for travelling with us, and may your next warp be kind."
+            "Review your current roster and available Light Cones before spending resources. A character's role and compatible equipment matter more than the excitement of a new banner alone. Set a spending limit and check the current in-game notice before any purchase. This historical event has ended; it is not a current availability announcement."
           ],
           "illustration": null
         }
@@ -67,8 +57,12 @@
           "url": "https://facebook.com/100051533292927/posts/pfbid0aiyd8Gir4gdy6ABKP6AHAUXbKNdVt4iM8mCuRKSqpkJSi2UBHGQqhVpEcYWhWwA3l/"
         },
         {
-          "label": "HoYoverse · Honkai: Star Rail characters",
-          "url": "https://hsr.hoyoverse.com/en-us/character?type=news"
+          "label": "HoYoverse · February 2024 Character Event Warps",
+          "url": "https://www.hoyolab.com/article/25550561"
+        },
+        {
+          "label": "HoYoverse · February 2024 Light Cone Event Warps",
+          "url": "https://www.hoyolab.com/article/25550638"
         }
       ],
       "video": null
