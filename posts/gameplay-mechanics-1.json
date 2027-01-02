@@ -6,22 +6,22 @@
     {
       "content_id": "genshin-impact-cloud-coin-packages-2024",
       "status": "published",
-      "publish_at": "2024-05-21T07:41:09Z",
-      "published_at": "2024-05-21T07:41:09Z",
+      "publish_at": "2024-05-21T00:00:00Z",
+      "published_at": null,
       "published_date": "2024-05-21",
       "website_published_at": null,
       "social_publications": [
         {
           "platform": "facebook",
           "url": "https://facebook.com/100051533292927/posts/pfbid02nsbkwu1gK6o8nouUmxyFscR9VKfoagwtnmJikFwHcgeT83sQpiM69DxmgQFD1qxPl/",
-          "published_at": "2024-05-21T07:41:09Z"
+          "published_at": null
         }
       ],
       "url": "https://platinamo.com/posts/genshin-impact-cloud-coin-packages-2024.html",
       "category": "Gameplay & mechanics",
       "spoiler_level": "none",
       "title": "Genshin Impact Cloud Coins Explained: The May 2024 Packages",
-      "description": "A look back at the Cloud Coin packages Platinamo shared in May 2024, and how Cloud Coins convert into Genshin Impact cloud play time.",
+      "description": "Four Cloud Coin packages from our May 2024 announcement, their equivalent play time, and how HoYoverse's cloud billing works.",
       "image_path": "assets/games/genshin-impact-cloud-coin-packages-2024.jpg",
       "image_sha256": "274b7ceab878e7d54646d4c8d422795858ad10f9e92595749798ac5766810768",
       "image_alt": "Platinamo Genshin Impact Cloud Coin artwork listing 180, 550, 930 and 1,400 minute packages beside a purple-haired character",
@@ -30,34 +30,24 @@
       ],
       "sections": [
         {
-          "heading": "What Cloud Coins are for",
+          "heading": "Cloud play and billing",
           "paragraphs": [
-            "Genshin Impact Cloud is the cloud version of Genshin Impact, built for playing without installing the full game package on your device. Instead of paying only for in-game items, cloud play is billed by time, and Cloud Coins are the currency used for that billing.",
-            "HoYoverse's official Cloud FAQ explains the standard rate as 10 Cloud Coins per minute of play. That simple conversion is why package sizes are usually shown in two ways at once: the number of coins, and the minutes of cloud play those coins represent."
+            "Genshin Impact Cloud streams the game rather than requiring the full local installation. HoYoverse's official Cloud FAQ lists a billing rate of 10 Cloud Coins per minute. An active Cloud Pass and remaining free trial time are used before Cloud Coins, in that order."
           ],
           "illustration": null
         },
         {
-          "heading": "The packages in our May 2024 post",
+          "heading": "The May 2024 packages",
           "paragraphs": [
-            "On 21 May 2024, Platinamo shared four Cloud Coin packages on Facebook: 1,800 Cloud Coins for 180 minutes, 5,500 Cloud Coins for 550 minutes, 9,300 Cloud Coins for 930 minutes, and 14,000 Cloud Coins for 1,400 minutes.",
-            "Read as play time, those options range from a three-hour session to well over twenty hours. The smaller package suits a short stretch of dailies, story or exploration, while the larger ones were aimed at players who expected to return to the cloud version regularly rather than topping up a little at a time."
+            "Platinamo's 21 May 2024 artwork listed four packages: 1,800 coins for 180 minutes (3 hours); 5,500 for 550 minutes (9 hours 10 minutes); 9,300 for 930 minutes (15 hours 30 minutes); and 14,000 for 1,400 minutes (23 hours 20 minutes)."
           ],
           "illustration": null
         },
         {
-          "heading": "Choosing a size that fits your routine",
+          "heading": "Choose according to your routine",
           "paragraphs": [
-            "The right size depends less on the biggest number and more on how you actually play. If you only need cloud access while travelling, waiting for an update, or using a device with limited storage, a smaller package can be enough. If cloud is your main way into Teyvat, counting your usual weekly hours first gives a clearer picture than guessing.",
-            "It also helps to check what trial time or pass benefits are already on your account before buying more coins, since the official billing order can use an active Cloud Pass or Free Trial time before Cloud Coins are spent."
-          ],
-          "illustration": null
-        },
-        {
-          "heading": "A historical note, not a current offer",
-          "paragraphs": [
-            "This article preserves a May 2024 community post for the Platinamo journal. Package names, availability, prices and regional access can change, so this page does not claim that these exact packages are available today or at any particular price.",
-            "For the current rules, regions and billing details, check the official Genshin Impact Cloud pages linked below. If you want to ask Platinamo what is available now, message us with your game and region and we will confirm the current options before you decide."
+            "Check whether your account already has an active pass or trial time, then estimate how much time you expect to spend in the cloud version. For example, a player expecting six hours of cloud play would need 3,600 coins if no pass or free time applies.",
+            "This is an archive of the May 2024 offer, not a current price or availability claim. Check the official regional access and billing information and confirm current options with Platinamo before ordering."
           ],
           "illustration": null
         }
