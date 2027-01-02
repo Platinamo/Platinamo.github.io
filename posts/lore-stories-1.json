@@ -1,78 +1,72 @@
 {
-    "_comment": "Append approved articles only; maximum 100 per volume.",
-    "category": "Lore & stories",
-    "posts": [
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Lore & stories",
+  "posts": [
+    {
+      "category": "Lore & stories",
+      "content_id": "camellya-end-of-lost-trail-2024",
+      "description": "A look back at Platinamo's December 2024 Wuthering Waves announcement featuring Camellya's End of Lost Trail Convene and Red Spring.",
+      "image_alt": "Platinamo Wuthering Waves artwork for the End of Lost Trail Featured Resonator Convene, showing Camellya in red and white against a dark floral background",
+      "image_path": "assets/games/camellya-end-of-lost-trail-2024.jpg",
+      "image_sha256": "d2cc5db944cb957d1c6a3b18896b940e73587c7c208cff0fe367bc964baf8c77",
+      "publish_at": "2024-12-07T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-12-07",
+      "references": [
         {
-            "category": "Lore & stories",
-            "content_id": "camellya-end-of-lost-trail-2024",
-            "description": "A look back at Platinamo's December 2024 Wuthering Waves post on Camellya and the End of Lost Trail Featured Resonator Convene.",
-            "image_alt": "Platinamo Wuthering Waves artwork for the End of Lost Trail Featured Resonator Convene, showing Camellya in red and white against a dark floral background",
-            "image_path": "assets/games/camellya-end-of-lost-trail-2024.jpg",
-            "image_sha256": "d2cc5db944cb957d1c6a3b18896b940e73587c7c208cff0fe367bc964baf8c77",
-            "publish_at": "2024-12-07T09:11:22Z",
-            "published_at": "2024-12-07T09:11:22Z",
-            "published_date": null,
-            "references": [
-                {
-                    "label": "Original Platinamo Facebook post",
-                    "url": "https://facebook.com/100051533292927/posts/pfbid07aPMHSbNfovsYTk6wxCApUH5TUFGuDUBHMxhkbhyG4ujkVogaazyJsvhc2v7TVGSl/"
-                },
-                {
-                    "label": "Wuthering Waves \u00b7 official news",
-                    "url": "https://wutheringwaves.kurogames.com/en/main/news/"
-                }
-            ],
-            "related_product_ids": [
-                "wuthering-waves"
-            ],
-            "sections": [
-                {
-                    "heading": "A dark trail opens in December 2024",
-                    "illustration": null,
-                    "paragraphs": [
-                        "On 7 December 2024, Platinamo invited Wuthering Waves players to dive into the dark and mysterious world of End of Lost Trail, with Camellya as the featured Resonator ready to rise to the challenge. The artwork set the tone immediately: deep reds, shadowy florals and Camellya at the centre of the Featured Resonator Convene banner.",
-                        "This journal entry preserves that December 2024 moment as part of Platinamo's history with the game. It is a historical record, not a claim that the same Convene, banner or offer is available today. For anything current, always check the in-game notices and the official Wuthering Waves channels first."
-                    ]
-                },
-                {
-                    "heading": "Why a featured Resonator draws a crowd",
-                    "illustration": null,
-                    "paragraphs": [
-                        "A featured Resonator Convene is one of those moments when a whole community looks in the same direction. Players who have been saving their resources start doing the maths, players who are still deciding read every official detail they can find, and everyone else simply enjoys the artwork and the atmosphere around a new arrival.",
-                        "The healthiest way to approach any Convene is to decide your limit before you begin. Ask whether the featured Resonator fits the teams you already enjoy playing, whether you can realistically build around them with what you have, and whether you would still be happy with the decision after the excitement of the first day fades. A clear budget, set in advance, protects both your account and your enjoyment of the game."
-                    ]
-                },
-                {
-                    "heading": "Enjoying the story without spoilers",
-                    "illustration": null,
-                    "paragraphs": [
-                        "Part of the pleasure of Wuthering Waves is discovering its world at your own pace. A title like End of Lost Trail promises mystery, and that mystery lands best when you meet it in game rather than through second-hand summaries. This article deliberately stays spoiler-free: no plot turns, no character secrets and no claims about abilities are retold here.",
-                        "If you are returning to the game after a break, or starting fresh, let the official news and the in-game story guide you. Official announcements confirm what is actually live, while the story itself is where Camellya and the world around her should be experienced first-hand."
-                    ]
-                },
-                {
-                    "heading": "Looking back, and playing safely",
-                    "illustration": null,
-                    "paragraphs": [
-                        "Posts like this December 2024 announcement mark the chapters of Platinamo's journey alongside Wuthering Waves players in Bangladesh and beyond. Convene banners come and go, but the excitement of a featured Resonator arriving never really gets old.",
-                        "If you are considering a top-up or subscription for Wuthering Waves, confirm the current options, region and method with Platinamo before you proceed, and use only a payment route permitted by the publisher. Never share your password or one-time verification codes with anyone. Thank you for walking the trail with us."
-                    ]
-                }
-            ],
-            "social_publications": [
-                {
-                    "platform": "facebook",
-                    "published_at": "2024-12-07T09:11:22Z",
-                    "url": "https://facebook.com/100051533292927/posts/pfbid07aPMHSbNfovsYTk6wxCApUH5TUFGuDUBHMxhkbhyG4ujkVogaazyJsvhc2v7TVGSl/"
-                }
-            ],
-            "spoiler_level": "none",
-            "status": "published",
-            "title": "Camellya \u2014 End of Lost Trail in Wuthering Waves",
-            "url": "https://platinamo.com/posts/camellya-end-of-lost-trail-2024.html",
-            "video": null,
-            "website_published_at": null
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid07aPMHSbNfovsYTk6wxCApUH5TUFGuDUBHMxhkbhyG4ujkVogaazyJsvhc2v7TVGSl/"
+        },
+        {
+          "label": "Kuro Games · Version 1.4 update details",
+          "url": "https://wutheringwaves.kurogames.com/m/en/main/news/detail/1647"
+        },
+        {
+          "label": "Kuro Games · End of Lost Trail Featured Resonator Convene",
+          "url": "https://wutheringwaves.kurogames.com/m/en/main/news/detail/1644"
         }
-    ],
-    "volume": 1
+      ],
+      "related_product_ids": [
+        "wuthering-waves"
+      ],
+      "sections": [
+        {
+          "heading": "Camellya and the End of Lost Trail",
+          "paragraphs": [
+            "On 7 December 2024, Platinamo highlighted Camellya in Wuthering Waves and her End of Lost Trail Featured Resonator Convene. The announcement also mentioned Red Spring, the five-star sword featured through its own weapon Convene. Kuro Games' Version 1.4 update confirmed both featured items.",
+            "Our artwork captured the character's dark floral aesthetic without giving away story details. This is a record of the December 2024 campaign, not an announcement that either banner is active today."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Plan around the character, not the countdown",
+          "paragraphs": [
+            "A featured character and a featured weapon are separate decisions. Try the available character trial, review official descriptions, and decide whether the character fits the teams you enjoy. Set a spending limit before opening any Convene; saving for a different character is a valid choice."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Follow the official notices",
+          "paragraphs": [
+            "Check the current in-game Convene schedule and official Wuthering Waves news for active events and terms. If you wish to enquire about a top-up, confirm region, current product and method with Platinamo before paying. Use only publisher-permitted payment routes and keep passwords and one-time codes private."
+          ],
+          "illustration": null
+        }
+      ],
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "published_at": null,
+          "url": "https://facebook.com/100051533292927/posts/pfbid07aPMHSbNfovsYTk6wxCApUH5TUFGuDUBHMxhkbhyG4ujkVogaazyJsvhc2v7TVGSl/"
+        }
+      ],
+      "spoiler_level": "none",
+      "status": "published",
+      "title": "Camellya — End of Lost Trail in Wuthering Waves",
+      "url": "https://platinamo.com/posts/camellya-end-of-lost-trail-2024.html",
+      "video": null,
+      "website_published_at": null
+    }
+  ],
+  "volume": 1
 }
