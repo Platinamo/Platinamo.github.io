@@ -6,15 +6,15 @@
     {
       "content_id": "natlan-arrives-genshin-impact-2024",
       "status": "published",
-      "publish_at": "2024-08-28T09:36:00Z",
-      "published_at": "2024-08-28T09:36:00Z",
-      "published_date": null,
+      "publish_at": "2024-08-28T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-08-28",
       "website_published_at": null,
       "social_publications": [
         {
           "platform": "facebook",
           "url": "https://facebook.com/100051533292927/posts/pfbid02eyFBKJPZwovf18Esq5e3od6CkDcDF9JqkEtZFbwNA9YRG7sHXUSQJUb3Jy3X1ekSl/",
-          "published_at": "2024-08-28T09:36:00Z"
+          "published_at": null
         }
       ],
       "url": "https://platinamo.com/posts/natlan-arrives-genshin-impact-2024.html",
@@ -30,34 +30,24 @@
       ],
       "sections": [
         {
-          "heading": "A new nation opens its gates",
+          "heading": "Welcome to the nation of Pyro",
           "paragraphs": [
-            "On 28 August 2024, Platinamo marked one of the biggest moments in Genshin Impact's calendar: the arrival of Natlan with Version 5.0. After the courts and waters of Fontaine, Travelers were invited to a very different landscape — a nation shaped by fire, competition and tribes, where the journey itself became part of the celebration.",
-            "This journal entry preserves that August 2024 announcement as part of Platinamo's history. It is a historical record of the launch moment, written without story spoilers, so new and returning players can enjoy discovering Natlan's people and places for themselves."
+            "On 28 August 2024, Platinamo marked the arrival of Natlan in Genshin Impact Version 5.0. HoYoverse confirmed the region's launch on the same date, inviting Travelers into the Land of Saurians. The original artwork celebrated this new chapter of exploration.",
+            "After Fontaine, Natlan brought a different landscape and approach to movement. This historical entry preserves the launch moment without revealing its story."
           ],
           "illustration": null
         },
         {
-          "heading": "Exploring the nation of Pyro",
+          "heading": "Explore at your own pace",
           "paragraphs": [
-            "Natlan's identity is built around movement. Its varied terrain rewards players who climb, glide, swim and experiment with the region's traversal mechanics and the companions who help you cross it. Taking time to learn those systems early makes exploration smoother and turns simply getting around into part of the fun.",
-            "As with every new region, it helps to explore at your own pace: unlock waypoints and Statues of The Seven as you go, read the in-game tutorials, and check the official interactive map when you want to plan a route. There is no need to rush — a new nation is best savoured, not sprinted through."
+            "Learn the local traversal mechanics and watch how terrain changes your route. Unlock waypoints and Statues of The Seven as you travel, and use the official interactive map when you want to revisit an area or plan a route. The in-game tutorials are useful when an unfamiliar movement ability appears."
           ],
           "illustration": null
         },
         {
-          "heading": "Getting ready for a big update",
+          "heading": "Prepare before a major expansion",
           "paragraphs": [
-            "A major version launch is also a good moment to prepare your account. Check your storage space and download the update in advance where possible, review your characters and resources, and decide calmly what you want to work toward before new banners tempt you to spend on impulse.",
-            "If you are considering a top-up or subscription, confirm the current options, region and method first, and always protect your account: never share your password or one-time verification codes, and check the publisher's current rules on payment channels. Platinamo can confirm what is currently available before you decide, so there are no surprises."
-          ],
-          "illustration": null
-        },
-        {
-          "heading": "Natlan, then and now",
-          "paragraphs": [
-            "Since August 2024, Natlan has grown through further updates, events and stories, and it now sits alongside Mondstadt, Liyue, Inazuma, Sumeru and Fontaine as one of the defining chapters of the Traveler's journey. Looking back at this launch post is a reminder of the excitement that greeted its first day.",
-            "Whether you arrived in Natlan on day one or are only setting out now, thank you for sharing the journey with Platinamo. For current game details, always check the official Genshin Impact channels and in-game notices."
+            "Large version updates can require substantial storage and download time. HoYoverse published its maintenance and storage guidance for Version 5.0 before launch; for later versions, check the corresponding current notice rather than relying on old requirements. Review your resources and set a budget before choosing any purchases. For current products, ask Platinamo about availability and use publisher-permitted payment methods."
           ],
           "illustration": null
         }
@@ -72,8 +62,12 @@
           "url": "https://genshin.hoyoverse.com/en/map"
         },
         {
-          "label": "HoYoverse · Genshin Impact Version 5.0 news",
-          "url": "https://genshin.hoyoverse.com/en/news/detail/125539"
+          "label": "HoYoverse · Natlan launch announcement",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/125557"
+        },
+        {
+          "label": "HoYoverse · Version 5.0 maintenance preview",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/125458"
         }
       ],
       "video": null
