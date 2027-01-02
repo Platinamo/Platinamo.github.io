@@ -1,6 +1,6 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 13,
+  "total_posts": 14,
   "volumes": [
     {
       "file": "posts/banners-events-1.json",
@@ -53,6 +53,12 @@
     {
       "file": "posts/product-updates-1.json",
       "category": "Product updates",
+      "volume": 1,
+      "count": 1
+    },
+    {
+      "file": "posts/world-regions-1.json",
+      "category": "World & regions",
       "volume": 1,
       "count": 1
     }

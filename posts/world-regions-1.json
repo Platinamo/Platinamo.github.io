@@ -1,0 +1,76 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "World & regions",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "natlan-arrives-genshin-impact-2024",
+      "status": "published",
+      "publish_at": "2024-08-28T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-08-28",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02eyFBKJPZwovf18Esq5e3od6CkDcDF9JqkEtZFbwNA9YRG7sHXUSQJUb3Jy3X1ekSl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/natlan-arrives-genshin-impact-2024.html",
+      "category": "World & regions",
+      "spoiler_level": "none",
+      "title": "Natlan Arrives — Genshin Impact Version 5.0",
+      "description": "A look back at Platinamo's August 2024 post welcoming Natlan, the nation of Pyro, as Genshin Impact Version 5.0 opened a new chapter of exploration.",
+      "image_path": "assets/games/natlan-arrives-genshin-impact-2024.jpg",
+      "image_sha256": "7fc23e282be9fe8563b103cb70d902269ff603921830c48046276b3e69c17046",
+      "image_alt": "Platinamo Genshin Impact artwork welcoming the arrival of Natlan in Version 5.0",
+      "related_product_ids": [
+        "genshin-impact"
+      ],
+      "sections": [
+        {
+          "heading": "Welcome to the nation of Pyro",
+          "paragraphs": [
+            "On 28 August 2024, Platinamo marked the arrival of Natlan in Genshin Impact Version 5.0. HoYoverse confirmed the region's launch on the same date, inviting Travelers into the Land of Saurians. The original artwork celebrated this new chapter of exploration.",
+            "After Fontaine, Natlan brought a different landscape and approach to movement. This historical entry preserves the launch moment without revealing its story."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Explore at your own pace",
+          "paragraphs": [
+            "Learn the local traversal mechanics and watch how terrain changes your route. Unlock waypoints and Statues of The Seven as you travel, and use the official interactive map when you want to revisit an area or plan a route. The in-game tutorials are useful when an unfamiliar movement ability appears."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Prepare before a major expansion",
+          "paragraphs": [
+            "Large version updates can require substantial storage and download time. HoYoverse published its maintenance and storage guidance for Version 5.0 before launch; for later versions, check the corresponding current notice rather than relying on old requirements. Review your resources and set a budget before choosing any purchases. For current products, ask Platinamo about availability and use publisher-permitted payment methods."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02eyFBKJPZwovf18Esq5e3od6CkDcDF9JqkEtZFbwNA9YRG7sHXUSQJUb3Jy3X1ekSl/"
+        },
+        {
+          "label": "HoYoverse · Genshin Impact official interactive map",
+          "url": "https://genshin.hoyoverse.com/en/map"
+        },
+        {
+          "label": "HoYoverse · Natlan launch announcement",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/125557"
+        },
+        {
+          "label": "HoYoverse · Version 5.0 maintenance preview",
+          "url": "https://genshin.hoyoverse.com/en/news/detail/125458"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
