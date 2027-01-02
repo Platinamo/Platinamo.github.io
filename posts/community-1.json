@@ -1,0 +1,62 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Community",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "eid-mubarak-2024-community-greeting",
+      "status": "published",
+      "publish_at": "2024-04-10T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-04-10",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0TSmfCkv8zBU1apYduvHK78PUEDXfyjNnWMePMZ2Si4MwX9LFaecoNrW4Qz6fej59l/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/eid-mubarak-2024-community-greeting.html",
+      "category": "Community",
+      "spoiler_level": "none",
+      "title": "Eid Mubarak 2024: A Greeting for the Platinamo Community",
+      "description": "Our April 2024 Eid greeting to the Platinamo gaming community, with thanks for the players, friends and families who share this journey with us.",
+      "image_path": "assets/games/eid-mubarak-2024-community-greeting.jpg",
+      "image_sha256": "413525e432e2aa30e8a2a272fbc06815683023e0ba3136e03dce6e15cf4f5a82",
+      "image_alt": "Platinamo Eid Mubarak greeting with glowing lanterns, calligraphy and a mosque skyline silhouette against a teal sky",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "Eid Mubarak from Platinamo",
+          "paragraphs": [
+            "On 10 April 2024, we wished our gaming community a joyful Eid filled with laughter and memorable gaming moments. This greeting is part of our community archive, celebrating the people behind the games we love.",
+            "Eid is a time for reflection, generosity and togetherness. Whether you spent the holiday with family, caught up with friends from afar or enjoyed a peaceful break, we hope the celebration gave you space to rest and reconnect."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "For the people behind each username",
+          "paragraphs": [
+            "Gaming can bring people together across distances, and holidays are a welcome reminder to make time for those who matter. A relaxed co-op session or a favourite game can be part of that celebration, without the pressure to complete every daily challenge or chase every event reward."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "With gratitude",
+          "paragraphs": [
+            "Thank you to everyone who has shared their gaming journey with Platinamo. To those who celebrated, Eid Mubarak. May your loved ones enjoy health, peace and happiness."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0TSmfCkv8zBU1apYduvHK78PUEDXfyjNnWMePMZ2Si4MwX9LFaecoNrW4Qz6fej59l/"
+        }
+      ],
+      "video": null
+    }
+  ]
+}

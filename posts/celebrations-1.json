@@ -79,6 +79,61 @@
       ],
       "video": null,
       "published_date": "2026-12-25"
+    },
+    {
+      "content_id": "ramadan-2024-calendar-dhaka",
+      "status": "published",
+      "publish_at": "2024-03-13T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-03-13",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HacpezbofapvuYFgRZbmfxdbDdC8fnVcTGzQHQrUQ8Ht5ujLsm7g9hq4VRRBnJ5Dl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/ramadan-2024-calendar-dhaka.html",
+      "category": "Celebrations",
+      "spoiler_level": "none",
+      "title": "Ramadan 2024 Calendar: Sehri and Iftar Times for Dhaka",
+      "description": "An archival look at the Ramadan 2024 calendar Platinamo shared for Dhaka, from 12 March to 10 April. Not a current timetable.",
+      "image_path": "assets/games/ramadan-2024-calendar-dhaka.jpg",
+      "image_sha256": "5b89b53616d527c013eeec303ba79b9098c2b2f731ad98863f130f6154b5bd03",
+      "image_alt": "Platinamo Ramadan 2024 calendar table listing Dhaka Sehri and Iftar times from 12 March to 10 April with lanterns and mosque silhouettes",
+      "related_product_ids": [],
+      "sections": [
+        {
+          "heading": "A calendar for our community",
+          "paragraphs": [
+            "On 13 March 2024, Platinamo shared a Ramadan calendar for Dhaka district. The original artwork listed Sehri and Iftar times for every day from 12 March to 10 April, alongside traditional Ramadan prayers. We preserve the design as a record of that community announcement."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Reading the historical schedule",
+          "paragraphs": [
+            "The first row lists Sehri at 4:51 AM and Iftar at 6:10 PM on 12 March. The 31 March row shows 4:30 AM and 6:18 PM; the final row on 10 April shows 4:20 AM and 6:22 PM.",
+            "These are entries from the original 2024 Dhaka artwork, not verified prayer times for the current year or for other districts. Always consult your local authoritative calendar for current observance."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Ramadan and our gaming community",
+          "paragraphs": [
+            "For those who observe Ramadan, gaming can fit around prayer, family, meals and rest. Arrange co-op sessions with friends in advance and take breaks when needed. Thank you to everyone who shared this season with the Platinamo community."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid02HacpezbofapvuYFgRZbmfxdbDdC8fnVcTGzQHQrUQ8Ht5ujLsm7g9hq4VRRBnJ5Dl/"
+        }
+      ],
+      "video": null
     }
   ]
 }
