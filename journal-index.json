@@ -1,6 +1,6 @@
 {
   "max_posts_per_volume": 100,
-  "total_posts": 12,
+  "total_posts": 13,
   "volumes": [
     {
       "file": "posts/banners-events-1.json",
@@ -41,6 +41,12 @@
     {
       "file": "posts/gameplay-mechanics-1.json",
       "category": "Gameplay & mechanics",
+      "volume": 1,
+      "count": 1
+    },
+    {
+      "file": "posts/offers-1.json",
+      "category": "Offers",
       "volume": 1,
       "count": 1
     },

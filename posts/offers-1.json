@@ -1,0 +1,67 @@
+{
+  "_comment": "Append approved articles only; maximum 100 per volume.",
+  "category": "Offers",
+  "volume": 1,
+  "posts": [
+    {
+      "content_id": "mlbb-weekly-pass-july-2024",
+      "status": "published",
+      "publish_at": "2024-07-04T00:00:00Z",
+      "published_at": null,
+      "published_date": "2024-07-04",
+      "website_published_at": null,
+      "social_publications": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0FxopJ8BZdYefDFKVTWqoFqGr843yXkwJiFLUoNatBLE5DjdwNQ29XVc48yUmHqaUl/",
+          "published_at": null
+        }
+      ],
+      "url": "https://platinamo.com/posts/mlbb-weekly-pass-july-2024.html",
+      "category": "Offers",
+      "spoiler_level": "none",
+      "title": "MLBB Weekly Pass at Platinamo: 220 Diamonds Over 7 Days",
+      "description": "From July 2024: Platinamo featured the MLBB Weekly Pass with 220 Diamonds over seven days, Starlight Points and a Choice Bundle.",
+      "image_path": "assets/games/mlbb-weekly-pass-july-2024.jpg",
+      "image_sha256": "e3043865d5419db71ae116efdd2778e127a53403a724b963b55efcb01b2041e6",
+      "image_alt": "Platinamo Mobile Legends Weekly Diamond Pass artwork beside a blue-haired hero, listing exclusive rewards, bonuses and cost-effectiveness",
+      "related_product_ids": [
+        "mobile-legends"
+      ],
+      "sections": [
+        {
+          "heading": "What Platinamo announced in July 2024",
+          "paragraphs": [
+            "On 4 July 2024, our Mobile Legends: Bang Bang post featured the Weekly Pass through UID and Zone ID ordering. The original caption listed 220 Diamonds over seven days, alongside Starlight Points and a Choice Bundle. Those were the advertised benefits at the time, not a current offer."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Make the rewards work for you",
+          "paragraphs": [
+            "A timed pass can be useful if its claim requirements fit your routine. Check the current Weekly Diamond Pass in the game for the reward breakdown, claim schedule and eligibility. Compare the actual amount you expect to receive with the total price, and do not assume the historical Starlight Points or Choice Bundle are still included."
+          ],
+          "illustration": null
+        },
+        {
+          "heading": "Check both identifiers before ordering",
+          "paragraphs": [
+            "Copy the User ID and Zone ID exactly from your in-game profile; both identify the destination account. Confirm the selected pass, current cost and details before paying, then retain the receipt until delivery is verified. No one needs your password or one-time codes for a UID-based delivery. Contact Platinamo for current availability and consult the official game listing for game information."
+          ],
+          "illustration": null
+        }
+      ],
+      "references": [
+        {
+          "label": "Original Platinamo Facebook post",
+          "url": "https://facebook.com/100051533292927/posts/pfbid0FxopJ8BZdYefDFKVTWqoFqGr843yXkwJiFLUoNatBLE5DjdwNQ29XVc48yUmHqaUl/"
+        },
+        {
+          "label": "Mobile Legends: Bang Bang · official publisher listing",
+          "url": "https://apps.apple.com/ma/app/mobile-legends-bang-bang/id1160056295"
+        }
+      ],
+      "video": null
+    }
+  ]
+}
